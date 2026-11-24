@@ -124,6 +124,21 @@
       "pr": "#46",
       "status": "aktiv",
       "anteckning": "Erik bekräftade 9 nov 2026 att Sands utför alla typer av takreparationer."
+    },
+    {
+      "id": "E10",
+      "datum": "2026-11-24",
+      "sida": "/fakta",
+      "typ": "ny sida",
+      "hypotes": "En faktasida som definierar företaget, tjänsterna, begreppen, priserna, villkoren och området en gång, med citat från källsidorna, blir en källa som AI-assistenter (ChatGPT, Gemini, Google AI Overviews) hämtar och citerar. Fler besök och leads kommer från AI-assistenter. Utgångsläge: 40 besök och 5 leads från chatgpt.com på 90 dagar (26 aug till 23 nov 2026).",
+      "mal": [
+        "sands entreprenad",
+        "sands entreprenad stockholm",
+        "sands entreprenad omdöme"
+      ],
+      "pr": "",
+      "status": "planerad",
+      "anteckning": "Mäts också i GA4: kanalen AI Assistant (sessioner och key events) 4 och 8 veckor efter, mot de 90 dagarna innan. Search Console visar inte AI-svar. Datum och PR sätts vid merge."
     }
   ]
 }

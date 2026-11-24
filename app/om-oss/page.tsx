@@ -177,6 +177,12 @@ export default function OmOssPage() {
                     <p className="text-gray-400 pt-1 text-xs">
                       Org.nr: 559063-8135
                     </p>
+                    {/* Faktasidan samlar alla uppgifter om företaget. */}
+                    <p className="pt-2">
+                      <Link href="/fakta" className="font-semibold text-[#2B74FC] hover:underline">
+                        Alla fakta om Sands Entreprenad på ett ställe
+                      </Link>
+                    </p>
                   </div>
                 </div>
               </div>
