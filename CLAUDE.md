@@ -27,6 +27,7 @@ Kort sammanfattning av det viktigaste:
 
 ## Kvalitetskontroll (harness)
 - `npm run regelkoll` granskar tillagda rader mot reglerna ovan (CTA, förbjudna ord, streck, hårdkodade priser, /tack och konverteringskoden). `--staged` inför commit, `--alla` för en full genomgång.
-- `npm run test:e2e` kör flödestesterna i `e2e/` (landningssidan, /priser, startsidan) på en mobil i 375×667. All trafik utanför localhost stoppas och /api/lead fångas, så inga riktiga leads eller konverteringar skickas. I Claude Code i molnet: `PW_CHROMIUM=/opt/pw-browsers/chromium UTAN_SANITY=1 npm run test:e2e`.
+- `npm run test:e2e` kör flödestesterna i `e2e/` (landningssidan, /priser, startsidan, och att varje citat på /fakta står ordagrant på sin källsida) på en mobil i 375×667. All trafik utanför localhost stoppas och /api/lead fångas, så inga riktiga leads eller konverteringar skickas. I Claude Code i molnet: `PW_CHROMIUM=/opt/pw-browsers/chromium UTAN_SANITY=1 npm run test:e2e`.
 - `.github/workflows/kvalitet.yml` kör regelkontroll, lint på ändrade filer, typkontroll, bygge och flödestesterna på varje PR mot main. Röd kontroll betyder ingen merge.
 - Ändras ett flöde medvetet (ny knapptext, nytt steg) uppdateras testet i samma PR.
+- **Faktasidan (/fakta)** citerar andra sidor. Ändras en text som citeras där stoppar `e2e/fakta.spec.ts` PR:en tills citatet på /fakta uppdateras i samma PR.

@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/projekt`, priority: 0.7 },
     { url: `${BASE}/omdomen`, priority: 0.7 },
     { url: `${BASE}/om-oss`, priority: 0.6 },
+    { url: `${BASE}/fakta`, priority: 0.6 },
     { url: `${BASE}/faq`, priority: 0.6 },
     { url: `${BASE}/kontakt`, priority: 0.6 },
     { url: `${BASE}/blogg`, priority: 0.5 },
