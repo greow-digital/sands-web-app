@@ -17,6 +17,7 @@ import {
   AVG_RATING,
   PLATFORM_STATS,
   SOURCE_META,
+  type ReviewSource,
   TOTAL_REVIEWS,
   formularFortroende,
   startsidaTestimonials,
@@ -188,6 +189,31 @@ function Etikett({ children, ljus = false }: { children: React.ReactNode; ljus?:
   );
 }
 
+// Plattformens egen logga i stället för en färgad punkt. BraByggare och
+// Offerta har runda märken och får namnet utskrivet bredvid; Servicefinders
+// logga är ett ordmärke och står för sig själv.
+const LOGGOR: Record<ReviewSource, { src: string; w: number; h: number; ordmarke?: boolean }> = {
+  brabyggare: { src: "/images/brabyggare-seal.png", w: 102, h: 102 },
+  offerta: { src: "/images/kundfavorit-2025.png", w: 400, h: 420 },
+  servicefinder: { src: "/images/servicefinder-ordmarke.png", w: 727, h: 110, ordmarke: true },
+};
+
+function Plattformslogga({ source, liten = false }: { source: ReviewSource; liten?: boolean }) {
+  const l = LOGGOR[source];
+  const namn = SOURCE_META[source].label;
+  if (l.ordmarke) {
+    return (
+      <Image src={l.src} alt={namn} width={l.w} height={l.h} className={liten ? "h-[15px] w-auto" : "h-[19px] w-auto"} />
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-2.5">
+      <Image src={l.src} alt="" width={l.w} height={l.h} className={liten ? "h-7 w-auto" : "h-9 w-auto"} />
+      <span className={liten ? "type-caption font-semibold text-muted" : ""}>{namn}</span>
+    </span>
+  );
+}
+
 // ──────────────────────────────────────────────────────────
 // Page
 // ──────────────────────────────────────────────────────────
@@ -205,122 +231,111 @@ export default async function Home() {
       */}
       <main className="bg-white">
         {/* ── HERO ─────────────────────────────────── */}
-        <section className="pa-morkt relative overflow-hidden bg-navy-deep lg:min-h-[min(100svh,940px)] flex items-center">
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep lg:min-h-[min(100svh,920px)] flex items-center">
           {/*
             Stillbild i stället för video sedan 16 sep. Videon laddade 4,4 MB
-            efter page load på desktop utan att tillföra något mätbart, och
-            hoppades ändå över helt på mobil, som är 77 procent av den
-            betalda trafiken.
+            efter page load på desktop utan att tillföra något mätbart.
 
-            Mobil: mörk botten med bilden nedtonad (19 okt 2026), eftersom
-            det röda taket annars hamnar rakt bakom rubriken. Bilden är
-            61 KB, vilket hjälper LCP.
+            Bilden (dec 2026): huset i skymning med tända fönster i stället
+            för det röda taket i dagsljus. Den mörka himlen går ihop med
+            det marinblå, så rubriken och kortet får en lugn yta till
+            vänster medan huset och taket står fritt till höger.
 
-            Desktop (beslut 1 nov 2026): samma hus i full ljusstyrka, mörkt
-            bara bakom texten till vänster. Egen fil via <picture>, så att
-            mobilen inte laddar den större bilden. Next avråder från preload
-            när LCP-bilden skiljer sig mellan skärmstorlekar, så bilden
-            laddas direkt med hög prioritet.
+            Mobil: bilden nedtonad bakom innehållet, egen mindre fil via
+            <picture> (69 KB) så att LCP inte väntar på den stora. Next
+            avråder från preload när LCP-bilden skiljer sig mellan
+            skärmstorlekar, så bilden laddas direkt med hög prioritet.
           */}
           <picture>
             {/* Bilderna serveras ooptimerade (next.config), så det finns
                 ingen srcset att hämta via getImageProps. */}
-            <source media="(min-width: 1024px)" srcSet="/images/hero-start-desktop.webp" width={1440} height={1086} />
+            <source media="(min-width: 1024px)" srcSet="/images/hero-skymning-desktop.webp" width={1920} height={1071} />
             <img
-              src="/images/hero-start.webp"
-              width={1280}
-              height={965}
+              src="/images/hero-skymning.webp"
+              width={960}
+              height={765}
               alt=""
               loading="eager"
               fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover opacity-40 lg:opacity-100 lg:object-[center_35%]"
+              className="absolute inset-0 h-full w-full object-cover object-[70%_0%] opacity-55 lg:opacity-100 lg:left-auto lg:right-0 lg:w-[72%] lg:object-[78%_50%]"
             />
           </picture>
           <div
             className="absolute inset-0 lg:hidden"
             style={{
               background:
-                "radial-gradient(120% 60% at 90% 0%, rgba(43,116,252,0.38) 0%, rgba(6,18,42,0) 55%), linear-gradient(180deg, rgba(6,18,42,0.6) 0%, rgba(6,18,42,0.9) 62%, #06122a 100%)",
+                "linear-gradient(180deg, rgba(6,18,42,0.55) 0%, rgba(6,18,42,0.82) 38%, #06122a 78%)",
             }}
           />
           <div
             className="absolute inset-0 hidden lg:block"
             style={{
               background:
-                "linear-gradient(90deg, rgba(6,18,42,0.94) 0%, rgba(6,18,42,0.82) 36%, rgba(6,18,42,0.3) 66%, rgba(6,18,42,0.1) 100%), linear-gradient(180deg, rgba(6,18,42,0.55) 0%, rgba(6,18,42,0) 22%, rgba(6,18,42,0) 68%, rgba(6,18,42,0.6) 100%)",
+                "linear-gradient(90deg, #06122a 0%, #06122a 28%, rgba(6,18,42,0.86) 40%, rgba(6,18,42,0.25) 62%, rgba(6,18,42,0) 78%), linear-gradient(180deg, rgba(6,18,42,0.6) 0%, rgba(6,18,42,0) 20%, rgba(6,18,42,0) 72%, rgba(6,18,42,0.7) 100%)",
             }}
           />
 
-          <div className="relative ram pt-24 pb-10 lg:pt-36 lg:pb-16">
-            {/* På mobil: betyg → titel → prisrad → frågeflöde → nyckeltal.
-                På desktop: text till vänster, frågeflödet till höger.
-                Formuläret låg här fram till 5 juni och togs bort för att
-                mäta hero-flöde mot /offert-flöde. Det är tillbaka eftersom
-                96 procent av den betalda trafiken aldrig nådde /offert. */}
-            <div className="grid lg:grid-cols-[1fr_440px] gap-7 lg:gap-x-20 items-center">
-              <div className="text-white">
-                {/* Samlat betyg från alla tre plattformarna. Betyget bekräftar
-                    rubriken, så det står tätt intill den. */}
-                <p className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md pl-3 pr-4 py-1.5 type-body-sm mb-5 lg:mb-7">
-                  <Stjarnor storlek={15} />
-                  <span>
-                    <span className="font-bold">{AVG_RATING}</span>
-                    <span className="text-white/80"> · {TOTAL_REVIEWS} omdömen</span>
-                  </span>
-                </p>
+          <div className="relative ram pt-20 pb-10 lg:pt-28 lg:pb-12">
+            {/* En kolumn till vänster: rubrik, prisrad, offertkort, betyg.
+                Huset får hela högersidan. Formuläret låg här fram till
+                5 juni och togs bort för att mäta hero-flöde mot
+                /offert-flöde. Det är tillbaka eftersom 96 procent av den
+                betalda trafiken aldrig nådde /offert. */}
+            <div className="text-white">
+              <p className="hidden lg:flex items-center gap-2.5 type-eyebrow text-tegel mb-5">
+                <span className="h-px w-8 bg-tegel" aria-hidden="true" />
+                Sands Entreprenad · sedan {company.grundades}
+              </p>
 
-                <h1 className="type-display">
-                  Din takläggare i Stockholm, med fast pris och{" "}
-                  {/* Tegelrött mot marinblått i stället för blå toning: den
-                      varma färgen bär rubrikens löfte och plockar upp taket
-                      i bilden. */}
-                  <span className="text-tegel whitespace-nowrap">30 års garanti</span>
-                </h1>
+              <h1 className="type-display lg:!text-[60px] xl:!text-[68px]">
+                Din takläggare i Stockholm,
+                <br className="hidden lg:block" /> med fast pris och{" "}
+                {/* Tegelrött mot marinblått i stället för blå toning: den
+                    varma färgen bär rubrikens löfte. */}
+                <span className="text-tegel whitespace-nowrap">30 års garanti</span>
+              </h1>
 
-                {/* En rad i stället för brödtext plus prisrad. Priset ligger
-                    kvar ovanför vikningen: broad match på "takläggare" drar
-                    in ett tjugotal prisvarianter, och SEO.md kräver pris i
-                    heron. Takbyte och takomläggning bär synonymerna. */}
-                <p className="type-lead text-white/85 max-w-xl mt-5 lg:mt-7">
-                  Takbyte och takomläggning{" "}
-                  <span className="font-extrabold text-white">
-                    från {MATERIAL.betong.prisM2.toLocaleString("sv-SE")} kr/m² efter ROT.
-                  </span>{" "}
-                  Fast pris efter kostnadsfri takkontroll.
-                </p>
-
-                {/* Ingen CTA-knapp här: frågeflödet till höger ÄR handlingen. */}
-
-                {/* Nyckeltal i en glasruta, bara på desktop. På mobil kommer
-                    de efter frågeflödet, så att det hamnar högt. */}
-                <dl className="hidden lg:grid grid-cols-3 mt-12 max-w-2xl rounded-card border border-white/15 bg-white/10 backdrop-blur-md divide-x divide-white/15">
-                  <div className="px-6 py-5">
-                    <dd className="type-h2 text-white">{stats.tak}</dd>
-                    <dt className="type-caption text-white/80 mt-1">utförda tak sedan {company.grundades}</dt>
-                  </div>
-                  <div className="px-6 py-5">
-                    <dd className="type-h2 text-white">{AVG_RATING}</dd>
-                    <dt className="type-caption text-white/80 mt-1">av 5 från {TOTAL_REVIEWS} omdömen</dt>
-                  </div>
-                  <div className="px-6 py-5">
-                    <dd className="type-h2 text-white">30 år</dd>
-                    <dt className="type-caption text-white/80 mt-1">upp till, Monier Tätt tak</dt>
-                  </div>
-                </dl>
-              </div>
+              {/* En rad i stället för brödtext plus prisrad. Priset ligger
+                  kvar ovanför vikningen: broad match på "takläggare" drar
+                  in ett tjugotal prisvarianter, och SEO.md kräver pris i
+                  heron. Takbyte och takomläggning bär synonymerna. */}
+              <p className="type-lead text-white/85 lg:max-w-[640px] mt-4 lg:mt-6">
+                Takbyte och takomläggning{" "}
+                <span className="font-extrabold text-white">
+                  från {MATERIAL.betong.prisM2.toLocaleString("sv-SE")} kr/m² efter ROT.
+                </span>{" "}
+                Fast pris efter kostnadsfri takkontroll.
+              </p>
 
               {/* data-hero-anchor: mobilbaren i botten tar över när det här
                   blocket skrollat ur bild. Frågeflödet från landningssidan
-                  i stället för det korta formuläret (beslut 1 nov 2026,
-                  Samuel). Leaden får formId home_hero som tidigare, så
-                  källan i Sheets och GA4 är densamma. */}
-              <div id="formular" className="scroll-mt-20" data-hero-anchor>
+                  (beslut 1 nov 2026, Samuel), här med ett kompakt första
+                  steg och en uttalad knapp (dec 2026). Leaden får formId
+                  home_hero som tidigare, så källan i Sheets och GA4 är
+                  densamma. */}
+              <div id="formular" className="scroll-mt-20 mt-5 lg:mt-8 lg:max-w-[640px]" data-hero-anchor>
                 <LpQuiz plats="startsida" fortroende={formularFortroende} />
               </div>
 
-              <p className="lg:hidden type-body-sm text-white/85 text-center">
-                <span className="font-bold text-white">{stats.tak}</span> utförda tak sedan {company.grundades}
-              </p>
+              {/* Betyget och nyckeltalen på en rad under kortet. */}
+              <div className="mt-5 lg:mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 type-body-sm text-white/85">
+                <p className="flex items-center gap-2.5">
+                  <Stjarnor storlek={15} />
+                  <span>
+                    <span className="font-bold text-white">{AVG_RATING} av 5</span> från {TOTAL_REVIEWS} omdömen
+                  </span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <Bock ljus />
+                  <span>
+                    <span className="font-bold text-white">{stats.tak}</span> utförda tak sedan {company.grundades}
+                  </span>
+                </p>
+                <p className="hidden sm:flex items-center gap-2">
+                  <Bock ljus />
+                  Upp till 30 års garanti, Monier Tätt tak
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -356,8 +371,7 @@ export default async function Home() {
                   {PLATFORM_STATS.map((p) => (
                     <li key={p.source} className="flex items-center justify-between gap-4 py-3.5 border-b border-cream-strong">
                       <span className="flex items-center gap-2.5 type-label text-ink">
-                        <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: SOURCE_META[p.source].color }} />
-                        {SOURCE_META[p.source].label}
+                        <Plattformslogga source={p.source} />
                       </span>
                       <span className="type-body-sm text-muted tabular-nums">
                         <span className="font-bold text-ink">{p.snitt}</span> · {p.antal} st
@@ -394,7 +408,9 @@ export default async function Home() {
                         </span>
                         <span className="text-right">
                           <Stjarnor storlek={13} />
-                          <span className="block type-caption text-muted mt-1">{SOURCE_META[o.source].label}</span>
+                          <span className="mt-2 flex justify-end">
+                            <Plattformslogga source={o.source} liten />
+                          </span>
                         </span>
                       </figcaption>
                     </figure>
@@ -855,7 +871,7 @@ export default async function Home() {
             Sidans sista formulär ovanpå en bild i full bredd. */}
         <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white luft">
           <Image
-            src="/images/hero-house.jpg"
+            src="/images/hero-start-desktop.webp"
             alt=""
             fill
             sizes="100vw"

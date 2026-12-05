@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
+  ArrowRight,
   Calculator,
   CheckCircle,
   ChevronRight,
@@ -124,6 +125,9 @@ export default function LpQuiz({
   const [storlek, setStorlek] = useState<string>();
   const [upplagg, setUpplagg] = useState<Upplagg>();
   const [steg, setSteg] = useState(forval ? 2 : 1);
+  // Startsidans första steg markerar ett val och går vidare med knappen.
+  const kompakt = plats === "startsida";
+  const [markerat, setMarkerat] = useState<Arende>("byta");
   const ref = useRef<HTMLDivElement>(null);
   const rubrikRef = useRef<HTMLParagraphElement>(null);
   const visad = useRef(false);
@@ -200,11 +204,11 @@ export default function LpQuiz({
   }
 
   // Envalsfrågor går vidare av sig själva efter en kort markering.
-  function valjArende(a: Arende) {
+  function valjArende(a: Arende, vanta = 170) {
     setArende(a);
     ga("lp_answer", { question: "arende", answer: a });
     const direktKontakt = a === "lackage" || a === "annat";
-    setTimeout(() => till(2, { arende: a }, direktKontakt), 170);
+    setTimeout(() => till(2, { arende: a }, direktKontakt), vanta);
   }
   function valjTaktyp(t: string) {
     setTaktyp(t);
@@ -269,7 +273,9 @@ export default function LpQuiz({
       ref={ref}
       className={`${scrollMt} rounded-panel bg-white shadow-overlay ring-1 ring-black/5 p-5 sm:p-7`}
     >
-      {/* Progress och tillbaka */}
+      {/* Progress och tillbaka. Startsidans kompakta första steg har
+          ingen stapel: där är kortet en inbjudan, inte ett formulär. */}
+      {!(kompakt && steg === 1) && (
       <div className="flex items-center gap-3 mb-3">
         <div className="flex flex-1 gap-1.5" aria-hidden="true">
           {Array.from({ length: antalSteg }).map((_, i) => (
@@ -293,8 +299,65 @@ export default function LpQuiz({
           </button>
         )}
       </div>
+      )}
 
-      {steg === 1 && (
+      {/* Startsidan (dec 2026): första frågan som fyra kompakta val och en
+          tydlig knapp, i stället för fyra höga rader utan knapp. Valet
+          markeras och knappen tar besökaren vidare, så kortet har en
+          uttalad handling. "Byta tak" är förvalt eftersom det är det
+          vanligaste ärendet. */}
+      {steg === 1 && kompakt && (
+        <>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <p ref={rubrikRef} tabIndex={-1} className="type-h3 text-ink outline-none">
+              Få din kostnadsfria offert
+            </p>
+            <p className="type-caption text-muted">Tar en minut · svar inom 24 h</p>
+          </div>
+          <p id={`${formId}-fraga`} className="type-label text-ink mt-3 sm:mt-4 mb-2.5">
+            Vad behöver du hjälp med?
+          </p>
+          <div role="group" aria-labelledby={`${formId}-fraga`} className="grid grid-cols-2 gap-2">
+            {ARENDEN.map((a) => {
+              const aktiv = markerat === a.value;
+              return (
+                <button
+                  key={a.value}
+                  type="button"
+                  aria-pressed={aktiv}
+                  onClick={() => setMarkerat(a.value)}
+                  className={`relative rounded-option border px-3 sm:px-3.5 py-3 text-left min-h-[52px] transition-[border-color,background-color,box-shadow,transform] duration-150 active:scale-[0.98] ${
+                    aktiv
+                      ? "border-navy bg-white ring-1 ring-navy shadow-raised"
+                      : "border-line-strong bg-white hover:border-control hover:shadow-raised"
+                  }`}
+                >
+                  <span className="flex items-center gap-2 sm:gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className={`hidden sm:block h-4 w-4 shrink-0 rounded-full border transition-[border-width,border-color] duration-150 ${
+                        aktiv ? "border-[5px] border-navy" : "border-control"
+                      }`}
+                    />
+                    <span className="block font-bold text-[14px] sm:text-[15px] leading-5 text-ink">{a.label}</span>
+                  </span>
+                  <span className="hidden sm:block text-[13px] leading-[18px] text-muted mt-1 pl-[26px]">{a.sub}</span>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={() => valjArende(markerat, 0)}
+            className="group/knapp mt-4 w-full h-14 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center justify-center gap-2.5 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99]"
+          >
+            Få kostnadsfri offert
+            <ArrowRight size={19} aria-hidden="true" className="transition-transform duration-200 ease-sands group-hover/knapp:translate-x-1" />
+          </button>
+        </>
+      )}
+
+      {steg === 1 && !kompakt && (
         <>
           <p
             ref={rubrikRef}

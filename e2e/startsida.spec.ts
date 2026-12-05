@@ -17,7 +17,11 @@ test("startsidan laddar och frågeflödet i heron skickar leadet", async ({ page
   await expect(page.getByText("Prata med oss")).toHaveCount(0);
 
   const hero = page.locator("[data-hero-anchor]");
+  // Första steget är kompakt sedan dec 2026: valet markeras och knappen
+  // tar besökaren vidare.
+  await hero.getByRole("button", { name: /Lägga om tak/ }).click();
   await hero.getByRole("button", { name: /Byta tak/ }).click();
+  await hero.getByRole("button", { name: "Få kostnadsfri offert" }).click();
   await hero.getByRole("button", { name: "Betongpannor" }).click();
   await hero.getByRole("button", { name: "100–150 m²" }).click();
   await hero.getByRole("button", { name: /Endast prisförslag/ }).click();
