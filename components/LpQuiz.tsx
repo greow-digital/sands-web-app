@@ -14,6 +14,7 @@ import {
   RefreshCw,
   Star,
 } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import LeadForm from "@/components/LeadForm";
 import type { MaterialKey } from "@/lib/material";
 
@@ -162,6 +163,9 @@ export default function LpQuiz({
   const [storlek, setStorlek] = useState<string>();
   const [upplagg, setUpplagg] = useState<Upplagg>();
   const [steg, setSteg] = useState(forval ? 2 : 1);
+  // Landningssidans första fråga: ett val är markerat från början och
+  // knappen går vidare, som i startsidans hero (Erik, 5 dec 2026).
+  const [markerat, setMarkerat] = useState<Arende>(forval ?? "byta");
   const mork = tema === "mork";
   // Landningssidan: flödet står i samma hero som startsidans offertstart
   // och ska rymmas i första skärmen på en mobil, så rubriker, fält och
@@ -248,6 +252,13 @@ export default function LpQuiz({
     ga("lp_answer", { question: "arende", answer: a });
     const direktKontakt = a === "lackage" || a === "annat";
     setTimeout(() => till(2, { arende: a }, direktKontakt), 170);
+  }
+  // Landningssidan: knappen under första frågan går vidare med det
+  // markerade valet. Samma händelser som när valet självt gick vidare.
+  function fortsattMedMarkerat() {
+    setArende(markerat);
+    ga("lp_answer", { question: "arende", answer: markerat });
+    till(2, { arende: markerat }, markerat === "lackage" || markerat === "annat");
   }
   function valjTaktyp(t: string) {
     setTaktyp(t);
@@ -436,8 +447,8 @@ export default function LpQuiz({
       )}
 
       {/* Landningssidan: första frågan ser ut som offertstarten i
-          startsidans hero. Byta tak och Lägga om tak tar störst plats.
-          Här går flödet vidare direkt vid valet, på samma sida. */}
+          startsidans hero. Byta tak och Lägga om tak tar störst plats,
+          Byta tak är förvalt och knappen går vidare, här på samma sida. */}
       {steg === 1 && tat && (
         <>
           <p ref={rubrikRef} tabIndex={-1} className="type-label text-white/85 mb-3 outline-none">
@@ -445,14 +456,14 @@ export default function LpQuiz({
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-[1.35fr_1.35fr_1fr_1fr] gap-2 sm:gap-3">
             {ARENDEN.map((a) => {
-              const aktiv = arende === a.value;
+              const aktiv = markerat === a.value;
               const stor = a.value === "byta" || a.value === "lagga-om";
               return (
                 <button
                   key={a.value}
                   type="button"
                   aria-pressed={aktiv}
-                  onClick={() => valjArende(a.value)}
+                  onClick={() => setMarkerat(a.value)}
                   className={`relative flex flex-col text-left border transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
                     stor
                       ? "justify-start rounded-card px-4 pt-4 pb-4 min-h-[96px] sm:min-h-0 sm:py-4"
@@ -489,9 +500,12 @@ export default function LpQuiz({
               );
             })}
           </div>
-          <p className="type-body-sm text-white/75 mt-4 sm:mt-5">
-            Tre snabba frågor, sedan får du en kostnadsfri offert.
-          </p>
+          <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
+            <Button type="button" size="lg" pil onClick={fortsattMedMarkerat} className="w-full sm:w-auto">
+              Få kostnadsfri offert
+            </Button>
+            <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 24 h</p>
+          </div>
         </>
       )}
 

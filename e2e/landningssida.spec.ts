@@ -7,7 +7,10 @@ test.describe("Landningssidan /lp", () => {
     await page.goto("/lp/taklaggare");
     await expect(page.locator("h1")).toContainText("Takläggare i Stockholm");
 
-    await knapp(page, /Byta tak/).first().click();
+    // Första frågan (5 dec 2026): Byta tak är förvalt och knappen går
+    // vidare, som i startsidans hero.
+    await expect(knapp(page, /Byta tak/).first()).toHaveAttribute("aria-pressed", "true");
+    await knapp(page, "Få kostnadsfri offert").click();
     await knapp(page, "Tegelpannor").click();
     await knapp(page, "100–150 m²").click();
     // Fjärde steget (2 nov 2026): takkontroll eller endast prisförslag.
@@ -49,6 +52,7 @@ test.describe("Landningssidan /lp", () => {
     const leads = await forbered(page);
     await page.goto("/lp/taklaggare");
     await knapp(page, /Lägga om tak/).first().click();
+    await knapp(page, "Få kostnadsfri offert").click();
     await knapp(page, "Betongpannor").click();
     await knapp(page, "150–200 m²").click();
     await knapp(page, /Endast prisförslag/).click();
