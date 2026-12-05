@@ -48,14 +48,14 @@ Det här är vad startsidan och /offert slog fast. Resten av sajten ska följa d
 
 ## Faserna
 
-Ordningen följer var trafiken och pengarna finns (auditen, avsnitt 1). Varje fas avslutas med en förhandsvisning som du godkänner innan nästa börjar.
+Ordningen följer var trafiken och pengarna finns (auditen, avsnitt 1). Varje fas avslutas med en förhandsvisning som Erik godkänner innan nästa börjar. Inget släpps förrän alla faser är klara (beslut 3).
 
 ### Fas A. Gemensamma byggstenar
 
 Görs först, eftersom varje sida efteråt mest blir montering.
 
 - `PageHero` i två lägen: mörk med bild (som startsidan) och krämvit utan bild för textsidor. Används av 16 sidor i dag.
-- Offertstart för undersidor: samma glasrutor som i startsidans hero, med förvalt ärende per sida och egen källa i spårningen.
+- Offertstart för undersidor (beslut 2): samma glasrutor som i startsidans hero, med förvalt ärende per sida. Källan måste följa med: i dag skiljer `fran=startsida` ut startsidan, och tjänste- och områdessidor behöver egna värden som ger rätt formId (`tjanst_hero`, `omrade_hero`) enligt `lib/lead-source.ts`.
 - `LeadForm` i ljust läge: samma fält, ny form (större fält, pillknapp med bricka).
 - `OmdomenInline` och `ReviewCarousel`: omdömeskorten från startsidan med plattformarnas loggor.
 - `OmradenInline`: områdena som marinblå sektion med etiketter, som på startsidan.
@@ -84,7 +84,7 @@ Betald trafik, 435 sessioner.
 - Frågeflödet behåller sitt läge på sidan (ingen meny, flödet direkt), men får glasrutorna och det mörka formulärsteget.
 - Kravet i `e2e/landningssida.spec.ts` att knappen i kontaktsteget syns utan skroll på 375×667 ska fortsätta gälla.
 
-Kräver beslut 1 nedan.
+Glasrutorna är beslutade (beslut 1). Här görs också ändringen av kontaktfälten (beslut 5).
 
 ### Fas D. Tjänstesidorna
 
@@ -129,13 +129,26 @@ Kräver beslut 1 nedan.
 - Autofyll i de mörka fälten är inte provat i en riktig webbläsare.
 - Allt är granskat lokalt. Förhandsvisningen bör ses på en riktig telefon innan något släpps.
 
-## Beslut som behövs
+## Beslut (5 dec 2026)
 
-1. **Ska /lp få glasrutorna?** Rekommendation: ja, i fas C, så att annonstrafiken möter samma uttryck som resten.
-2. **Offertstart i hero på undersidor, eller formulär som i dag?** Tjänste- och områdessidor har ett kort formulär i hero. Rekommendation: offertstart som på startsidan, och det korta formuläret kvar i avslutningen.
-3. **Hur släpps det?** Sajten är i ett mellanläge tills fas D är klar. Rekommendation: en PR mot `main` när A till D är godkända, sedan E till H som egna PR:er.
-4. **Mätning av flytten till /offert.** Andelen som går från startsidans hero till /offert och sedan skickar bör följas de första fyra veckorna efter släpp. Blir den sämre än dagens 3,4 % på startsidan läggs flödet tillbaka i heron.
-5. **Får fälten ändras?** Auditens största möjliga vinst är ett kortare kontaktsteg (bara telefon först). Det går emot beslutet 27 okt om telefon och e-post. Inget ändras utan ditt besked.
+1. **/lp får glasrutorna.** Görs i fas C.
+2. **Offertstart i hero på tjänste- och områdessidor**, som på startsidan. Det korta formuläret ligger kvar i sidans avslutning.
+3. **Allt görs klart i förhandsvisningen först.** Ingenting släpps förrän fas A till H är godkända. Sedan går allt till produktion på en gång, i en PR mot `main`.
+4. **Flytten till /offert mäts.** Andelen som går från startsidans hero till /offert och sedan skickar följs de första fyra veckorna efter släpp. Blir den sämre än dagens 3,4 % på startsidan läggs flödet tillbaka i heron.
+5. **Fälten får ändras**, så länge leaden skickas korrekt och arket uppdateras. Fältnamn får bytas fritt.
+
+### Vad punkt 5 gäller i praktiken
+
+Frågeflödet (`LpQuiz`, på /lp och /offert) är det enda formuläret som kräver både telefon och e-post (beslut 27 okt 2026). Alla andra formulär på sajten nöjer sig med ett av dem. I auditen skickade 18 % av dem som såg kontaktsteget på /lp.
+
+Förslaget, som görs i fas C och inte tidigare:
+
+- Namn och telefon krävs, e-post blir valfri. Samma fält, samma payload till `/api/lead`, så arket får samma kolumner med e-post tom ibland. Övriga formulär skickar redan så.
+- Ingen tvåstegslösning där leaden skickas på telefonnumret och kompletteras efteråt. Den skulle kräva att arket kan uppdatera en befintlig rad, och den risken är inte värd det.
+- Flödestesterna får ett fall som skickar utan e-post och kontrollerar payloaden.
+- Efter släpp kontrolleras en riktig testlead i arket innan annonserna pekas dit.
+
+Det ändrar beslutet 27 okt, så Samuel bör känna till det innan fas C.
 
 ## Det här ingår inte
 
