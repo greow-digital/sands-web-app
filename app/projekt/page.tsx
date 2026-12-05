@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "@/components/SanityImage";
-import { ArrowRight, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProjektKartaWrapper from "@/components/ProjektKartaWrapper";
+import ProjektGalleri, { type GalleriProjekt } from "@/components/ProjektGalleri";
+import Etikett from "@/components/ui/Etikett";
+import AvslutCta from "@/components/sektioner/AvslutCta";
+import { PROJEKT_VIDEOS } from "@/lib/projekt-videos";
 import { client } from "@/sanity/lib/client";
 import { ALL_PROJEKT_QUERY } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
@@ -58,224 +60,94 @@ export default async function ProjektPage() {
   const totalProjekt = density.totalCustomers + pins.length;
   const trustVolym = Math.floor(totalProjekt / 500) * 500;
 
+  // Korten görs om till ren data så att filtret kan ligga i en
+  // klientkomponent utan att Sanity-klienten följer med till webbläsaren.
+  const kort: GalleriProjekt[] = projekt.flatMap((p) => {
+    if (!p.slug || !p.huvudbild) return [];
+    return [
+      {
+        id: p._id,
+        slug: p.slug,
+        rubrik: [p.typ, p.ort].filter(Boolean).join(", "),
+        typ: p.typ,
+        fakta: [p.kvm ? `${p.kvm} kvm` : null, p.ar ?? null].filter(Boolean).join(" · "),
+        alt: imgAlt(p.huvudbild, p.title ?? ""),
+        bild: imgSrc(p.huvudbild, 900, 1125),
+        bildStor: imgSrc(p.huvudbild, 1600, 1500),
+        lqip: p.huvudbild.asset?.metadata?.lqip ?? null,
+        video: PROJEKT_VIDEOS[p.slug]?.[0] ?? null,
+      },
+    ];
+  });
+
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20 bg-white">
-        {/* Hero: text vänster, karta höger */}
-        <section className="relative border-b border-gray-100">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-            <nav className="flex items-center gap-2 text-xs text-gray-400 mb-6">
-              <Link href="/" className="hover:text-gray-600">
+      <Header overHero />
+      {/*
+        /projekt, omgjord dec 2026 (fas F). Samma innehåll som tidigare:
+        rubrik och ingress med kartan bredvid, sedan projekten och en
+        avslutande uppmaning. Nytt är filtret per taktyp och att listan
+        fylls på stegvis (se ProjektGalleri).
+      */}
+      <main>
+        {/* Hero: text till vänster, kartan till höger på marinblått. */}
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white">
+          <div className="ram pt-24 lg:pt-36 pb-12 lg:pb-20">
+            <nav aria-label="Brödsmulor" className="flex items-center gap-2 type-caption text-white/60 mb-6 lg:mb-8">
+              <Link href="/" className="transition-colors hover:text-white">
                 Hem
               </Link>
-              <ChevronRight size={12} />
-              <span>Projekt</span>
+              <span aria-hidden="true">/</span>
+              <span className="text-white/85">Projekt</span>
             </nav>
 
-            <div className="grid lg:grid-cols-[1fr_1.25fr] gap-8 lg:gap-12 items-center">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-10 lg:gap-16 items-center">
               <div>
-                <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
+                <Etikett linje className="mb-5">
                   Referenser
-                </p>
-                <h1
-                  className="text-[36px] lg:text-[52px] font-extrabold tracking-[-0.03em] leading-[1.05] mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Utförda{" "}
-                  <span style={{ color: "var(--color-primary)" }}>projekt</span>
+                </Etikett>
+                <h1 className="type-h1 lg:text-[60px] xl:text-[68px] lg:leading-[1.02] lg:tracking-[-0.04em] text-white">
+                  Utförda <span className="text-sand">projekt</span>
                 </h1>
-                <p className="text-base lg:text-lg text-gray-600 leading-relaxed max-w-lg">
+                <p className="type-lead text-white/85 max-w-[560px] mt-5 lg:mt-7">
                   Sedan 2016 har vi lagt om över{" "}
-                  <strong className="font-semibold text-[#2B74FC]">
+                  <strong className="font-bold text-white">
                     {trustVolym.toLocaleString("sv-SE")} tak
                   </strong>{" "}
                   i Stockholmsregionen. Här visar vi{" "}
-                  <strong className="font-semibold text-[#2B74FC]">
-                    {projekt.length}
-                  </strong>{" "}
+                  <strong className="font-bold text-white">{projekt.length}</strong>{" "}
                   av de projekt vi är mest stolta över, med bilder och detaljer
                   för varje takbyte.
                 </p>
               </div>
 
               {pins.length > 0 ? (
-                <div>
-                  <ProjektKartaWrapper
-                    pins={pins}
-                    densityCells={density.cells}
-                  />
+                <div className="pa-ljust rounded-panel overflow-hidden border border-white/15 shadow-overlay">
+                  <ProjektKartaWrapper pins={pins} densityCells={density.cells} />
                 </div>
               ) : null}
             </div>
           </div>
         </section>
 
-        {/* Projekt-grid */}
-        <section className="py-20 lg:py-28">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            {projekt.length === 0 ? (
-              <div className="text-center py-20">
-                <p className="text-gray-500 mb-4">
-                  Inga projekt är publicerade ännu.
-                </p>
-              </div>
+        {/* Projekten */}
+        <section className="luft bg-white">
+          <div className="ram">
+            {kort.length === 0 ? (
+              <p className="type-body text-muted text-center py-10">
+                Inga projekt är publicerade ännu.
+              </p>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                {projekt.map((p) => {
-                  if (!p.slug || !p.huvudbild) return null;
-                  const sidobilder = (p.bilder ?? []).filter(
-                    (b): b is SanityImageWithMeta => Boolean(b?.asset)
-                  );
-                  return (
-                    <Link
-                      key={p._id}
-                      href={`/projekt/${p.slug}`}
-                      className="group block"
-                    >
-                      <div className="aspect-[4/3] rounded-2xl overflow-hidden mb-4 bg-gray-200 relative projekt-thumb">
-                        {sidobilder.length >= 2 ? (
-                          <div className="grid grid-cols-[1.4fr_1fr] gap-[2px] h-full">
-                            <div className="relative">
-                              <Image
-                                src={imgSrc(p.huvudbild, 800, 600)}
-                                alt={imgAlt(p.huvudbild, p.title ?? "")}
-                                fill
-                                sizes="(max-width: 640px) 60vw, 20vw"
-                                className="object-cover transition-transform duration-500 group-hover:scale-105 projekt-img"
-                                placeholder={
-                                  p.huvudbild.asset?.metadata?.lqip
-                                    ? "blur"
-                                    : "empty"
-                                }
-                                blurDataURL={
-                                  p.huvudbild.asset?.metadata?.lqip ?? undefined
-                                }
-                              />
-                            </div>
-                            <div className="grid grid-rows-2 gap-[2px]">
-                              {[sidobilder[0], sidobilder[1]].map((b, i) => (
-                                <div key={i} className="relative">
-                                  <Image
-                                    src={imgSrc(b, 500, 400)}
-                                    alt={imgAlt(
-                                      b,
-                                      `${p.title}, bild ${i + 2}`
-                                    )}
-                                    fill
-                                    sizes="(max-width: 640px) 40vw, 13vw"
-                                    className="object-cover projekt-img"
-                                    placeholder={
-                                      b.asset?.metadata?.lqip ? "blur" : "empty"
-                                    }
-                                    blurDataURL={
-                                      b.asset?.metadata?.lqip ?? undefined
-                                    }
-                                  />
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        ) : sidobilder.length === 1 ? (
-                          <div className="grid grid-cols-[1.4fr_1fr] gap-[2px] h-full">
-                            <div className="relative">
-                              <Image
-                                src={imgSrc(p.huvudbild, 800, 600)}
-                                alt={imgAlt(p.huvudbild, p.title ?? "")}
-                                fill
-                                sizes="(max-width: 640px) 60vw, 20vw"
-                                className="object-cover transition-transform duration-500 group-hover:scale-105 projekt-img"
-                              />
-                            </div>
-                            <div className="relative">
-                              <Image
-                                src={imgSrc(sidobilder[0], 500, 400)}
-                                alt={imgAlt(sidobilder[0], `${p.title}, bild 2`)}
-                                fill
-                                sizes="(max-width: 640px) 40vw, 13vw"
-                                className="object-cover projekt-img"
-                              />
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="relative h-full">
-                            <Image
-                              src={imgSrc(p.huvudbild, 1000, 750)}
-                              alt={imgAlt(p.huvudbild, p.title ?? "")}
-                              fill
-                              sizes="(max-width: 640px) 100vw, 33vw"
-                              className="object-cover transition-transform duration-500 group-hover:scale-105 projekt-img"
-                            />
-                          </div>
-                        )}
-                      </div>
-                      <h2
-                        className="text-base font-bold mb-2 group-hover:text-[#2B74FC] transition-colors"
-                        style={{
-                          fontFamily: "var(--font-heading)",
-                          color: "var(--color-dark)",
-                        }}
-                      >
-                        {[p.typ, p.ort].filter(Boolean).join(", ")}
-                      </h2>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {p.ort && (
-                          <span
-                            className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full"
-                            style={{
-                              backgroundColor: "rgba(43,116,252,0.10)",
-                              color: "var(--color-primary)",
-                            }}
-                          >
-                            {p.ort}
-                          </span>
-                        )}
-                        {p.typ && (
-                          <span className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full bg-gray-100 text-gray-700">
-                            {p.typ}
-                          </span>
-                        )}
-                        <span className="text-[11px] text-gray-400 ml-1">
-                          {p.kvm ? `${p.kvm} kvm` : null}
-                          {p.kvm && p.ar ? " · " : null}
-                          {p.ar ?? null}
-                        </span>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
+              <ProjektGalleri projekt={kort} />
             )}
           </div>
         </section>
 
-        {/* Final CTA */}
-        <section className="py-14 border-t border-gray-100 text-center">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2
-              className="text-2xl lg:text-3xl font-extrabold tracking-[-0.02em] mb-3"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Ditt tak kan vara nästa projekt
-            </h2>
-            <p className="text-gray-600 mb-6 text-sm">
-              Boka kostnadsfri takkontroll, fast pris utan förbindelser.
-            </p>
-            <Link
-              href="/offert"
-              className="inline-flex items-center gap-2 px-9 py-[18px] rounded-full text-white font-semibold text-base transition-all hover:scale-[1.02]"
-              style={{ backgroundColor: "var(--color-primary)" }}
-            >
-              Boka kostnadsfri takkontroll <ArrowRight size={14} />
-            </Link>
-          </div>
-        </section>
+        <AvslutCta
+          etikett="Kostnadsfri takkontroll"
+          rubrik="Ditt tak kan vara nästa projekt"
+          ingress="Boka kostnadsfri takkontroll, fast pris utan förbindelser."
+        />
       </main>
       <Footer />
     </>

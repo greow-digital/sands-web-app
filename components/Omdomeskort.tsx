@@ -50,9 +50,12 @@ export function Plattformslogga({
 
 export default function Omdomeskort({
   omdome: o,
+  visaDatum = false,
   className = "",
 }: {
   omdome: Testimonial;
+  /** Visar omdömets datum under namnet (på /omdomen). */
+  visaDatum?: boolean;
   /** Bredd och snap sätts av raden kortet ligger i. */
   className?: string;
 }) {
@@ -70,6 +73,11 @@ export default function Omdomeskort({
           <span className="block type-caption text-subtle mt-0.5">
             {[o.tjanst, o.ort].filter(Boolean).join(" · ")}
           </span>
+          {visaDatum && (
+            <time dateTime={o.datumISO} className="block type-caption text-subtle mt-0.5">
+              {o.datum}
+            </time>
+          )}
         </span>
         <span className="text-right">
           <Stjarnor storlek={13} />

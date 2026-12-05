@@ -2,10 +2,13 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "@/components/SanityImage";
-import { MapPin, Calendar, Ruler, ArrowRight, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LeadForm from "@/components/LeadForm";
+import RelateradeProjekt from "@/components/RelateradeProjekt";
+import AvslutCta from "@/components/sektioner/AvslutCta";
+import Etikett from "@/components/ui/Etikett";
+import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { client } from "@/sanity/lib/client";
 import {
   ALL_PROJEKT_QUERY,
@@ -159,33 +162,40 @@ export default async function ProjektDetailPage({
           }),
         }}
       />
-      <Header />
-      <main className="pt-16 lg:pt-20 bg-white">
-        {/* HERO — split layout: text vänster + huvudbild höger */}
-        <section className="border-b border-gray-100">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
-            <nav className="flex items-center gap-2 text-xs text-gray-400 mb-6">
-              <Link href="/" className="hover:text-gray-600">
+      <Header overHero />
+      {/*
+        Projektsidan, omgjord dec 2026 (fas F). Samma innehåll som tidigare:
+        rubrik, beskrivning, utförda tjänster och fakta i heron, sedan före
+        och efter, bilder, video och faktarutan, och sist fler projekt.
+        Formuläret har flyttat från sidokolumnen till avslutningen, så att
+        bilderna får hela bredden.
+      */}
+      <main>
+        {/* Hero: text till vänster, projektets huvudbild till höger. */}
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white">
+          <div className="ram pt-24 lg:pt-36 pb-12 lg:pb-20">
+            <nav aria-label="Brödsmulor" className="flex flex-wrap items-center gap-2 type-caption text-white/60 mb-6 lg:mb-8">
+              <Link href="/" className="transition-colors hover:text-white">
                 Hem
               </Link>
-              <ChevronRight size={12} />
-              <Link href="/projekt" className="hover:text-gray-600">
+              <span aria-hidden="true">/</span>
+              <Link href="/projekt" className="transition-colors hover:text-white">
                 Projekt
               </Link>
-              <ChevronRight size={12} />
-              <span>{p.ort}</span>
+              <span aria-hidden="true">/</span>
+              <span className="text-white/85">{p.ort}</span>
             </nav>
 
-            <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-              {/* Bild — order-first på mobil, höger på desktop */}
-              <div className="relative aspect-[4/5] lg:aspect-[4/5] rounded-2xl overflow-hidden bg-gray-100 order-first lg:order-last">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-8 lg:gap-16 items-center">
+              {/* Bilden först på mobil, till höger på desktop. Sidans LCP. */}
+              <div className="relative aspect-[4/3] lg:aspect-[4/5] lg:max-h-[720px] w-full rounded-panel overflow-hidden bg-navy order-first lg:order-last shadow-overlay">
                 <Image
                   src={heroHuvudbild}
                   alt={p.huvudbild.alt || p.title || ""}
                   fill
                   priority
                   fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 600px"
+                  sizes="(max-width: 1024px) 100vw, 660px"
                   className="object-cover"
                   placeholder={
                     p.huvudbild?.asset?.metadata?.lqip ? "blur" : "empty"
@@ -196,8 +206,7 @@ export default async function ProjektDetailPage({
                 />
               </div>
 
-              {/* Text */}
-              <div className="lg:order-first">
+              <div className="lg:order-first min-w-0">
                 {/*
                   Ingen villkoring. Etiketten hängde tidigare på att typ
                   eller en tjänst fanns, vilket dolde den helt på de fem
@@ -205,36 +214,48 @@ export default async function ProjektDetailPage({
                   tillbaka på titelns första del och i sista hand "Projekt",
                   så värdet kan inte bli tomt.
                 */}
-                <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
+                <Etikett linje className="mb-5">
                   {rubrik}
-                </p>
-                <h1
-                  className="text-[34px] lg:text-[46px] font-extrabold tracking-[-0.03em] leading-[1.05] mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
+                </Etikett>
+                <h1 className="type-h1 lg:text-[56px] xl:text-[64px] lg:leading-[1.02] lg:tracking-[-0.04em] text-white">
                   {rubrik}
                   {p.ort && (
                     <>
-                      ,{" "}
-                      <span style={{ color: "var(--color-primary)" }}>
-                        {p.ort}
-                      </span>
+                      , <span className="text-sand">{p.ort}</span>
                     </>
                   )}
                 </h1>
-                <p className="text-base lg:text-lg text-gray-600 leading-relaxed mb-6">
+                <p className="type-lead text-white/85 mt-5 lg:mt-7">
                   {p.beskrivning}
                 </p>
+
+                {/* Fakta som glasrutor i stället för ikoner. */}
+                <dl className="grid grid-cols-3 gap-2.5 lg:gap-3 mt-7 max-w-[520px]">
+                  {(
+                    [
+                      ["Plats", p.ort],
+                      ["Yta", p.kvm ? `${p.kvm} kvm` : null],
+                      ["År", p.ar],
+                    ] as const
+                  ).map(([etikett, varde]) =>
+                    varde ? (
+                      <div
+                        key={etikett}
+                        className="rounded-card border border-white/15 bg-white/[0.07] backdrop-blur-md px-4 py-3.5"
+                      >
+                        <dt className="type-caption text-white/65">{etikett}</dt>
+                        <dd className="type-h5 text-white mt-0.5 tabular-nums">{varde}</dd>
+                      </div>
+                    ) : null
+                  )}
+                </dl>
 
                 {/* Utförda tjänster som länkade taggar. Ger besökaren vägen
                     vidare till rätt tjänstesida, och projektsidorna blir de
                     kontextuella inlänkar tjänstesidorna saknat. */}
                 {tjanster.length > 0 && (
-                  <div className="mb-7">
-                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-400 mb-2.5">
+                  <div className="mt-7">
+                    <p className="type-eyebrow text-white/65 mb-3">
                       Utfört i projektet
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -242,216 +263,157 @@ export default async function ProjektDetailPage({
                         <Link
                           key={slug}
                           href={`/tjanster/${slug}`}
-                          className={
+                          className={`inline-flex items-center h-11 px-5 rounded-full type-label transition-colors duration-200 ease-sands ${
                             i === 0
-                              ? "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
-                              : "inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3.5 py-1.5 text-sm font-medium text-gray-700 hover:border-[#2B74FC] hover:text-[#2B74FC] transition-colors"
-                          }
-                          style={
-                            i === 0
-                              ? { backgroundColor: "var(--color-primary)" }
-                              : undefined
-                          }
+                              ? "bg-white text-navy hover:bg-cream"
+                              : "border border-white/20 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/40"
+                          }`}
                         >
                           {tjanstEtikett(slug)}
-                          <ChevronRight size={13} />
                         </Link>
                       ))}
                     </div>
                   </div>
                 )}
 
-                <div className="flex flex-wrap gap-5 text-sm text-gray-500 mb-7">
-                  <span className="flex items-center gap-2">
-                    <MapPin
-                      size={14}
-                      style={{ color: "var(--color-primary)" }}
-                    />
-                    {p.ort}
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <Ruler
-                      size={14}
-                      style={{ color: "var(--color-primary)" }}
-                    />
-                    {p.kvm} kvm
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <Calendar
-                      size={14}
-                      style={{ color: "var(--color-primary)" }}
-                    />
-                    {p.ar}
-                  </span>
+                <div className="mt-8 lg:mt-10">
+                  <ButtonLink href="/offert" size="lg">
+                    Boka kostnadsfri takkontroll
+                  </ButtonLink>
                 </div>
-
-                <Link
-                  href="/offert"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm transition-all hover:scale-[1.02]"
-                  style={{ backgroundColor: "var(--color-primary)" }}
-                >
-                  Boka kostnadsfri takkontroll <ArrowRight size={14} />
-                </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Galleri + video + fakta + LeadForm */}
-        <section className="py-14 lg:py-20">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-start">
-              <div>
-                {/*
-                  Före och efter renderas bara när båda finns. En ensam
-                  förebild säger ingenting utan sin motsvarighet, och en
-                  ensam efterbild täcks redan av huvudbilden.
+        {/* Före och efter, bilder, video och fakta */}
+        <section className="luft bg-cream">
+          <div className="ram space-y-12 lg:space-y-20">
+            {/*
+              Före och efter renderas bara när båda finns. En ensam
+              förebild säger ingenting utan sin motsvarighet, och en
+              ensam efterbild täcks redan av huvudbilden.
 
-                  Fälten har funnits i Sanity-schemat sedan tidigare men
-                  hämtades aldrig i GROQ och visades aldrig. Nio projekt
-                  hade redan en förebild inlagd som aldrig nått sajten.
-                */}
-                {p.foreImage?.asset && p.efterImage?.asset && (
-                  <div className="mb-8">
-                    <h2
-                      className="text-xl font-bold mb-4"
-                      style={{
-                        fontFamily: "var(--font-heading)",
-                        color: "var(--color-dark)",
-                      }}
-                    >
-                      Före och efter
-                    </h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {(
-                        [
-                          ["Före", p.foreImage],
-                          ["Efter", p.efterImage],
-                        ] as const
-                      ).map(([etikett, img]) => (
-                        <figure key={etikett} className="m-0">
-                          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100">
-                            <Image
-                              src={urlFor(img)
-                                .width(900)
-                                .height(675)
-                                .fit("crop")
-                                .url()}
-                              alt={
-                                img.alt || `${p.title}, ${etikett.toLowerCase()}`
-                              }
-                              fill
-                              sizes="(max-width: 640px) 100vw, 50vw"
-                              className="object-cover"
-                              placeholder={
-                                img.asset?.metadata?.lqip ? "blur" : "empty"
-                              }
-                              blurDataURL={img.asset?.metadata?.lqip ?? undefined}
-                            />
-                            <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 text-gray-900">
-                              {etikett}
-                            </span>
-                          </div>
-                        </figure>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {p.bilder && p.bilder.length > 0 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-                    {p.bilder.map((img, idx) => {
-                      if (!img.asset) return null;
-                      const url = urlFor(img)
-                        .width(900)
-                        .height(675)
-                        .fit("crop")
-                        .url();
-                      return (
-                        <div
-                          key={img._key}
-                          className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100"
-                        >
-                          <Image
-                            src={url}
-                            alt={img.alt || `${p.title}, bild ${idx + 2}`}
-                            fill
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
-                            className="object-cover"
-                            placeholder={
-                              img.asset?.metadata?.lqip ? "blur" : "empty"
-                            }
-                            blurDataURL={img.asset?.metadata?.lqip ?? undefined}
-                          />
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {p.slug && PROJEKT_VIDEOS[p.slug]?.length > 0 && (
-                  <div className="space-y-4 mb-8">
-                    {PROJEKT_VIDEOS[p.slug].map((src) => (
-                      <div
-                        key={src}
-                        className="relative aspect-video rounded-2xl overflow-hidden bg-black"
-                      >
-                        <video
-                          src={src}
-                          controls
-                          playsInline
-                          preload="metadata"
-                          className="w-full h-full object-cover"
+              Fälten har funnits i Sanity-schemat sedan tidigare men
+              hämtades aldrig i GROQ och visades aldrig. Nio projekt
+              hade redan en förebild inlagd som aldrig nått sajten.
+            */}
+            {p.foreImage?.asset && p.efterImage?.asset && (
+              <div className="fram">
+                <h2 className="type-h2 text-ink mb-6 lg:mb-10">Före och efter</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
+                  {(
+                    [
+                      ["Före", p.foreImage],
+                      ["Efter", p.efterImage],
+                    ] as const
+                  ).map(([etikett, img]) => (
+                    <figure key={etikett} className="m-0">
+                      <div className="relative aspect-[4/3] rounded-panel overflow-hidden bg-navy">
+                        <Image
+                          src={urlFor(img)
+                            .width(1300)
+                            .height(975)
+                            .fit("crop")
+                            .url()}
+                          alt={
+                            img.alt || `${p.title}, ${etikett.toLowerCase()}`
+                          }
+                          fill
+                          sizes="(max-width: 640px) 100vw, 50vw"
+                          className="object-cover"
+                          placeholder={
+                            img.asset?.metadata?.lqip ? "blur" : "empty"
+                          }
+                          blurDataURL={img.asset?.metadata?.lqip ?? undefined}
                         />
+                        <span className="absolute top-4 left-4 inline-flex items-center h-8 px-3.5 rounded-full border border-white/25 bg-navy-deep/60 backdrop-blur-md type-caption font-bold text-white">
+                          {etikett}
+                        </span>
                       </div>
-                    ))}
-                  </div>
-                )}
-
-                <div className="p-6 rounded-2xl border border-gray-100 bg-[#F8F9FB] space-y-3">
-                  {p.material && (
-                    <div>
-                      <span
-                        className="text-xs font-semibold uppercase tracking-[0.15em]"
-                        style={{ color: "var(--color-primary)" }}
-                      >
-                        Material
-                      </span>
-                      <p className="text-sm text-gray-700 mt-0.5">{p.material}</p>
-                    </div>
-                  )}
-                  {p.typ && (
-                    <div>
-                      <span
-                        className="text-xs font-semibold uppercase tracking-[0.15em]"
-                        style={{ color: "var(--color-primary)" }}
-                      >
-                        Typ
-                      </span>
-                      <p className="text-sm text-gray-700 mt-0.5">{p.typ}</p>
-                    </div>
-                  )}
-                  {p.ort && (
-                    <div>
-                      <span
-                        className="text-xs font-semibold uppercase tracking-[0.15em]"
-                        style={{ color: "var(--color-primary)" }}
-                      >
-                        Plats
-                      </span>
-                      <p className="text-sm text-gray-700 mt-0.5">{p.ort}</p>
-                    </div>
-                  )}
+                    </figure>
+                  ))}
                 </div>
+              </div>
+            )}
 
+            {p.bilder && p.bilder.length > 0 && (
+              <div className="fram grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+                {p.bilder.map((img, idx) => {
+                  if (!img.asset) return null;
+                  const url = urlFor(img)
+                    .width(900)
+                    .height(675)
+                    .fit("crop")
+                    .url();
+                  return (
+                    <div
+                      key={img._key}
+                      className="group relative aspect-[4/3] rounded-card overflow-hidden bg-navy"
+                    >
+                      <Image
+                        src={url}
+                        alt={img.alt || `${p.title}, bild ${idx + 2}`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-700 ease-sands group-hover:scale-105"
+                        placeholder={
+                          img.asset?.metadata?.lqip ? "blur" : "empty"
+                        }
+                        blurDataURL={img.asset?.metadata?.lqip ?? undefined}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {p.slug && PROJEKT_VIDEOS[p.slug]?.length > 0 && (
+              <div className="fram grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
+                {PROJEKT_VIDEOS[p.slug].map((src) => (
+                  <div
+                    key={src}
+                    className="relative aspect-video rounded-card overflow-hidden bg-navy-deep"
+                  >
+                    <video
+                      src={src}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="fram">
+              <dl className="rounded-panel bg-white border border-cream-strong p-7 lg:p-10 grid gap-6 sm:grid-cols-3 sm:gap-10">
+                {(
+                  [
+                    ["Material", p.material],
+                    ["Typ", p.typ],
+                    ["Plats", p.ort],
+                  ] as const
+                ).map(([etikett, varde]) =>
+                  varde ? (
+                    <div key={etikett}>
+                      <dt className="type-eyebrow text-sand">{etikett}</dt>
+                      <dd className="type-body-lg text-ink mt-2">{varde}</dd>
+                    </div>
+                  ) : null
+                )}
+              </dl>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
                 {(tjanst || omradeSlug) && (
-                  <p className="mt-5 text-[15px] text-gray-500 leading-relaxed">
+                  <p className="type-body text-muted">
                     {tjanst && (
                       <>
                         Läs mer om{" "}
                         <Link
                           href={`/tjanster/${tjanst.slug}`}
-                          className="text-[#2B74FC] hover:underline font-medium"
+                          className="font-semibold text-link underline underline-offset-4 hover:text-action-hover"
                         >
                           {tjanst.label} i Stockholm
                         </Link>
@@ -463,7 +425,7 @@ export default async function ProjektDetailPage({
                       <>
                         <Link
                           href={`/omraden/${omradeSlug}`}
-                          className="text-[#2B74FC] hover:underline font-medium"
+                          className="font-semibold text-link underline underline-offset-4 hover:text-action-hover"
                         >
                           fler projekt i {p.ort}
                         </Link>
@@ -472,94 +434,26 @@ export default async function ProjektDetailPage({
                     {(tjanst || omradeSlug) && "."}
                   </p>
                 )}
+                <ArrowLink href="/projekt">Alla projekt</ArrowLink>
               </div>
-
-              <aside className="lg:sticky lg:top-28 h-fit">
-                <LeadForm variant="section" />
-              </aside>
             </div>
           </div>
         </section>
 
         {/* Relaterade */}
-        {relaterade.length > 0 && (
-          <section
-            className="py-14 border-t border-gray-100"
-            style={{ backgroundColor: "#F8F9FB" }}
-          >
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-              <h2
-                className="text-xl font-bold mb-6"
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  color: "var(--color-dark)",
-                }}
-              >
-                Fler {(p.typ ?? "").toLowerCase()}-projekt
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                {relaterade.map((r) => {
-                  if (!r.slug || !r.huvudbild) return null;
-                  const url = urlFor(r.huvudbild)
-                    .width(600)
-                    .height(450)
-                    .fit("crop")
-                    .url();
-                  return (
-                    <Link
-                      key={r._id}
-                      href={`/projekt/${r.slug}`}
-                      className="group"
-                    >
-                      <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-3 bg-gray-100">
-                        <Image
-                          src={url}
-                          alt={r.title ?? ""}
-                          fill
-                          sizes="(max-width: 640px) 100vw, 33vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          placeholder={
-                            r.huvudbild?.asset?.metadata?.lqip ? "blur" : "empty"
-                          }
-                          blurDataURL={r.huvudbild?.asset?.metadata?.lqip ?? undefined}
-                        />
-                      </div>
-                      <h3
-                        className="text-sm font-bold mb-0.5 group-hover:text-[#2B74FC] transition-colors"
-                        style={{ color: "var(--color-dark)" }}
-                      >
-                        {[r.typ, r.ort].filter(Boolean).join(", ")}
-                      </h3>
-                      <div className="flex items-center gap-1 text-xs text-gray-500">
-                        <MapPin size={10} /> {r.ort} · {r.kvm} kvm
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-        )}
+        <RelateradeProjekt
+          projekt={relaterade}
+          heading={p.typ ? `Fler ${p.typ.toLowerCase()}-projekt` : "Fler projekt"}
+          limit={3}
+        />
 
-        <section className="py-14 border-t border-gray-100 text-center">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/projekt"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-[#2B74FC] transition-colors mb-6"
-            >
-              ← Alla projekt
-            </Link>
-            <div>
-              <Link
-                href="/offert"
-                className="inline-flex items-center gap-2 px-9 py-[18px] rounded-full text-white font-semibold text-base transition-all hover:scale-[1.02]"
-                style={{ backgroundColor: "var(--color-primary)" }}
-              >
-                Boka kostnadsfri takkontroll <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <AvslutCta
+          etikett="Kostnadsfri takkontroll"
+          rubrik="Ditt tak kan vara nästa projekt"
+          ingress="Boka kostnadsfri takkontroll, fast pris utan förbindelser."
+        >
+          <LeadForm mork variant="section" hideHeader />
+        </AvslutCta>
       </main>
       <Footer />
     </>

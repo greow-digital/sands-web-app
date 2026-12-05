@@ -32,11 +32,11 @@ const CASE_PIN = L.divIcon({
   html: `<div style="
     width: 22px;
     height: 22px;
-    background: #2B74FC;
+    background: var(--color-action);
     border: 3px solid white;
     border-radius: 50%;
     box-shadow:
-      0 0 0 3px rgba(43,116,252,0.25),
+      0 0 0 3px rgba(29,95,217,0.25),
       0 2px 8px rgba(0,0,0,0.3);
     position: relative;
   "><div style="
@@ -57,7 +57,7 @@ const PROJECT_DOT = L.divIcon({
   html: `<div style="
     width: 8px;
     height: 8px;
-    background: #2B74FC;
+    background: var(--color-action);
     border: 1.5px solid white;
     border-radius: 50%;
     opacity: 0.75;
@@ -73,7 +73,7 @@ function projektClusterIcon(cluster: { getChildCount: () => number }) {
   return L.divIcon({
     className: "sands-cluster-projekt",
     html: `<div style="
-      background: #2B74FC;
+      background: var(--color-action);
       color: white;
       width: ${size}px;
       height: ${size}px;
@@ -84,7 +84,7 @@ function projektClusterIcon(cluster: { getChildCount: () => number }) {
       font-weight: 700;
       font-size: ${fontSize}px;
       font-family: var(--font-heading), system-ui;
-      box-shadow: 0 2px 10px rgba(43,116,252,0.45);
+      box-shadow: 0 2px 10px rgba(29,95,217,0.45);
       border: 3px solid white;
     ">${count.toLocaleString("sv-SE")}</div>`,
     iconSize: [size, size],
@@ -106,17 +106,17 @@ function buildPopup(pin: ProjektPin): string {
     .join(" · ");
   return `
     <div style="font-family: var(--font-body), system-ui; min-width: 200px;">
-      <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2B74FC; margin-bottom: 4px;">
+      <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-action); margin-bottom: 4px;">
         Kundcase
       </div>
-      <div style="font-weight: 700; font-size: 14px; color: #060607; margin-bottom: 4px;">
+      <div style="font-weight: 700; font-size: 14px; color: var(--color-ink); margin-bottom: 4px;">
         ${escapeHtml(pin.title)}
       </div>
-      <div style="font-size: 12px; color: #6B7280; margin-bottom: 10px;">
+      <div style="font-size: 12px; color: var(--color-muted); margin-bottom: 10px;">
         ${escapeHtml(sub)}
       </div>
-      <a href="/projekt-sanity-poc/${encodeURIComponent(pin.slug)}"
-         style="font-size: 13px; font-weight: 600; color: #2B74FC; text-decoration: none;">
+      <a href="/projekt/${encodeURIComponent(pin.slug)}"
+         style="font-size: 13px; font-weight: 600; color: var(--color-action); text-decoration: none;">
         Läs kundcaset →
       </a>
     </div>
@@ -215,7 +215,7 @@ export default function ProjektKarta({ pins, densityCells }: ProjektKartaProps) 
   return (
     <div
       ref={containerRef}
-      className="w-full h-[420px] md:h-[520px] rounded-2xl overflow-hidden border border-gray-100"
+      className="w-full h-[380px] md:h-[520px]"
       aria-label="Karta över utförda projekt i Stockholmsområdet"
     />
   );
