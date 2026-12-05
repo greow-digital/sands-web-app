@@ -593,7 +593,7 @@ export default async function Home() {
               />
             </div>
 
-            <div className="fram flex overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-3 gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 lg:gap-5">
+            <div tabIndex={0} role="group" aria-label="Takalternativ, svep i sidled" className="fram flex overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-3 gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 lg:gap-5">
               {takalternativ.map((a, i) => (
                 <div
                   key={a.rubrik}
@@ -684,7 +684,7 @@ export default async function Home() {
 
             <div className="fram relative aspect-[4/3] sm:aspect-[21/9] rounded-panel overflow-hidden bg-surface-muted">
               <Image
-                src="/images/process-takomlaggning-bromma.jpg"
+                src="/images/process-takomlaggning-bromma.webp"
                 alt="Nylagt tegeltak på villa i Bromma, sett från ovan med Sands Entreprenads ställningsbanderoll på fasaden"
                 fill
                 sizes="(max-width: 1320px) 100vw, 1320px"
@@ -720,7 +720,7 @@ export default async function Home() {
                 <span className="absolute -bottom-4 -right-4 lg:-bottom-6 lg:-right-6 h-2/3 w-2/3 rounded-panel bg-sand" aria-hidden="true" />
                 <div className="group relative aspect-[4/3] lg:aspect-[5/4] rounded-panel overflow-hidden bg-surface-muted">
                   <Image
-                    src="/images/bromma-tak-fore.jpg"
+                    src="/images/bromma-tak-fore.webp"
                     alt="Slitet tegeltak med urblekta och skadade pannor, sett ovanifrån"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"

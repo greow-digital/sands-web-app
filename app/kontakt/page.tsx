@@ -60,7 +60,7 @@ function KontaktForm() {
   const falt = (fel: boolean) =>
     `w-full h-14 px-4 rounded-option text-[16px] text-white placeholder:text-white/45 outline-none border backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-150 ${
       fel
-        ? "border-[#ff8a7a] bg-[#ff8a7a]/15"
+        ? "border-danger-inverse-line bg-danger-inverse-line/15"
         : "border-white/20 bg-white/10 hover:border-white/45 focus:border-white focus:bg-white/[0.16] focus:ring-2 focus:ring-white/25"
     }`;
   const etikett = "block text-[14px] leading-5 font-semibold text-white mb-1.5";
@@ -126,7 +126,7 @@ function KontaktForm() {
             })}
           />
           {errors.phone?.message && (
-            <p className="text-xs font-medium text-[#ffb0a4] mt-1.5">{errors.phone.message}</p>
+            <p className="text-xs font-medium text-danger-inverse mt-1.5">{errors.phone.message}</p>
           )}
         </div>
       </div>

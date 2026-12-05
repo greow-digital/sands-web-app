@@ -70,3 +70,20 @@ export const RIKTPRIS_NOT =
  */
 export const FLAGGSKEPP_PRIS = 169000;
 export const FLAGGSKEPP_KVM = 140;
+
+/** Tusental med vanligt mellanrum: 1200 blir "1 200". */
+export const tusental = (n: number) => n.toLocaleString("sv-SE").replace(/\s/g, " ");
+
+/**
+ * Kvadratmeterpriset som färdig text, "1 200 kr/m²", att väva in i copy,
+ * metadata och strukturerad data. Skriv alltid "från" framför.
+ */
+export const KR_M2: Record<MaterialKey, string> = {
+  betong: `${tusental(MATERIAL.betong.prisM2)} kr/m²`,
+  tegel: `${tusental(MATERIAL.tegel.prisM2)} kr/m²`,
+  plat: `${tusental(MATERIAL.plat.prisM2)} kr/m²`,
+  papp: `${tusental(MATERIAL.papp.prisM2)} kr/m²`,
+};
+
+/** Övre riktpris per m² i intervallet på takläggningssidan (efter ROT-avdrag). */
+export const TAKLAGGNING_OVRE_M2 = 2000;

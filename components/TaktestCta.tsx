@@ -11,8 +11,8 @@ export default function TaktestCta() {
           {/* Bild */}
           <div className="relative h-52 sm:h-72 lg:h-auto lg:absolute lg:inset-0">
             <Image
-              src="/images/bromma-tak-takbyte.jpg"
-              alt="Villa i skymning med nylagt plåttak i Stockholm"
+              src="/images/bromma-tak-takbyte.webp"
+              alt="Takbyte på villa i Bromma, sett från ovan"
               fill
               sizes="(max-width: 1024px) 100vw, 1200px"
               className="object-cover"

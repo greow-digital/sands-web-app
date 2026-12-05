@@ -10,7 +10,7 @@
  */
 
 export const ortCoords: Record<string, { lat: number; lng: number }> = {
-  // Stockholms län — kommuner
+  // Stockholms län, kommuner
   Stockholm: { lat: 59.3293, lng: 18.0686 },
   Bromma: { lat: 59.342, lng: 17.939 },
   Täby: { lat: 59.439, lng: 18.072 },

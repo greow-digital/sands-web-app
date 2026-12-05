@@ -86,13 +86,13 @@ export default function OmOssPage() {
           titleAccent="2016"
           description="Vi jobbar alltid med fast pris, tydlig offert och en trygg process från start till slut."
           breadcrumbs={[{ label: "Hem", href: "/" }, { label: "Om oss" }]}
-          backgroundImage="/images/hero-sands-construction.jpg"
+          backgroundImage="/images/hero-sands-construction.webp"
           imageAlt="Sands Entreprenads bilar framför ett takbygge en frostig morgon"
           under={<Nyckeltal tal={stats} />}
         />
 
         <BildText
-          bild="/images/solna-uteplats-skymning.jpg"
+          bild="/images/solna-uteplats-skymning.webp"
           alt="Uteplats i Solna med pool, altan och belyst staket, byggd av Sands Entreprenad"
           etikett="Vår historia"
           rubrik="Trygg och smidig byggprocess"

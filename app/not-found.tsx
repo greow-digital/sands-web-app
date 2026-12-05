@@ -59,7 +59,7 @@ export default function NotFound() {
       */}
       <main className="pa-morkt relative overflow-hidden bg-navy-deep text-white">
         <Image
-          src="/images/hero-house.jpg"
+          src="/images/hero-house.webp"
           alt=""
           fill
           loading="eager"

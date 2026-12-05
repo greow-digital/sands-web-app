@@ -41,11 +41,12 @@ function granskaRad(fil, rad, radText) {
   // Tankstreck är förbjudet överallt, även i kommentarer.
   if (text.includes("\u2014")) regel(fel, fil, rad, text, "Långt tankstreck (U+2014). Använd komma, kolon, parentes eller dela meningen.");
 
-  // Kort tankstreck bara mellan siffror, som i "25 000–60 000 kr".
+  // Kort tankstreck bara mellan siffror, som i "25 000–60 000 kr", eller
+  // mellan två beräknade tal, som i `${kr(undre)} – ${kr(ovre)}`.
   const enDash = [...text.matchAll(/\u2013/g)].filter((m) => {
     const fore = text.slice(Math.max(0, m.index - 2), m.index);
-    const efter = text.slice(m.index + 1, m.index + 3);
-    return !(/\d\s?$/.test(fore) && /^\s?\d/.test(efter));
+    const efter = text.slice(m.index + 1, m.index + 4);
+    return !(/[\d}]\s?$/.test(fore) && /^\s?(\d|\$?\{)/.test(efter));
   });
   if (enDash.length) regel(fel, fil, rad, text, "Kort tankstreck (U+2013) utanför ett sifferintervall.");
 

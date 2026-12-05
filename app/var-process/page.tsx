@@ -104,7 +104,7 @@ export default function VarProcessPage() {
             { label: "Hem", href: "/" },
             { label: "Vår process" },
           ]}
-          backgroundImage="/images/process-takomlaggning-bromma.jpg"
+          backgroundImage="/images/process-takomlaggning-bromma.webp"
           imageAlt="Villa i Bromma med ställning runt huset under en takomläggning, sedd uppifrån"
         />
 
@@ -118,7 +118,7 @@ export default function VarProcessPage() {
                 />
                 <div className="group relative aspect-[4/3] lg:aspect-[4/5] rounded-panel overflow-hidden bg-navy">
                   <Image
-                    src="/images/hero-sands-construction.jpg"
+                    src="/images/hero-sands-construction.webp"
                     alt="Sands Entreprenad takläggare i arbete"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"

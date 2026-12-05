@@ -120,6 +120,9 @@ export default function OmdomenInline({
         {/* data-nosnippet: Google ska inte plocka omdömestext som snippet. */}
         <div
           data-nosnippet
+          tabIndex={0}
+          role="group"
+          aria-label="Omdömen från kunder, svep i sidled"
           className="fram -mx-4 sm:-mx-6 lg:mx-0 px-4 sm:px-6 lg:px-0 flex gap-4 lg:gap-6 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-6 pb-2 lg:pb-0 lg:overflow-visible lg:grid lg:grid-cols-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {reviews.map((o, i) => (

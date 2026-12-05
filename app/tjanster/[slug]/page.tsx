@@ -17,7 +17,7 @@ import Etikett from "@/components/ui/Etikett";
 import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { tjanster, getTjanst } from "@/lib/tjanster";
 import { pageMeta } from "@/lib/seo";
-import { MATERIAL } from "@/lib/material";
+import { MATERIAL, KR_M2 } from "@/lib/material";
 import OmradenInline from "@/components/OmradenInline";
 import OmdomenInline from "@/components/OmdomenInline";
 import { takTestimonials } from "@/lib/testimonials";
@@ -75,24 +75,24 @@ const SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
       "Professionell takläggning i Stockholm av certifierade takläggare. Plåttak, tegeltak, papptak. Fast pris från start, ROT-avdrag, kostnadsfri offert.",
   },
   tegeltak: {
-    title: "Tegeltak Stockholm | från 1 500 kr/m² | Sands",
+    title: `Tegeltak Stockholm | från ${KR_M2.tegel} | Sands`,
     description:
       `Tegeltak i Stockholm från ${MATERIAL.tegel.prisM2.toLocaleString("sv-SE")} kr/m². Tegelpannor med 30 års garanti och ROT-avdrag. Certifierade takläggare, offert inom 72 h efter takkontroll.`,
   },
   plattak: {
-    title: "Plåttak Stockholm | från 1 800 kr/m² | Sands",
+    title: `Plåttak Stockholm | från ${KR_M2.plat} | Sands`,
     description:
-      "Plåttak i Stockholm från 1 800 kr/m². Bandtäckt, falsat eller klickfals. 30 års garanti, ROT-avdrag, certifierade takläggare i hela Stockholm.",
+      `Plåttak i Stockholm från ${KR_M2.plat}. Bandtäckt, falsat eller klickfals. 30 års garanti, ROT-avdrag, certifierade takläggare i hela Stockholm.`,
   },
   papptak: {
-    title: "Papptak Stockholm | från 800 kr/m² | Sands",
+    title: `Papptak Stockholm | från ${KR_M2.papp} | Sands`,
     description:
       `Papptak (takpapp) i Stockholm från ${MATERIAL.papp.prisM2.toLocaleString("sv-SE")} kr/m². Lång hållbarhet, fast pris och garanti på utförandet. ROT-avdrag, offert inom 72 h efter takkontroll.`,
   },
   betongtak: {
-    title: "Betongtak Stockholm | från 1 200 kr/m² | Sands",
+    title: `Betongtak Stockholm | från ${KR_M2.betong} | Sands`,
     description:
-      "Betongtak och betongpannor i Stockholm från 1 200 kr/m². 30 års garanti, ROT-avdrag, BraByggare-certifierad takläggare. Få prisförslag idag.",
+      `Betongtak och betongpannor i Stockholm från ${KR_M2.betong}. 30 års garanti, ROT-avdrag, BraByggare-certifierad takläggare. Få prisförslag idag.`,
   },
   taksakerhet: {
     title: "Taksäkerhet Stockholm | snörasskydd & gångbrygga | Sands",

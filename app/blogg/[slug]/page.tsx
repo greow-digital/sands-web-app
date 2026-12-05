@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import HeroBild from "@/components/ui/HeroBild";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -135,15 +136,7 @@ export default async function ArtikelPage({
           {a.image && (
             <>
               <div className="absolute inset-0 lg:left-auto lg:w-[68%]">
-                <Image
-                  src={a.image}
-                  alt={a.imageAlt ?? a.titel}
-                  fill
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes="(min-width: 1024px) 68vw, 100vw"
-                  className="object-cover opacity-40 lg:opacity-100"
-                />
+                <HeroBild src={a.image} alt={a.imageAlt ?? a.titel} className="object-cover opacity-40 lg:opacity-100" />
               </div>
               <div
                 className="absolute inset-0 lg:hidden"

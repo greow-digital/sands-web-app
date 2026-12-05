@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
+import HeroBild from "@/components/ui/HeroBild";
 import Link from "next/link";
-import Image from "next/image";
 import Etikett from "@/components/ui/Etikett";
 
 type Crumb = { label: string; href?: string };
@@ -161,15 +161,7 @@ export default function PageHero({
       {backgroundImage && (
         <>
           <div className="absolute inset-0 lg:left-auto lg:w-[72%]">
-            <Image
-              src={backgroundImage}
-              alt={imageAlt || ""}
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 72vw, 100vw"
-              className="object-cover opacity-45 lg:opacity-100"
-            />
+            <HeroBild src={backgroundImage} alt={imageAlt || ""} className="object-cover opacity-45 lg:opacity-100" />
           </div>
           <div
             className="absolute inset-0 lg:hidden"

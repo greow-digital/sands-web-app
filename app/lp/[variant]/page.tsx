@@ -180,7 +180,7 @@ export default async function Landningssida({
               </Etikett>
 
               <h1 className="type-display lg:!text-[60px] xl:!text-[68px]">
-                {v.h1},
+                {v.h1}
                 <br className="hidden lg:block" /> <span className="text-sand whitespace-nowrap">med fast pris</span>
               </h1>
 

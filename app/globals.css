@@ -1,16 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Äldre namn. Finns kvar tills alla sidor är flyttade till designsystemet
-     nedan, så att sidor som inte är omgjorda ser ut som förut. */
+  /* Äldre namn. Bara /tack läser dem (var(--color-blue-500), var(--color-dark)),
+     och den sidan får inte röras. All annan kod använder namnen nedan. */
   --color-primary: #2B74FC;
-  --color-primary-hover: #1D5FD9;
   --color-dark: #060607;
-  --color-bg-light: #F1F4F7;
-  --color-border: #BDBDBD;
-  --color-accent: #8A6227;
-  --color-trust-green: #085B69;
-  --color-white: #FFFFFF;
 
   /* ── Designsystemet (dec 2026) ───────────────────────────
      Källan är tokens.json i designsystemet. Ny kod använder de här
@@ -29,7 +23,6 @@
 
   /* Ytor */
   --color-surface: #ffffff;
-  --color-surface-subtle: #f8f9fb;
   --color-surface-muted: #f1f4f7;
   --color-brand-soft: #f2f6ff;
   --color-inverse: #07090d;
@@ -53,7 +46,6 @@
   --color-brand-on-inverse: #7aa9ff;
 
   /* Handling */
-  --color-brand: #2b74fc;
   --color-action: #1d5fd9;
   --color-action-hover: #1648b3;
 
@@ -61,13 +53,13 @@
   --color-line: #e5e9ef;
   --color-line-strong: #d2d8e0;
   --color-control: #838c9c;
-  --color-line-inverse: #5f6875;
 
   /* Signaler */
-  --color-trust: #085b69;
-  --color-trust-soft: #e4f1f2;
   --color-danger: #c8281e;
   --color-danger-soft: #fdf0ee;
+  /* Fel på mörk yta (glasfält): kant och text. */
+  --color-danger-inverse-line: #ff8a7a;
+  --color-danger-inverse: #ffb0a4;
   --color-star: #f5b700;
 
   /* Hörn. Egna namn så att Tailwinds rounded-lg med flera inte ändras på
@@ -99,8 +91,6 @@
    krämvitt), ljus sand på marinblått (9,7:1). Knappar förblir Sands-blå. */
 @theme {
   --color-sand: #8a6227;
-  --color-sand-soft: #f6eedf;
-  --color-sand-strong: #6e4e1f;
 }
 .pa-morkt {
   --color-sand: #e0bf85;
@@ -367,8 +357,8 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 999px;
   background: linear-gradient(
     to right,
-    var(--color-primary) 0%,
-    var(--color-primary) var(--progress, 0%),
+    var(--color-blue-500) 0%,
+    var(--color-blue-500) var(--progress, 0%),
     #E5E7EB var(--progress, 0%),
     #E5E7EB 100%
   );
@@ -382,7 +372,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 24px;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 3px solid var(--color-primary);
+  border: 3px solid var(--color-blue-500);
   box-shadow: 0 2px 8px rgba(43, 116, 252, 0.35);
   cursor: pointer;
   transition: transform 0.15s ease;
@@ -396,7 +386,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 24px;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 3px solid var(--color-primary);
+  border: 3px solid var(--color-blue-500);
   box-shadow: 0 2px 8px rgba(43, 116, 252, 0.35);
   cursor: pointer;
   transition: transform 0.15s ease;

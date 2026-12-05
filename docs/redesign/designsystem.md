@@ -1,6 +1,6 @@
 # Sands Entreprenad: designsystem (dec 2026)
 
-Det här är systemet så som det är byggt på startsidan och /offert. Källan är `app/globals.css` (`@theme` och `@utility`). Ny kod använder namnen nedan, aldrig hexvärden eller lösa pixelmått.
+Det här är systemet så som det är byggt på hela sajten (fas A till H, dec 2026). Källan är `app/globals.css` (`@theme` och `@utility`). Ny kod använder namnen nedan, aldrig hexvärden eller lösa pixelmått.
 
 ## Färg
 
@@ -22,15 +22,17 @@ Det här är systemet så som det är byggt på startsidan och /offert. Källan 
 | Sidfot | `inverse` | #07090d | Bara sidfoten |
 | Stjärnor | `star` | #f5b700 | Betyg |
 | Fel | `danger` #c8281e, `danger-soft` #fdf0ee | | Formulärfel på ljus yta |
+| Fel på mörkt | `danger-inverse` #ffb0a4 (text), `danger-inverse-line` #ff8a7a (kant) | | Formulärfel i glasfält |
 
 Regler:
 
 - Sektioner växlar mellan vitt, krämvitt och marinblått. Inga ljusgrå ytor.
-- Varm sand är accent i text och detaljer, aldrig knappfärg och aldrig stor yta. Den ersatte sand 5 dec 2026, som inte hörde till varumärket (Erik).
+- Varm sand är accent i text och detaljer, aldrig knappfärg och aldrig stor yta. Den ersatte den tegelröda accenten 5 dec 2026, som inte hörde till varumärket (Erik).
 - `sand` byter nyans efter ytan: mörk sand på vitt och krämvitt (5,1:1 mot krämvitt), ljus sand inuti `.pa-morkt` (9,7:1 mot `navy`). Ett vitt kort inuti en mörk sektion får `.pa-ljust`.
 - Sands-blått (`action`) är knappfärg, aldrig sektionsbakgrund.
 - Text på mörk yta: vit för rubriker, `white/85` för brödtext, `white/70` för underrader.
-- De gamla variablerna (`--color-primary`, `--color-dark`, `--color-bg-light` med flera) finns kvar för orörda sidor och tas bort i fas H.
+- De gamla variablerna är borttagna (fas H). Kvar finns bara `--color-primary` och `--color-dark`, som `/tack` läser. Den sidan får inte röras, och ingen annan kod använder dem.
+- Hexvärden förekommer bara i toningar (`linear-gradient` med marinblått i `rgba`), aldrig i klasser.
 
 ## Typografi
 
@@ -96,10 +98,19 @@ Rubriker har tät spärrning (-0,03 till -0,04em) och balanserad radbrytning. Et
 
 **CTA på bild.** Bild i full bredd med marinblå toning, etikett, stor rubrik och en knapp eller ett formulär.
 
+**Sektioner** (`components/sektioner/`). `Tabell`, `Stegkort`, `BildText`, `Bildpaneler`, `Tvadelad`, `Nyckeltal` (glasrutor i hero), `FaqSektion` (öppna svar), `InlineCta` och `AvslutCta` (bild i full bredd med kort formulär). `/byggstenar` visar alla på en sida (noindex).
+
+**Sidhuvud för undersidor.** `PageHero` (mörk med bild eller krämvit utan) och `tjanst/TjanstHero` (PageHero med offertstart och märkesrad). `Header overHero` + `PageHero underMeny` ger genomskinlig meny över bilden.
+
+**Listor med filter.** `ProjektGalleri` (per taktyp, 9 i taget) och `OmdomenLista` (per plattform, 12 i taget). Allt innehåll finns i HTML även när det är dolt.
+
 ## Bilder
 
 - Hero: `hero-skymning-desktop.webp` och `hero-skymning.webp` (mobil). Laddas direkt med hög prioritet.
+- Hero på undersidor går genom `components/ui/HeroBild.tsx`. Den ger mobilen en mindre fil (828 px, under ca 100 kB) när bilden finns i `lib/hero-bilder.ts`. Ny hero-bild över 100 kB: skapa en `-mobil.webp` bredvid och lägg till den där.
+- Bilderna serveras ooptimerade (`next.config.ts`), så filen i `public/images` är den besökaren laddar ner. Håll foton under ca 350 kB och högst 1600 px breda.
 - Skymningsbilder (`hero-offert.jpg`, `hero-priser.jpg`) passar bakom marinblått.
+- Shingel, altantak och eternit saknar egna bilder och lånar andra tjänsters.
 - Dagsljusbilder från projekt används i kort och paneler.
 - Inga bilder med inbränd text ("Före", "Efter") som dekor.
 
@@ -117,3 +128,10 @@ Rubriker har tät spärrning (-0,03 till -0,04em) och balanserad radbrytning. Et
 - Vita formulärkort mitt i en mörk sektion.
 - Ljusgrå sektioner och ramen på 1200 px.
 - Hexvärden och lösa pixelmått i sidfiler.
+
+## Tillgänglighet
+
+- En H1 per sida och inga hopp i rubriknivåerna (kontrollerat på 98 sidor).
+- Svepbara rader utan länkar i sig är nåbara med tangentbord (`tabIndex={0}`, `role="group"`, `aria-label`).
+- De stora, bleka siffrorna (01, 02, 03) är dekor och har `aria-hidden`. De klarar inte kontrastkravet och ska aldrig bära information.
+- Textlänkar i löptext använder `text-link` (5,6:1), inte varumärkesblått (4,2:1).

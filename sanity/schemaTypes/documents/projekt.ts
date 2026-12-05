@@ -241,7 +241,7 @@ export const projekt = defineType({
       by: [{ field: "ar", direction: "desc" }],
     },
     {
-      title: "Titel (A–Ö)",
+      title: "Titel (A till Ö)",
       name: "titelAsc",
       by: [{ field: "title", direction: "asc" }],
     },

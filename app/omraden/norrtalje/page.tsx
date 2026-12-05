@@ -16,7 +16,7 @@ import Etikett from "@/components/ui/Etikett";
 import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { Stjarnor } from "@/components/Byggblock";
 import { Grannar, HeroFakta, Markesrad } from "@/components/omrade/Omradesdelar";
-import { MATERIAL, FLAGGSKEPP_KVM, FLAGGSKEPP_PRIS, prisEfterRot } from "@/lib/material";
+import { MATERIAL, FLAGGSKEPP_KVM, FLAGGSKEPP_PRIS, prisEfterRot, KR_M2 } from "@/lib/material";
 import { pageMeta } from "@/lib/seo";
 import { client } from "@/sanity/lib/client";
 import { ALL_PROJEKT_QUERY } from "@/sanity/lib/queries";
@@ -40,7 +40,7 @@ export const metadata: Metadata = pageMeta({
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Vad kostar ett takbyte i Norrtälje?",
-    a: "De flesta villatak på 120-160 m² landar mellan ca 150 000 och 250 000 kr beroende på material, som riktpris efter 30 % ROT-avdrag. Betongpannor från ca 1 200 kr/m², tegel från ca 1 500 kr/m². Du får ett bindande fast pris efter en kostnadsfri takkontroll.",
+    a: `De flesta villatak på 120-160 m² landar mellan ca 150 000 och 250 000 kr beroende på material, som riktpris efter 30 % ROT-avdrag. Betongpannor från ca ${KR_M2.betong}, tegel från ca ${KR_M2.tegel}. Du får ett bindande fast pris efter en kostnadsfri takkontroll.`,
   },
   {
     q: "Byter ni tak på fritidshus och sommarstugor?",
@@ -180,7 +180,7 @@ export default async function NorrtaljePage() {
             { label: "Områden", href: "/omraden" },
             { label: "Norrtälje" },
           ]}
-          backgroundImage="/images/hero-sands-construction.jpg"
+          backgroundImage="/images/hero-sands-construction.webp"
           imageAlt="Sands Entreprenads servicebilar vid ett pågående takbyte"
           under={
             // data-hero-anchor: mobilbaren i botten tar över när
@@ -238,7 +238,7 @@ export default async function NorrtaljePage() {
 
         {/* ── Sektion 1 ────────────────────────── */}
         <BildText
-          bild="/images/hero-dannemora.jpg"
+          bild="/images/hero-dannemora.webp"
           alt="Vit trävilla med nylagt rött tegeltak"
           etikett="Norrtälje kommun & Roslagen"
           rubrik="Din takläggare i Roslagen"

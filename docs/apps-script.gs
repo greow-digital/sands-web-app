@@ -1,5 +1,5 @@
 /**
- * Sands Entreprenad — lead webhook
+ * Sands Entreprenad: lead webhook
  *
  * Tar emot POST från sandsab.se (/api/lead), lägger till rad i
  * kalkylarket och skickar mejl till erik@greow.digital.

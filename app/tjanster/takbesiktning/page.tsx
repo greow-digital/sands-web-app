@@ -69,7 +69,7 @@ const faq = [
   // Flyttad hit från startsidan: den här sidan äger frågan om akuta problem.
   {
     q: "Mitt tak läcker, vad gör jag?",
-    a: "Kontakta oss för en kostnadsfri takkontroll. Vi inspekterar taket, identifierar orsaken till läckaget och ger dig ett fast pris på åtgärd, ofta samma dag.",
+    a: "Boka en kostnadsfri takkontroll. Vi inspekterar taket, identifierar orsaken till läckaget och ger dig ett fast pris på åtgärd, ofta samma dag.",
   },
   // Ligger sist och lämnar över till avsnittet om oberoende besiktning nedanför.
   {
@@ -230,7 +230,7 @@ export default function TakbesiktningPage() {
             { label: "Tjänster", href: "/tjanster" },
             { label: "Takbesiktning" },
           ]}
-          bild="/images/bromma-tak-hero.jpg"
+          bild="/images/bromma-tak-hero.webp"
           bildAlt="Takbesiktning utförd av certifierad takläggare"
           sida="/tjanster/takbesiktning"
         />

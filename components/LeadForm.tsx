@@ -182,7 +182,7 @@ export default function LeadForm({
 
   // Field-by-field tracking: fire form_field_complete för varje fält
   // när det förlorar fokus med ett ifyllt värde. completedFields-ref
-  // ser till att samma fält bara räknas en gång per session — om
+  // ser till att samma fält bara räknas en gång per session: om
   // användaren redigerar och blurrar igen registreras det inte två
   // gånger. Identifierar var användare droppar av i formuläret.
   const completedFields = useRef(new Set<string>());
@@ -337,7 +337,7 @@ export default function LeadForm({
     mork
       ? `w-full ${kompakt ? "h-12" : "h-14"} px-4 rounded-option text-[16px] text-white placeholder:text-white/45 outline-none border backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-150 ${
           hasError
-            ? "border-[#ff8a7a] bg-[#ff8a7a]/15"
+            ? "border-danger-inverse-line bg-danger-inverse-line/15"
             : "border-white/20 bg-white/10 hover:border-white/45 focus:border-white focus:bg-white/[0.16] focus:ring-2 focus:ring-white/25"
         }`
       : `w-full ${kompakt ? "h-12 rounded-field text-[15px]" : "h-14 rounded-option text-[16px]"} px-4 text-ink placeholder:text-subtle outline-none border transition-[border-color,box-shadow,background-color] duration-150 ${
@@ -354,7 +354,7 @@ export default function LeadForm({
   const labelStyle = {
     color: mork ? "#fff" : "var(--color-ink)",
   };
-  const felCls = mork ? "text-xs font-medium text-[#ffb0a4] mt-1.5" : "text-xs font-medium text-danger mt-1";
+  const felCls = mork ? "text-xs font-medium text-danger-inverse mt-1.5" : "text-xs font-medium text-danger mt-1";
   const valfrittCls = mork ? "text-white/55 font-normal" : "text-subtle font-normal";
 
   return (

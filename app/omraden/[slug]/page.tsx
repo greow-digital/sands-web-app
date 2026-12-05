@@ -39,7 +39,7 @@ export async function generateStaticParams() {
 // use the shared template. Descriptions are otherwise auto-built from the
 // ort's stadsdelar so each area page gets a specific, ~150-char meta
 // description (thin/generic descriptions get overridden by Google with
-// on-page text — see the Järfälla SERP where our old desc was ignored).
+// on-page text, see the Järfälla SERP where our old desc was ignored).
 // shortTitle: true -> omit "30 års" from title to stay ≤60 chars (long slugs).
 const OMRADE_CONFIG: Record<
   string,
@@ -178,7 +178,7 @@ export default async function OmradesPage({
             { label: "Områden", href: "/omraden" },
             { label: ort.name },
           ]}
-          backgroundImage="/images/bromma-tak-hero.jpg"
+          backgroundImage="/images/bromma-tak-hero.webp"
           imageAlt={`Takläggning i ${ort.name}`}
           under={
             // data-hero-anchor: mobilbaren i botten tar över när
@@ -259,7 +259,7 @@ export default async function OmradesPage({
                 />
                 <div className="group relative aspect-[4/3] lg:aspect-[4/5] rounded-panel overflow-hidden bg-navy">
                   <Image
-                    src="/images/hero-dannemora.jpg"
+                    src="/images/hero-dannemora.webp"
                     alt="Vit trävilla med nylagt rött tegeltak"
                     fill
                     sizes="(max-width: 1024px) 100vw, 45vw"

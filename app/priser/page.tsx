@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import HeroBild from "@/components/ui/HeroBild";
 import Link from "next/link";
 import Image from "next/image";
 import Header from "@/components/Header";
@@ -16,7 +17,7 @@ import Pilbricka from "@/components/ui/Pilbricka";
 import { ButtonLink } from "@/components/ui/Button";
 import { Bock, Stjarnor } from "@/components/Byggblock";
 import { AVG_RATING, TOTAL_REVIEWS } from "@/lib/testimonials";
-import { FLAGGSKEPP_KVM, FLAGGSKEPP_PRIS, MATERIAL } from "@/lib/material";
+import { FLAGGSKEPP_KVM, FLAGGSKEPP_PRIS, MATERIAL, tusental, KR_M2 } from "@/lib/material";
 
 import { pageMeta } from "@/lib/seo";
 
@@ -24,7 +25,7 @@ export const metadata: Metadata = pageMeta({
   path: "/priser",
   title: "Vad kostar takbyte i Stockholm? Pris per m² 2026 | Sands",
   description:
-    "Räkna på takbyte i Stockholm: pris per kvadratmeter för betongtak från 1 200 kr/m², tegeltak 1 500, plåttak 1 800. Villa 140 m² från 169 000 kr efter ROT.",
+    `Räkna på takbyte i Stockholm: pris per kvadratmeter för betongtak från ${KR_M2.betong}, tegeltak ${tusental(MATERIAL.tegel.prisM2)}, plåttak ${tusental(MATERIAL.plat.prisM2)}. Villa 140 m² från 169 000 kr efter ROT.`,
 });
 
 /** Formaterar heltal med tusentalsmellanrum: 120000 -> "120 000". */
@@ -191,15 +192,7 @@ export default function PriserPage() {
             flödet direkt under rubriken. */}
         <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white">
           <div className="absolute inset-0 lg:left-auto lg:w-[70%]">
-            <Image
-              src="/images/bromma-tak-efter.jpg"
-              alt="Villa i Stockholm med nytt tak"
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 70vw, 100vw"
-              className="object-cover opacity-35 lg:opacity-60"
-            />
+            <HeroBild src="/images/bromma-tak-efter.webp" alt="Villa i Stockholm med nytt tak" className="object-cover opacity-35 lg:opacity-60" />
           </div>
           <div
             className="absolute inset-0 lg:hidden"
@@ -477,10 +470,6 @@ export default function PriserPage() {
             </div>
           </div>
         </section>
-
-        {/* Referensprojekten är medvetet avstängda på prissidan. Komponenten
-            och datan i lib/referensprojekt.ts ligger kvar för framtida bruk,
-            men sidan ska inte bero på att en slug-matchning lyckas. */}
 
         <OmradenInline />
 

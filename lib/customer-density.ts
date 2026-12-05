@@ -5,7 +5,7 @@
  * (i.e. scripts/geocode-customers.ts has not been run with --execute).
  *
  * The JSON file is the only artifact from the customer registry that lives
- * in the repo — and only as k-anonymous cell counts, never individual
+ * in the repo, and only as k-anonymous cell counts, never individual
  * addresses or coordinates.
  */
 
@@ -26,6 +26,7 @@ export function getCustomerDensity(): {
 } {
   try {
     // Dynamic require so missing file at build time doesn't break compile
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const data = require("./customer-density.json") as DensityFile;
     return {
       cells: data.cells,

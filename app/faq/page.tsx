@@ -5,6 +5,7 @@ import PageHero from "@/components/PageHero";
 import AvslutCta from "@/components/sektioner/AvslutCta";
 import { Fragor } from "@/components/Byggblock";
 import { pageMeta } from "@/lib/seo";
+import { KR_M2 } from "@/lib/material";
 
 export const metadata: Metadata = pageMeta({
   path: "/faq",
@@ -42,7 +43,7 @@ const kategorier = [
     faq: [
       {
         q: "Vad kostar en takomläggning i Stockholm?",
-        a: "Priset varierar beroende på material och takets förutsättningar. Som riktlinje: betongtak från ca 1 200 kr/m², tegeltak från ca 1 500 kr/m², plåttak från ca 1 800 kr/m², alla priser efter ROT-avdrag. Vi ger alltid fast pris efter takkontroll.",
+        a: `Priset varierar beroende på material och takets förutsättningar. Som riktlinje: betongtak från ca ${KR_M2.betong}, tegeltak från ca ${KR_M2.tegel}, plåttak från ca ${KR_M2.plat}, alla priser efter ROT-avdrag. Vi ger alltid fast pris efter takkontroll.`,
       },
       {
         q: "Kan jag använda ROT-avdrag?",

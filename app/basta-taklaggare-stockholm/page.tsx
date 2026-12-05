@@ -24,6 +24,7 @@ import Pilbricka from "@/components/ui/Pilbricka";
 import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { Bock, Fragor, Stjarnor } from "@/components/Byggblock";
 import type { Testimonial } from "@/lib/testimonials";
+import { KR_M2, MATERIAL, tusental } from "@/lib/material";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.sandsab.se/basta-taklaggare-stockholm" },
@@ -144,7 +145,7 @@ const fragor = [
   },
   {
     q: "Vad kostar det att anlita takläggare i Stockholm?",
-    a: "Marknadspris för ett komplett takbyte i Stockholm 2026 ligger på 1 200–1 800 kr/m² efter ROT-avdrag beroende på material. Betongtak är billigast, plåt och tegel dyrare. Misstänk offerter som ligger väsentligt under marknadspris, ofta saknas något i specifikationen.",
+    a: `Marknadspris för ett komplett takbyte i Stockholm 2026 ligger på ${tusental(MATERIAL.betong.prisM2)}–${KR_M2.plat} efter ROT-avdrag beroende på material. Betongtak är billigast, plåt och tegel dyrare. Misstänk offerter som ligger väsentligt under marknadspris, ofta saknas något i specifikationen.`,
     href: "/priser",
     hrefLabel: "Se riktpriser per taktyp",
   },
@@ -158,7 +159,7 @@ const fragor = [
   },
   {
     q: "Hur lång tid tar ett takbyte i Stockholm?",
-    a: "För en normalvilla på 120–160 kvm tar ett komplett takbyte 1–2 veckor inklusive ställning och takkontroll. Vid eternitsanering tillkommer 2–3 dagar för saneringen som utförs av certifierad partner. Vintertid (november–februari) kan tidplanen påverkas av väder och kortare arbetsdagar.",
+    a: "För en normalvilla på 120–160 kvm tar ett komplett takbyte 1–2 veckor inklusive ställning och takkontroll. Vid eternitsanering tillkommer 2–3 dagar för saneringen som utförs av certifierad partner. Vintertid (november till februari) kan tidplanen påverkas av väder och kortare arbetsdagar.",
   },
 ];
 
@@ -228,7 +229,7 @@ export default async function BastaTaklaggareStockholm() {
     telephone: "08-28 38 88",
     email: "info@sandsab.se",
     image: "https://www.sandsab.se/og-image.jpg",
-    priceRange: "från 1 200 kr/m²",
+    priceRange: `från ${KR_M2.betong}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Spjutvägen 5A",
@@ -283,7 +284,7 @@ export default async function BastaTaklaggareStockholm() {
             { label: "Hem", href: "/" },
             { label: "Stockholms bästa takläggare" },
           ]}
-          backgroundImage="/images/bromma-tak-hero.jpg"
+          backgroundImage="/images/bromma-tak-hero.webp"
           imageAlt="Takläggning i Stockholm från Sands Entreprenad"
           under={<Nyckeltal tal={stats} />}
         />
@@ -542,7 +543,7 @@ export default async function BastaTaklaggareStockholm() {
                 />
                 <div className="group relative aspect-[4/3] lg:aspect-[4/5] rounded-panel overflow-hidden bg-navy">
                   <Image
-                    src="/images/hero-dannemora.jpg"
+                    src="/images/hero-dannemora.webp"
                     alt="Äldre villa med nylagt tegeltak"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"

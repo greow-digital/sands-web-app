@@ -86,7 +86,7 @@ export default function TjansterPage() {
                 </div>
                 <div className="relative min-h-[220px] lg:min-h-[420px] overflow-hidden order-1 lg:order-2">
                   <Image
-                    src={forst.image ?? "/images/bromma-tak-hero.jpg"}
+                    src={forst.image ?? "/images/bromma-tak-hero.webp"}
                     alt={forst.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 55vw"

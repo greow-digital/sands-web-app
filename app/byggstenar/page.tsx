@@ -212,7 +212,7 @@ export default async function Byggstenar() {
 
           {/* ── BILD OCH TEXT ─────────────────────── */}
           <BildText
-            bild="/images/bromma-tak-fore.jpg"
+            bild="/images/bromma-tak-fore.webp"
             alt="Slitet tegeltak med urblekta och skadade pannor, sett ovanifrån"
             rubrik="Läcker taket? Fuktskador, ruttna läkt eller trasiga pannor?"
             bildTillHoger

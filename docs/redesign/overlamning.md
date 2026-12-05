@@ -10,7 +10,7 @@ Skriven 5 dec 2026 för den som tar över arbetet i en ny session. Läs den här
 | Planen för resten | `docs/redesign/plan-resten.md` (faser A till H, uttrycket, besluten) |
 | Auditen och siffrorna | `docs/redesign/audit-och-plan.md`, avsnitt 1 till 4 |
 | Projektregler | `CLAUDE.md`, `AGENTS.md`, `SEO.md` |
-| Designsystemet | `docs/redesign/designsystem.md` (det som faktiskt är byggt). Artefakten "Sands Entreprenad Design System" är äldre och uppdateras i fas H |
+| Designsystemet | `docs/redesign/designsystem.md` (det som faktiskt är byggt). Artefakten "Sands Entreprenad Design System" är äldre än koden |
 
 ## Uppdraget
 
@@ -39,7 +39,7 @@ Uttrycket står samlat i `plan-resten.md` under "Uttrycket som gäller".
 
 ## Byggstenar som finns
 
-- `app/globals.css`: tokens i `@theme` (`navy`, `navy-deep`, `cream`, `tegel`, `action` med flera, radierna `field`, `option`, `card`, `panel`) och verktygsklasserna `type-display` till `type-eyebrow`, `ram`, `luft`, `fram` (tonar in vid skroll), `glid` (långsam bildrörelse). `.pa-morkt` sätts på mörka sektioner och styr fokusring och autofyll.
+- `app/globals.css`: tokens i `@theme` (`navy`, `navy-deep`, `cream`, `sand`, `action` med flera, radierna `field`, `option`, `card`, `panel`) och verktygsklasserna `type-display` till `type-eyebrow`, `ram`, `luft`, `fram` (tonar in vid skroll), `glid` (långsam bildrörelse). `.pa-morkt` sätts på mörka sektioner och styr fokusring och autofyll.
 - `components/ui/Button.tsx`: `ButtonLink`, `Button`, `ArrowLink`, `knappKlass`.
 - `components/ui/SectionHeader.tsx`, `components/ui/Svep.tsx`.
 - `components/Header.tsx`: `overHero` ger genomskinlig meny över mörk hero.
@@ -58,7 +58,8 @@ Uttrycket står samlat i `plan-resten.md` under "Uttrycket som gäller".
 
 ## Arbetssätt i molnmiljön
 
-- Sanity, Google Maps och vercel.com nås inte. Startsidan, /projekt och allt annat som hämtar från Sanity svarar 500 lokalt utan en mock som låter `fetch` mot `sanity.io` svara med påhittade projekt. Sådana sidor måste ses i förhandsvisningen.
+- Sanity, Google Maps, vercel.com och sandsab.se nås inte. Startsidan, /projekt och allt annat som hämtar från Sanity svarar 500 lokalt utan en mock. Sanity-klienten använder `fetch` i dev men `node:https` i byggets arbetare, så en mock som ska klara `next build` måste styra om båda (till exempel till en liten lokal server) och laddas med `NODE_OPTIONS=--require=<fil>`. Sådana sidor måste också ses i förhandsvisningen.
+- `next start` byter namn på processen till `next-server`. Stoppa den med `fuser -k <port>/tcp`, annars ligger en gammal server kvar och serverar fel filer.
 - Flödestester: `PW_CHROMIUM=/opt/pw-browsers/chromium UTAN_SANITY=1 npm run test:e2e -- --trace off`. Startsidans test hoppas över utan Sanity.
 - Före varje commit: `npx tsc --noEmit`, eslint på ändrade filer, `npm run regelkoll -- --staged`.
 - Förhandsvisningens adress: `gh api "repos/greow-digital/sands-web-app/deployments?sha=<sha>"` och sedan `…/deployments/<id>/statuses`, fältet `environment_url`.
@@ -74,4 +75,4 @@ Uttrycket står samlat i `plan-resten.md` under "Uttrycket som gäller".
 
 ## Nästa steg
 
-Fas A i `plan-resten.md`: de gemensamma byggstenarna. Därefter B till H i ordning.
+Fas A till H är byggda (5 dec 2026). Kvar: Eriks godkännande i förhandsvisningen, punkterna under "Kvar på det som redan är byggt" i `plan-resten.md`, och sedan en PR mot `main` när Erik ber om det.

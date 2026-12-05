@@ -128,7 +128,22 @@ Glasrutorna är beslutade (beslut 1). Kontaktfälten är desamma som i dag: tele
 - Designsystem-artefakten uppdateras så att den visar det som faktiskt byggdes.
 - `SEO.md` och `CLAUDE.md` uppdateras där besluten ändrat reglerna.
 
+**Byggt 5 dec 2026.**
+
+- Borttaget efter kontroll att inget använder dem: `HeroVideo`, `InstagramFeed`, `Referensprojekt` (med `lib/referensprojekt.ts`), `StatsRow`, `TrustPillars`, `TaktestWidget` och `TaktestWidgetLoader`.
+- Gamla färgvariabler och oanvända tokens är borta ur `globals.css`. Kvar är `--color-primary` och `--color-dark`, som bara `/tack` läser.
+- `npm run regelkoll -- --alla` är rent (90 avvikelser rättade). Priser per m² i copy, metadata och JSON-LD kommer nu ur `KR_M2` i `lib/material.ts`. Texten på sidan är densamma som förut.
+- Jämfört mot `main` på 98 sidor: titel, beskrivning, canonical, robots, H1 och JSON-LD-typer är oförändrade. Skillnader: två FAQ-svar (se nedan) och att 404-sidan inte längre har brödsmulor i JSON-LD.
+- Textändringar: "Kontakta oss för en kostnadsfri takkontroll" blev "Boka en kostnadsfri takkontroll" (FAQ på takbesiktning), "november–februari" blev "november till februari" (köpguiden). H1 på /lp fick tillbaka sin lydelse utan komma.
+- Prestanda, Lighthouse mobil lokalt mot samma testdata, före och efter: startsidan 98 och 97 (LCP 2,3 och 2,5 s), /priser 84 och 94 (4,4 och 3,0 s), /lp/taklaggare 100 och 97 (1,5 och 2,5 s), /offert 100 och 100, /tjanster/betongtak 96 och 99, /tjanster/taklaggning 85 och 100 (4,4 och 1,4 s), /omraden/taby 84 och 97 (4,4 och 2,6 s). Tillgänglighet 95 till 97 före, 96 till 100 efter.
+- Det som gav mest: mindre hero-bilder för mobil (`HeroBild`, `lib/hero-bilder.ts`), omkomprimerade foton och `badrum.png` på 8 MB som blev en JPG på 110 kB.
+- PageSpeed Insights mot förhandsvisningen är inte kört härifrån (Vercel och sandsab.se nås inte från molnmiljön). Kör det i webbläsaren före släpp.
+
 ## Kvar på det som redan är byggt
+
+- `TaktestCta` (startsidan och takläggningssidan) är en klarblå panel. Designsystemet säger att blått inte är sektionsyta. Erik avgör om den ska bli marinblå.
+- Takläggningssidan är ca 24 400 px på mobil och köpguiden ca 21 400 px.
+- `docs/apps-script.gs` har långa tankstreck i mejlets ämnesrad och text. Filen speglar skriptet som körs hos Google och ändras bara tillsammans med det.
 
 - Startsidan är ungefär 15 900 px på mobil. Målet i auditen var 12 000. Sidfoten och de öppna FAQ-svaren är störst.
 - BraByggares och Offertas rena logotyper saknas (vi har bara märkena), och Moniers märke är 170 px brett. Bättre filer behövs.

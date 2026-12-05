@@ -212,15 +212,15 @@ export default async function TaklaggningPage() {
   // för flera sektioner när typ-fältet inte matchade tydligt.)
   const serviceImages = {
     takbyte: {
-      src: "/images/bromma-tak-takbyte.jpg",
+      src: "/images/bromma-tak-takbyte.webp",
       alt: "Villa i Bromma med nytt tegeltak efter takbyte av Sands Entreprenad",
     },
     omlaggning: {
-      src: "/images/bromma-tak-efter.jpg",
+      src: "/images/bromma-tak-efter.webp",
       alt: "Nylagt tvåkupigt lertegel sett ovanifrån efter takomläggning",
     },
     renovering: {
-      src: "/images/hero-sands-construction.jpg",
+      src: "/images/hero-sands-construction.webp",
       alt: "Takrenovering av Sands Entreprenad",
     },
   } as const;
@@ -318,7 +318,7 @@ export default async function TaklaggningPage() {
             { label: "Tjänster", href: "/tjanster" },
             { label: "Takläggning" },
           ]}
-          bild="/images/bromma-tak-hero.jpg"
+          bild="/images/bromma-tak-hero.webp"
           bildAlt="Villa i Stockholm med nylagt tak"
           sida="/tjanster/taklaggning"
           fran="taklaggning"
@@ -810,7 +810,7 @@ export default async function TaklaggningPage() {
                   className="pa-morkt group relative flex min-h-[400px] lg:min-h-[480px] flex-col justify-end overflow-hidden rounded-panel bg-navy text-white"
                 >
                   <Image
-                    src={getTjanst(card.id)?.image ?? "/images/bromma-tak-hero.jpg"}
+                    src={getTjanst(card.id)?.image ?? "/images/bromma-tak-hero.webp"}
                     alt=""
                     fill
                     sizes="(max-width: 768px) 100vw, 650px"

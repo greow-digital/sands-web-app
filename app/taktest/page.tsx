@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import HeroBild from "@/components/ui/HeroBild";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -77,15 +77,7 @@ export default function TaktestPage() {
             vänster och flödet som glasruta till höger på marinblått. */}
         <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white">
           <div className="absolute inset-0 lg:left-auto lg:w-[70%]">
-            <Image
-              src="/images/hero-offert.jpg"
-              alt=""
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 70vw, 100vw"
-              className="object-cover object-[70%_50%] opacity-35 lg:opacity-55"
-            />
+            <HeroBild src="/images/hero-offert.jpg" alt="" className="object-cover object-[70%_50%] opacity-35 lg:opacity-55" />
           </div>
           <div
             className="absolute inset-0 lg:hidden"

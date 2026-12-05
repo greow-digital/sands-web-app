@@ -85,7 +85,7 @@ export function Omdomen({
 
       {/* data-nosnippet: Google ska inte plocka omdömestext som snippet. */}
       <div className="ram !px-0 lg:!px-8" data-nosnippet>
-        <div className="flex lg:grid lg:grid-cols-3 gap-4 lg:gap-6 overflow-x-auto snap-x snap-mandatory scroll-px-4 px-4 sm:px-6 lg:px-0 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div tabIndex={0} role="group" aria-label="Omdömen från kunder, svep i sidled" className="flex lg:grid lg:grid-cols-3 gap-4 lg:gap-6 overflow-x-auto snap-x snap-mandatory scroll-px-4 px-4 sm:px-6 lg:px-0 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {urval.map((o) => (
             <Omdomeskort
               key={`${o.name}-${o.datumISO}`}

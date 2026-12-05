@@ -4,7 +4,7 @@ import MobileCTA from "@/components/MobileCTA";
 import PhoneClickTracker from "@/components/PhoneClickTracker";
 import ClickIdCapture from "@/components/ClickIdCapture";
 import ThirdPartyScripts from "@/components/ThirdPartyScripts";
-import { FLAGGSKEPP_PRIS } from "@/lib/material";
+import { FLAGGSKEPP_PRIS, KR_M2 } from "@/lib/material";
 import { AVG_RATING } from "@/lib/testimonials";
 import "./globals.css";
 
@@ -109,7 +109,7 @@ export default function RootLayout({
                 "https://www.eniro.se/sands+entreprenad+stockholm+ab+solna/129401425/firma",
                 "https://bygg.se/sands-entreprenad-jarfalla-ab/",
               ],
-              priceRange: "från 1 200 kr/m²",
+              priceRange: `från ${KR_M2.betong}`,
               description:
                 "Takläggare i Stockholm, certifierad Monier Takpartner med upp till 30 års garanti. Takbyte, takomläggning och lägga om tak med fast pris.",
             }),

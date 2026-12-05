@@ -61,7 +61,7 @@ export default function OmdömenPage() {
 
         <PageHero
           underMeny
-          backgroundImage="/images/solna-uteplats-skymning.jpg"
+          backgroundImage="/images/solna-uteplats-skymning.webp"
           eyebrow="Kundomdömen"
           title="Vad våra"
           titleAccent="kunder säger"
