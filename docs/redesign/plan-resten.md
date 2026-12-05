@@ -96,6 +96,8 @@ Glasrutorna är beslutade (beslut 1). Kontaktfälten är desamma som i dag: tele
 - `app/tjanster/page.tsx` (276 rader): tjänsterna som bildkort, som taktyperna på startsidan.
 - JSON-LD (RoofingContractor och FAQPage) och synonymerna kontrolleras per sida.
 
+**Byggt 5 dec 2026.** Alla tjänstesidor har startsidans hero med offertstart (`components/tjanst/TjanstHero.tsx`). Fasad, badrum, kök och totalentreprenad har i stället det korta formuläret kvar i heron, i glasfält, eftersom frågan om takärende inte passar där. Sidospaltens formulär är borta på alla sidor och ligger i avslutningen. /tjanster/taklaggning behåller formId `taklaggning_hero` via `fran=taklaggning`. FAQ-svaren på takläggning och takbesiktning är nu öppna, som `SEO.md` kräver. Nya delar: `sektioner/Bildpaneler`, `sektioner/Tvadelad`, `tjanst/Bocklista`. Flödestester i `e2e/tjanst.spec.ts`. JSON-LD är orörd: mallen har `Service` med `LocalBusiness` som leverantör, inte `RoofingContractor`, vilket bör rättas i fas H.
+
 ### Fas E. Områden
 
 - `app/omraden/[slug]/page.tsx` (510 rader, mall för alla orter), `app/omraden/norrtalje/page.tsx` (573 rader), `app/omraden/page.tsx`.

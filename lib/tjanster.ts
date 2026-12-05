@@ -30,7 +30,9 @@ export type Tjanst = {
 };
 
 const bildKarta: Record<string, string> = {
-  taklaggning: "/images/takdiagram.jpg",
+  // Diagrammet (takdiagram.jpg) visas på /tjanster/taklaggning, bland det
+  // som ingår. Som kortbild används sidans egen herobild (fas D, dec 2026).
+  taklaggning: "/images/bromma-tak-hero.jpg",
   tegeltak: "/images/taktyp-tegeltak.jpg",
   betongtak: "/images/taktyp-betongtak.jpg",
   plattak: "/images/taktyp-plattak.jpg",

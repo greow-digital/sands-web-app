@@ -71,11 +71,13 @@ export default async function OffertPage({
   const sp = await searchParams;
   const forval = ARENDEN.find((a) => a === sp.arende);
   const plats: Plats =
-    sp.fran === "startsida" || sp.fran === "tjanst" || sp.fran === "omrade" ? sp.fran : "offert";
+    sp.fran === "startsida" || sp.fran === "tjanst" || sp.fran === "taklaggning" || sp.fran === "omrade"
+      ? sp.fran
+      : "offert";
   // Sidan offertstarten låg på (tjänste- och områdessidor). Bara en adress
   // av rätt form följer med i meddelandet.
   const sida =
-    (plats === "tjanst" || plats === "omrade") &&
+    (plats === "tjanst" || plats === "taklaggning" || plats === "omrade") &&
     typeof sp.sida === "string" &&
     /^\/(tjanster|omraden)\/[a-z0-9-]+$/.test(sp.sida)
       ? sp.sida

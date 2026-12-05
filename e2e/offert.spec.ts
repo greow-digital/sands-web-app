@@ -59,4 +59,15 @@ test.describe("Offertsidan /offert", () => {
     expect(leads[0]).toMatchObject({ formId: "tjanst_hero" });
     expect(leads[0].message).toContain("Från tjänstesidan: läckage eller skada");
   });
+
+  // /tjanster/taklaggning hade formId taklaggning_hero på formuläret i
+  // heron och behåller det när heron leder hit (fas D, dec 2026).
+  test("offertstart från /tjanster/taklaggning ger taklaggning_hero och sidans adress", async ({ page }) => {
+    const leads = await forbered(page);
+    await page.goto("/offert?arende=lackage&fran=taklaggning&sida=%2Ftjanster%2Ftaklaggning");
+    const flode = page.locator("#formular");
+    await skicka(page, flode, "Få kostnadsfri offert");
+    expect(leads[0]).toMatchObject({ formId: "taklaggning_hero" });
+    expect(leads[0].message).toContain("Från tjänstesidan /tjanster/taklaggning: läckage eller skada");
+  });
 });

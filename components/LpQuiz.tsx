@@ -94,7 +94,7 @@ const I_OFFERTEN = [
 type GtagFn = (event: string, name: string, params: object) => void;
 
 /** Var flödet ligger. Styr formId, källan i spårningen och meddelandet. */
-export type Plats = "lp" | "startsida" | "offert" | "tjanst" | "omrade";
+export type Plats = "lp" | "startsida" | "offert" | "tjanst" | "taklaggning" | "omrade";
 
 // scrollMt: startsidan har en fast meny på 64/80 px som kortet annars
 // hamnar under när det flyttas upp. /lp saknar meny.
@@ -118,6 +118,14 @@ const PLATSER: Record<Plats, { formId: string; etikett: string; fran: string; sc
   // Samma formId som formulären som låg i deras hero tidigare.
   tjanst: {
     formId: "tjanst_hero",
+    etikett: "tjanstesida",
+    fran: "Från tjänstesidan",
+    scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
+  },
+  // /tjanster/taklaggning hade ett eget formId i heron (taklaggning_hero)
+  // och behåller det, så att sidan går att skilja ut i GA4 som förut.
+  taklaggning: {
+    formId: "taklaggning_hero",
     etikett: "tjanstesida",
     fran: "Från tjänstesidan",
     scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",

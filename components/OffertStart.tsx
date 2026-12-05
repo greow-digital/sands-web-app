@@ -26,11 +26,13 @@ import { ButtonLink } from "@/components/ui/Button";
 type Arende = "byta" | "lagga-om" | "lackage" | "annat";
 
 /** Var starten ligger. Styr formId och källa när flödet skickas på /offert. */
-export type OffertStartFran = "startsida" | "tjanst" | "omrade";
+export type OffertStartFran = "startsida" | "tjanst" | "taklaggning" | "omrade";
 
 const FORM_ID: Record<OffertStartFran, string> = {
   startsida: "home_hero",
   tjanst: "tjanst_hero",
+  // /tjanster/taklaggning behåller sitt eget formId från tiden med formulär i heron.
+  taklaggning: "taklaggning_hero",
   omrade: "omrade_hero",
 };
 
