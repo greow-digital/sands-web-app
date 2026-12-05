@@ -418,3 +418,13 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 16px;
   }
 }
+
+/* Autofyll på mörk yta: webbläsarens ljusa bakgrund byts mot glasfältets,
+   så att ifyllda fält ser ut som de andra. */
+.pa-morkt input:-webkit-autofill,
+.pa-morkt textarea:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  box-shadow: 0 0 0 1000px #1b2a4a inset;
+  transition: background-color 9999s ease-out;
+}

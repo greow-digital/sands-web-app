@@ -6,6 +6,7 @@ import {
   type UseFormRegisterReturn,
 } from "react-hook-form";
 import { useId, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { leadSourceFor } from "@/lib/lead-source";
 import { telefonFel } from "@/lib/telefon";
 
@@ -56,6 +57,11 @@ interface LeadFormProps {
    */
   flat?: boolean;
   /**
+   * Fält, etiketter och knapp för mörk yta: glasfält med vit text och
+   * pillknapp med pilbricka. Används i offertflödet på /offert.
+   */
+  mork?: boolean;
+  /**
    * Telefon och e-post på var sin rad under sm. Två kolumner på en
    * mobilskärm klipper exempeltexten i telefonfältet.
    */
@@ -96,6 +102,7 @@ export default function LeadForm({
   fields = "full",
   contact = "phone",
   flat = false,
+  mork = false,
   showMessage = false,
   stapla = false,
   extraPayload,
@@ -317,15 +324,28 @@ export default function LeadForm({
   }
 
   const inputCls = (hasError: boolean) =>
-    `w-full h-12 px-4 rounded-field text-[15px] text-ink placeholder:text-subtle outline-none border transition-[border-color,box-shadow,background-color] duration-150 ${
-      hasError
-        ? "border-danger bg-danger-soft"
-        : "border-line-strong bg-white hover:border-control focus:border-action focus:ring-2 focus:ring-blue-200"
-    }`;
-  const labelCls = "block text-[13px] leading-4 font-semibold mb-1";
+    mork
+      ? `w-full h-14 px-4 rounded-option text-[16px] text-white placeholder:text-white/45 outline-none border backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-150 ${
+          hasError
+            ? "border-[#ff8a7a] bg-[#ff8a7a]/15"
+            : "border-white/20 bg-white/10 hover:border-white/45 focus:border-white focus:bg-white/[0.16] focus:ring-2 focus:ring-white/25"
+        }`
+      : `w-full h-12 px-4 rounded-field text-[15px] text-ink placeholder:text-subtle outline-none border transition-[border-color,box-shadow,background-color] duration-150 ${
+          hasError
+            ? "border-danger bg-danger-soft"
+            : "border-line-strong bg-white hover:border-control focus:border-action focus:ring-2 focus:ring-blue-200"
+        }`;
+  const textCls = mork
+    ? "w-full px-4 py-3 rounded-option text-[16px] text-white placeholder:text-white/45 outline-none border border-white/20 bg-white/10 backdrop-blur-md hover:border-white/45 focus:border-white focus:bg-white/[0.16] focus:ring-2 focus:ring-white/25 transition-[border-color,box-shadow,background-color] duration-150 resize-none"
+    : "w-full px-4 py-3 rounded-field text-[15px] text-ink placeholder:text-subtle outline-none border border-line-strong bg-white hover:border-control focus:border-action focus:ring-2 focus:ring-blue-200 transition-[border-color,box-shadow] duration-150 resize-none";
+  const labelCls = mork
+    ? "block text-[14px] leading-5 font-semibold mb-1.5"
+    : "block text-[13px] leading-4 font-semibold mb-1";
   const labelStyle = {
-    color: "var(--color-ink)",
+    color: mork ? "#fff" : "var(--color-ink)",
   };
+  const felCls = mork ? "text-xs font-medium text-[#ffb0a4] mt-1.5" : "text-xs font-medium text-danger mt-1";
+  const valfrittCls = mork ? "text-white/55 font-normal" : "text-subtle font-normal";
 
   return (
     <div
@@ -381,7 +401,7 @@ export default function LeadForm({
             )}
           />
           {errors.name && (
-            <p className="text-xs font-medium text-danger mt-1">{errors.name.message}</p>
+            <p className={felCls}>{errors.name.message}</p>
           )}
         </div>
 
@@ -422,7 +442,7 @@ export default function LeadForm({
                 )}
               />
               {errors.phone && (
-                <p className="text-xs font-medium text-danger mt-1">
+                <p className={felCls}>
                   {errors.phone.message}
                 </p>
               )}
@@ -464,7 +484,7 @@ export default function LeadForm({
                 {/* Kravet på minst en kontaktväg visas bara en gång, under
                     telefonfältet, annars står samma mening två gånger. */}
                 {errors.email && errors.email.type !== "kontakt" && (
-                  <p className="text-xs font-medium text-danger mt-1">
+                  <p className={felCls}>
                     {errors.email.message}
                   </p>
                 )}
@@ -506,7 +526,7 @@ export default function LeadForm({
                   )}
                 />
                 {errors.phone && (
-                  <p className="text-xs font-medium text-danger mt-1">
+                  <p className={felCls}>
                     {errors.phone.message}
                   </p>
                 )}
@@ -518,7 +538,7 @@ export default function LeadForm({
                   style={labelStyle}
                 >
                   E-post{" "}
-                  <span className="text-subtle font-normal">(valfritt)</span>
+                  <span className={valfrittCls}>(valfritt)</span>
                 </label>
                 <input
                   id={fid("email")}
@@ -539,7 +559,7 @@ export default function LeadForm({
                   )}
                 />
                 {errors.email && (
-                  <p className="text-xs font-medium text-danger mt-1">
+                  <p className={felCls}>
                     {errors.email.message}
                   </p>
                 )}
@@ -554,13 +574,13 @@ export default function LeadForm({
                 style={labelStyle}
               >
                 Detaljer{" "}
-                <span className="text-subtle font-normal">(valfritt)</span>
+                <span className={valfrittCls}>(valfritt)</span>
               </label>
               <textarea
                 id={fid("message")}
                 rows={2}
                 placeholder="Ange taktyp, kvm eller annat"
-                className="w-full px-4 py-3 rounded-field text-[15px] text-ink placeholder:text-subtle outline-none border border-line-strong bg-white hover:border-control focus:border-action focus:ring-2 focus:ring-blue-200 transition-[border-color,box-shadow] duration-150 resize-none"
+                className={textCls}
                 {...trackField("message", register("message"))}
               />
             </div>
@@ -571,7 +591,7 @@ export default function LeadForm({
           <div>
             <label htmlFor={fid("address")} className={labelCls} style={labelStyle}>
               Adress för takkontrollen{" "}
-              <span className="text-subtle font-normal">(valfritt)</span>
+              <span className={valfrittCls}>(valfritt)</span>
             </label>
             <input
               id={fid("address")}
@@ -592,13 +612,13 @@ export default function LeadForm({
               style={labelStyle}
             >
               Något vi bör veta{" "}
-              <span className="text-subtle font-normal">(valfritt)</span>
+              <span className={valfrittCls}>(valfritt)</span>
             </label>
             <textarea
               id={fid("message")}
               rows={2}
               placeholder="Kupor, läckage, eternit eller annat"
-              className="w-full px-4 py-3 rounded-field text-[15px] text-ink placeholder:text-subtle outline-none border border-line-strong bg-white hover:border-control focus:border-action focus:ring-2 focus:ring-blue-200 transition-[border-color,box-shadow] duration-150 resize-none"
+              className={textCls}
               {...trackField("message", register("message"))}
             />
           </div>
@@ -610,7 +630,7 @@ export default function LeadForm({
         {showMessage && !visaMeddelande && (
           <button
             type="button"
-            className="block -mt-3 text-xs font-bold text-link hover:underline underline-offset-4"
+            className={`block -mt-3 font-bold hover:underline underline-offset-4 ${mork ? "text-[13px] text-brand-on-inverse" : "text-xs text-link"}`}
             onClick={() => {
               setVisaMeddelande(true);
               setTimeout(() => document.getElementById(fid("message"))?.focus(), 0);
@@ -626,15 +646,32 @@ export default function LeadForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full h-12 rounded-full bg-action text-white font-bold text-base shadow-action transition-colors duration-150 hover:bg-action-hover active:scale-[0.99] disabled:opacity-70"
+          className={
+            mork
+              ? "group/knapp w-full sm:w-auto h-14 pl-8 pr-2.5 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center justify-center gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70"
+              : "w-full h-12 rounded-full bg-action text-white font-bold text-base shadow-action transition-colors duration-150 hover:bg-action-hover active:scale-[0.99] disabled:opacity-70"
+          }
         >
           {isSubmitting
             ? "Skickar..."
             : ctaText || "Få prisförslag"}
+          {/* Samma pilbricka som sajtens övriga huvudknappar. */}
+          {mork && (
+            <span
+              aria-hidden="true"
+              className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-action"
+            >
+              <ArrowRight size={17} className="transition-transform duration-300 ease-sands group-hover/knapp:translate-x-8" />
+              <ArrowRight
+                size={17}
+                className="absolute -translate-x-8 transition-transform duration-300 ease-sands group-hover/knapp:translate-x-0"
+              />
+            </span>
+          )}
         </button>
 
         {notBindingNote && (
-          <p className="type-caption text-subtle text-center">
+          <p className={`type-caption text-center ${mork ? "text-white/60" : "text-subtle"}`}>
             Prisförslaget är kostnadsfritt och inte bindande.
           </p>
         )}

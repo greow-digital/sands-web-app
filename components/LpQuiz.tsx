@@ -315,8 +315,7 @@ export default function LpQuiz({
     ? "text-[28px] leading-[1.1] lg:text-[40px] font-extrabold tracking-[-0.03em] text-white outline-none"
     : "type-h3 text-ink outline-none";
   const underrubrik = mork ? "type-body text-white/75 mt-2 mb-5 lg:mb-6" : "type-body-sm text-muted mt-1.5 mb-4";
-  // Sista steget i mörkt tema är ett vitt kort, eftersom fälten behöver det.
-  const somKort = !mork || steg === kontaktSteg;
+  const somKort = !mork;
 
   return (
     <div ref={ref} className={scrollMt}>
@@ -355,7 +354,7 @@ export default function LpQuiz({
         key={mork ? steg : undefined}
         className={
           somKort
-            ? `rounded-panel bg-white shadow-overlay ring-1 ring-black/5 p-5 sm:p-7 ${mork ? "lg:p-9 animate-[fadeIn_0.35s_ease-out]" : ""}`
+            ? "rounded-panel bg-white shadow-overlay ring-1 ring-black/5 p-5 sm:p-7"
             : "animate-[fadeIn_0.35s_ease-out]"
         }
       >
@@ -584,14 +583,14 @@ export default function LpQuiz({
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="type-h3 text-ink outline-none"
+            className={rubrik}
           >
             {baraPris ? "Få ditt prisförslag" : offertSpar ? "Få din offert med fast pris" : "Vart når vi dig?"}
           </p>
           {/* 13 av 16 som nådde formuläret 19–25 okt rörde aldrig ett fält.
               Texten säger vad som händer efter knappen, så att ett
               telefonsamtal inte kommer som en överraskning. */}
-          <p className="text-sm leading-5 text-muted mt-1 mb-3">
+          <p className={mork ? "type-body text-white/75 mt-2 mb-4" : "text-sm leading-5 text-muted mt-1 mb-3"}>
             {baraPris
               ? "Vi hör av oss så snart vi har fått din förfrågan."
               : "Vi ringer upp så snart vi har fått din förfrågan och bokar en kostnadsfri takkontroll."}
@@ -604,13 +603,17 @@ export default function LpQuiz({
               knappen fortfarande syns utan scroll i 375×667. Rubriken och
               texten ovanför säger redan vad förfrågan gäller. */}
           {offertSpar && !medAdress && (
-            <div className="flex flex-wrap gap-1.5 mb-4">
+            <div className={`flex flex-wrap gap-1.5 ${mork ? "mb-6" : "mb-4"}`}>
               {[arendeLabel, taktypLabel, storlekLabel, upplaggLabel].filter(Boolean).map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-ink"
+                  className={
+                    mork
+                      ? "inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[13px] font-semibold text-white"
+                      : "inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-ink"
+                  }
                 >
-                  <CheckCircle size={12} className="text-action" />
+                  <CheckCircle size={mork ? 13 : 12} className={mork ? "text-tegel" : "text-action"} />
                   {t}
                 </span>
               ))}
@@ -625,6 +628,7 @@ export default function LpQuiz({
             contact="phone-and-email"
             stapla
             flat
+            mork={mork}
             hideHeader
             // Fritext på alla vägar, inte bara läckage (beslut 19 okt 2026):
             // många leads vill skriva något själva, och svaren från flödet
@@ -635,8 +639,8 @@ export default function LpQuiz({
             adress={medAdress}
             ovanforKnapp={
               fortroende && (
-                <div className="rounded-field bg-brand-soft px-4 py-3">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
+                <div className={mork ? "rounded-option border border-white/15 bg-white/[0.07] px-4 py-3.5" : "rounded-field bg-brand-soft px-4 py-3"}>
+                  <p className={`flex items-center gap-1.5 text-xs font-semibold ${mork ? "text-white" : "text-ink"}`}>
                     <span className="inline-flex gap-0.5" aria-hidden="true">
                       {Array.from({ length: 5 }).map((_, i) => (
                         <Star key={i} size={12} className="fill-star text-star" />
@@ -644,9 +648,9 @@ export default function LpQuiz({
                     </span>
                     {fortroende.betyg} av 5 · {fortroende.antal} omdömen
                   </p>
-                  <p className="text-[13px] text-body leading-snug mt-1.5">
+                  <p className={`leading-snug mt-1.5 ${mork ? "text-[14px] text-white/85" : "text-[13px] text-body"}`}>
                     &rdquo;{fortroende.citat.text}&rdquo;{" "}
-                    <span className="text-muted">
+                    <span className={mork ? "text-white/60" : "text-muted"}>
                       {fortroende.citat.namn}
                       {fortroende.citat.ort ? `, ${fortroende.citat.ort}` : ""}
                     </span>
@@ -672,27 +676,27 @@ export default function LpQuiz({
               })
             }
           />
-          <p className="text-xs text-muted text-center mt-3">
+          <p className={mork ? "type-caption text-white/60 mt-4" : "text-xs text-muted text-center mt-3"}>
             Kostnadsfritt · Utan förpliktelser · Svar inom 24 timmar
           </p>
 
           {/* Listan beskriver offerten efter takkontrollen, så den visas
               inte för den som valt endast prisförslag. */}
           {offertSpar && !baraPris && (
-            <div className="mt-5 pt-4 border-t border-line">
-              <p className="text-xs font-bold mb-2 text-ink">
+            <div className={`mt-5 pt-4 border-t ${mork ? "border-white/15" : "border-line"}`}>
+              <p className={`text-xs font-bold mb-2 ${mork ? "text-white" : "text-ink"}`}>
                 Det här ingår i offerten
               </p>
               <ul className="space-y-1.5">
                 {I_OFFERTEN.map((t) => (
-                  <li key={t} className="flex items-start gap-2 text-[13px] text-body">
-                    <CheckCircle size={15} className="shrink-0 mt-0.5 text-action" />
+                  <li key={t} className={`flex items-start gap-2 text-[13px] ${mork ? "text-white/85" : "text-body"}`}>
+                    <CheckCircle size={15} className={`shrink-0 mt-0.5 ${mork ? "text-tegel" : "text-action"}`} />
                     {t}
                   </li>
                 ))}
               </ul>
               {taktyp === "eternit" && (
-                <p className="text-xs text-muted leading-relaxed mt-3">
+                <p className={`text-xs leading-relaxed mt-3 ${mork ? "text-white/70" : "text-muted"}`}>
                   Eternit saneras innan det nya taket läggs. Du får ett fast pris
                   för båda delarna efter takkontrollen.
                 </p>

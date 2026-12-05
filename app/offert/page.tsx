@@ -102,14 +102,16 @@ export default async function OffertPage({
               <span>Boka offert</span>
             </nav>
 
+            {/* Rubriken är liten: frågan under den är det besökaren ska
+                läsa. Den står ovanför båda spalterna, så att flödet och
+                sidopanelen börjar på samma linje. */}
+            <h1 className="flex items-center gap-2.5 type-eyebrow text-tegel mb-5 lg:mb-8">
+              <span className="h-px w-8 bg-tegel" aria-hidden="true" />
+              Boka din kostnadsfria takkontroll
+            </h1>
+
             <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-10 lg:gap-20 items-start">
               <div className="min-w-0">
-                {/* Rubriken är liten: frågan under den är det besökaren
-                    ska läsa. Formuläret först på mobil, över vikningen. */}
-                <h1 className="flex items-center gap-2.5 type-eyebrow text-tegel mb-5 lg:mb-8">
-                  <span className="h-px w-8 bg-tegel" aria-hidden="true" />
-                  Boka din kostnadsfria takkontroll
-                </h1>
                 <div id="formular">
                   <LpQuiz plats={plats} tema="mork" forval={forval} fortroende={formularFortroende} />
                 </div>
