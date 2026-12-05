@@ -99,7 +99,7 @@ export type Plats = "lp" | "startsida" | "offert" | "tjanst" | "omrade";
 // scrollMt: startsidan har en fast meny på 64/80 px som kortet annars
 // hamnar under när det flyttas upp. /lp saknar meny.
 const PLATSER: Record<Plats, { formId: string; etikett: string; fran: string; scrollMt: string }> = {
-  lp: { formId: "lp_hero", etikett: "landningssida", fran: "Från landningssidan", scrollMt: "scroll-mt-3 lg:scroll-mt-14" },
+  lp: { formId: "lp_hero", etikett: "landningssida", fran: "Från landningssidan", scrollMt: "scroll-mt-3 lg:scroll-mt-8" },
   startsida: {
     formId: "home_hero",
     etikett: "startsida",
@@ -155,8 +155,9 @@ export default function LpQuiz({
   const [upplagg, setUpplagg] = useState<Upplagg>();
   const [steg, setSteg] = useState(forval ? 2 : 1);
   const mork = tema === "mork";
-  // Landningssidan: flödet står i en smal glaspanel i heron och ska rymmas
-  // i första skärmen på en mobil, så rubriker, fält och rutor är tätare.
+  // Landningssidan: flödet står i samma hero som startsidans offertstart
+  // och ska rymmas i första skärmen på en mobil, så rubriker, fält och
+  // rutor är tätare och första frågan ser ut som på startsidan.
   const tat = mork && plats === "lp";
   const ref = useRef<HTMLDivElement>(null);
   const rubrikRef = useRef<HTMLParagraphElement>(null);
@@ -333,7 +334,7 @@ export default function LpQuiz({
   );
 
   const rubrik = tat
-    ? "text-[23px] leading-[1.15] lg:text-[30px] font-extrabold tracking-[-0.03em] text-white outline-none"
+    ? "text-[23px] leading-[1.15] lg:text-[34px] font-extrabold tracking-[-0.03em] text-white outline-none"
     : mork
       ? "text-[28px] leading-[1.1] lg:text-[40px] font-extrabold tracking-[-0.03em] text-white outline-none"
       : "type-h3 text-ink outline-none";
@@ -348,8 +349,8 @@ export default function LpQuiz({
 
   return (
     <div ref={ref} className={scrollMt}>
-      {mork && (
-        <div className={tat ? "mb-3 lg:mb-6" : "mb-6 lg:mb-8"}>
+      {mork && !(tat && steg === 1) && (
+        <div className={tat ? `mb-3 lg:mb-6 ${steg === kontaktSteg ? "lg:max-w-[540px]" : ""}` : "mb-6 lg:mb-8"}>
           <div className={`flex items-center justify-between gap-4 ${tat ? "min-h-9 mb-1.5" : "mb-3"}`}>
             <p className="type-eyebrow text-white/70">
               Steg {steg} av {antalSteg}
@@ -414,66 +415,75 @@ export default function LpQuiz({
       </div>
       )}
 
-      {steg === 1 && mork && (
+      {steg === 1 && mork && !tat && (
         <>
           <p ref={rubrikRef} tabIndex={-1} className={rubrik}>
             Vad behöver du hjälp med?
           </p>
           <p className={underrubrik}>Tre snabba frågor, sedan får du en kostnadsfri offert.</p>
-          {tat ? (
-            // Som i startsidans hero: Byta tak och Lägga om tak är två
-            // höga rutor med underrad, läckage och annat två låga rader.
-            <div className="grid grid-cols-2 gap-2 lg:gap-3">
-              {ARENDEN.map((a) => {
-                const aktiv = arende === a.value;
-                const stor = a.value === "byta" || a.value === "lagga-om";
-                return (
-                  <button
-                    key={a.value}
-                    type="button"
-                    aria-pressed={aktiv}
-                    onClick={() => valjArende(a.value)}
-                    className={`relative flex flex-col text-left border transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
-                      stor
-                        ? "justify-start rounded-card px-4 py-4 min-h-[104px] lg:min-h-[112px] lg:p-5"
-                        : "justify-center rounded-option pl-3 pr-7 h-12 lg:h-14 lg:pl-5"
-                    } ${
-                      aktiv
-                        ? "border-white bg-white text-navy shadow-float"
-                        : stor
-                          ? "border-white/20 bg-white/[0.13] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.18] hover:-translate-y-0.5"
-                          : "border-white/12 bg-white/[0.06] text-white/90 backdrop-blur-md hover:border-white/35 hover:bg-white/[0.12]"
+          <div className="grid sm:grid-cols-2 gap-2.5 lg:gap-3">
+            {ARENDEN.map((a) => val(a.value, arende === a.value, a.label, a.sub, () => valjArende(a.value)))}
+          </div>
+        </>
+      )}
+
+      {/* Landningssidan: första frågan ser ut som offertstarten i
+          startsidans hero. Byta tak och Lägga om tak tar störst plats.
+          Här går flödet vidare direkt vid valet, på samma sida. */}
+      {steg === 1 && tat && (
+        <>
+          <p ref={rubrikRef} tabIndex={-1} className="type-label text-white/85 mb-3 outline-none">
+            Vad behöver du hjälp med?
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-[1.35fr_1.35fr_1fr_1fr] gap-2 sm:gap-3">
+            {ARENDEN.map((a) => {
+              const aktiv = arende === a.value;
+              const stor = a.value === "byta" || a.value === "lagga-om";
+              return (
+                <button
+                  key={a.value}
+                  type="button"
+                  aria-pressed={aktiv}
+                  onClick={() => valjArende(a.value)}
+                  className={`relative flex flex-col text-left border transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
+                    stor
+                      ? "justify-start rounded-card px-4 pt-4 pb-4 min-h-[96px] sm:min-h-0 sm:py-4"
+                      : "justify-center rounded-option sm:rounded-card pl-3 pr-7 h-12 sm:h-auto sm:pl-4 sm:pr-9"
+                  } ${
+                    aktiv
+                      ? "border-white bg-white text-navy shadow-float"
+                      : stor
+                        ? "border-white/20 bg-white/[0.13] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.18]"
+                        : "border-white/12 bg-white/[0.06] text-white/90 backdrop-blur-md hover:border-white/35 hover:bg-white/[0.12]"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute flex items-center justify-center rounded-full transition-[background-color,border-color] duration-200 ${
+                      stor ? "right-3 top-3 h-6 w-6 sm:h-5 sm:w-5" : "right-2 top-1/2 -translate-y-1/2 h-4 w-4 sm:right-3 sm:h-5 sm:w-5"
+                    } ${aktiv ? "bg-action text-white" : "border border-white/35 text-transparent"}`}
+                  >
+                    <Check size={stor ? 13 : 10} strokeWidth={3.5} />
+                  </span>
+                  <span
+                    className={`block font-bold ${
+                      stor ? "pr-8 whitespace-nowrap text-[17px] leading-6 sm:pr-7" : "whitespace-nowrap text-[13px] leading-4 sm:whitespace-normal sm:text-[14px] sm:leading-5"
                     }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`absolute flex items-center justify-center rounded-full transition-[background-color,border-color] duration-200 ${
-                        stor ? "right-3 top-3 h-6 w-6" : "right-2 top-1/2 -translate-y-1/2 h-4 w-4 lg:right-3 lg:h-5 lg:w-5"
-                      } ${aktiv ? "bg-action text-white" : "border border-white/35 text-transparent"}`}
-                    >
-                      <Check size={stor ? 13 : 10} strokeWidth={3.5} />
+                    {a.label}
+                  </span>
+                  {stor && (
+                    <span className={`block text-[13px] leading-[18px] mt-1.5 ${aktiv ? "text-muted" : "text-white/70"}`}>
+                      {a.sub}
                     </span>
-                    <span
-                      className={`block font-bold whitespace-nowrap ${
-                        stor ? "pr-8 text-[17px] leading-6 lg:text-[19px]" : "text-[13px] leading-4 lg:text-[15px]"
-                      }`}
-                    >
-                      {a.label}
-                    </span>
-                    {stor && (
-                      <span className={`block text-[13px] leading-[18px] mt-1.5 lg:text-[14px] lg:leading-5 ${aktiv ? "text-muted" : "text-white/70"}`}>
-                        {a.sub}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="grid sm:grid-cols-2 gap-2.5 lg:gap-3">
-              {ARENDEN.map((a) => val(a.value, arende === a.value, a.label, a.sub, () => valjArende(a.value)))}
-            </div>
-          )}
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <p className="type-body-sm text-white/75 mt-4 sm:mt-5">
+            Tre snabba frågor, sedan får du en kostnadsfri offert.
+          </p>
         </>
       )}
 
@@ -629,7 +639,7 @@ export default function LpQuiz({
           <p ref={rubrikRef} tabIndex={-1} className={`${rubrik} ${rubrikLuft}`}>
             Vilket tak har du idag?
           </p>
-          <div className={`grid grid-cols-2 gap-2.5 lg:gap-3 ${tat ? "" : "lg:grid-cols-3"}`}>
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 lg:gap-3">
             {TAKTYPER.map((x) => val(x.value, taktyp === x.value, x.label, undefined, () => valjTaktyp(x.value)))}
           </div>
         </>
@@ -652,37 +662,14 @@ export default function LpQuiz({
           <p ref={rubrikRef} tabIndex={-1} className={`${rubrik} ${rubrikLuft}`}>
             Hur vill du gå vidare?
           </p>
-          <div className={`grid gap-2.5 lg:gap-3 ${tat ? "" : "sm:grid-cols-2"}`}>
+          <div className="grid sm:grid-cols-2 gap-2.5 lg:gap-3">
             {UPPLAGG.map((u) => val(u.value, upplagg === u.value, u.label, u.sub, () => valjUpplagg(u.value)))}
           </div>
         </>
       )}
 
-      {/* Desktop på landningssidan: betyget och löftena under frågorna, så
-          att panelen inte står tom under valen. Formulärsteget har samma
-          rad under knappen. */}
-      {tat && steg !== kontaktSteg && (
-        <div className="hidden lg:block mt-7 pt-6 border-t border-white/15">
-          {fortroende && (
-            <p className="flex items-center gap-2.5 type-body-sm text-white/85">
-              <span className="inline-flex gap-0.5" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={14} className="fill-star text-star" />
-                ))}
-              </span>
-              <span>
-                <span className="font-bold text-white">{fortroende.betyg} av 5</span> från {fortroende.antal} omdömen
-              </span>
-            </p>
-          )}
-          <p className="text-[13px] leading-5 text-white/60 mt-2">
-            Kostnadsfritt · Utan förpliktelser · Svar inom 24 timmar
-          </p>
-        </div>
-      )}
-
       {steg === kontaktSteg && (
-        <>
+        <div className={tat ? "lg:max-w-[540px]" : undefined}>
           <p
             ref={rubrikRef}
             tabIndex={-1}
@@ -810,7 +797,7 @@ export default function LpQuiz({
               )}
             </div>
           )}
-        </>
+        </div>
       )}
       </div>
     </div>
