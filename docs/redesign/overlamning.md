@@ -10,7 +10,7 @@ Skriven 5 dec 2026 för den som tar över arbetet i en ny session. Läs den här
 | Planen för resten | `docs/redesign/plan-resten.md` (faser A till H, uttrycket, besluten) |
 | Auditen och siffrorna | `docs/redesign/audit-och-plan.md`, avsnitt 1 till 4 |
 | Projektregler | `CLAUDE.md`, `AGENTS.md`, `SEO.md` |
-| Designsystemet | artefakten "Sands Entreprenad Design System" (speglar inte allt som byggts, uppdateras i fas H) |
+| Designsystemet | `docs/redesign/designsystem.md` (det som faktiskt är byggt). Artefakten "Sands Entreprenad Design System" är äldre och uppdateras i fas H |
 
 ## Uppdraget
 
