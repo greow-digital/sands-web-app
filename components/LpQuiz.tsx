@@ -658,6 +658,29 @@ export default function LpQuiz({
         </>
       )}
 
+      {/* Desktop på landningssidan: betyget och löftena under frågorna, så
+          att panelen inte står tom under valen. Formulärsteget har samma
+          rad under knappen. */}
+      {tat && steg !== kontaktSteg && (
+        <div className="hidden lg:block mt-7 pt-6 border-t border-white/15">
+          {fortroende && (
+            <p className="flex items-center gap-2.5 type-body-sm text-white/85">
+              <span className="inline-flex gap-0.5" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} size={14} className="fill-star text-star" />
+                ))}
+              </span>
+              <span>
+                <span className="font-bold text-white">{fortroende.betyg} av 5</span> från {fortroende.antal} omdömen
+              </span>
+            </p>
+          )}
+          <p className="text-[13px] leading-5 text-white/60 mt-2">
+            Kostnadsfritt · Utan förpliktelser · Svar inom 24 timmar
+          </p>
+        </div>
+      )}
+
       {steg === kontaktSteg && (
         <>
           <p

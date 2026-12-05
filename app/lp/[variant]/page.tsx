@@ -6,6 +6,8 @@ import { Bock, Garantiband, Omdomen, Stjarnor } from "@/components/Byggblock";
 import LpQuiz, { type Arende } from "@/components/LpQuiz";
 import LpStickyCta from "@/components/LpStickyCta";
 import ForeEfter from "@/components/ForeEfter";
+import TrustBadgesRow from "@/components/TrustBadgesRow";
+import { Plattformslogga } from "@/components/Omdomeskort";
 import Etikett from "@/components/ui/Etikett";
 import Stegkort from "@/components/sektioner/Stegkort";
 import FaqSektion from "@/components/sektioner/FaqSektion";
@@ -13,7 +15,6 @@ import AvslutCta from "@/components/sektioner/AvslutCta";
 import {
   AVG_RATING,
   PLATFORM_STATS,
-  SOURCE_META,
   TOTAL_REVIEWS,
   formularFortroende,
   startsidaTestimonials,
@@ -123,7 +124,7 @@ export default async function Landningssida({
     <>
       <main className="bg-white">
         {/* ── HERO ─────────────────────────────────── */}
-        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white lg:min-h-[min(100svh,860px)]">
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white ">
           {/* Samma skymningsbild som startsidan. Bilden laddas direkt med
               hög prioritet, med en mindre fil på mobil. */}
           <picture>
@@ -153,11 +154,11 @@ export default async function Landningssida({
             }}
           />
 
-          <div className="relative ram pt-4 pb-10 lg:pt-7 lg:pb-20">
+          <div className="relative ram pt-4 pb-10 lg:pt-7 lg:pb-24">
             {/* Ingen meny: logga och betyg. Loggan länkar till startsidan
                 (beslut 19 okt 2026), så att den som vill kontrollera vem
                 som står bakom sidan kan göra det. */}
-            <div className="flex items-center justify-between mb-5 lg:mb-16">
+            <div className="flex items-center justify-between mb-5 lg:mb-14">
               <Link href="/" aria-label="Sands Entreprenad, till startsidan">
                 <Image
                   src="/images/logo-sandsentreprenad-vit.svg"
@@ -177,7 +178,11 @@ export default async function Landningssida({
             </div>
 
             <div className="grid lg:grid-cols-[minmax(0,1fr)_500px] gap-5 lg:gap-20 items-start">
-              <div className="lg:pt-8">
+              <div className="lg:pt-4">
+                {/* Samma etikett som i startsidans hero. */}
+                <Etikett linje className="hidden lg:flex mb-6">
+                  Sands Entreprenad · sedan {company.grundades}
+                </Etikett>
                 <h1 className="text-[33px] sm:text-[46px] lg:text-[68px] font-extrabold leading-[1.03] tracking-[-0.035em] text-white">
                   {v.h1} <span className="text-sand">med fast pris</span>
                 </h1>
@@ -195,14 +200,27 @@ export default async function Landningssida({
                   ))}
                 </ul>
 
-                <div className="hidden lg:flex items-center gap-x-7 mt-10 pt-7 border-t border-white/15 max-w-xl">
+                {/* Betygen per plattform som glasrutor, med plattformens
+                    egen logga och stjärnor i stället för bara en siffra. */}
+                <div className="hidden lg:grid grid-cols-3 gap-3 mt-10 max-w-[640px]">
                   {PLATFORM_STATS.map((p) => (
-                    <p key={p.source} className="type-body-sm text-white/75">
-                      <span className="block text-[26px] leading-none font-extrabold tracking-[-0.03em] text-white tabular-nums mb-1.5">
-                        {p.snitt}
-                      </span>
-                      {SOURCE_META[p.source].label}
-                    </p>
+                    <div
+                      key={p.source}
+                      className="rounded-card border border-white/15 bg-white/[0.07] backdrop-blur-md px-5 py-4"
+                    >
+                      <div className="flex h-9 items-center">
+                        <Plattformslogga source={p.source} liten ljus />
+                      </div>
+                      <p className="mt-3 flex items-end gap-2.5">
+                        <span className="text-[34px] leading-none font-extrabold tracking-[-0.03em] text-white tabular-nums">
+                          {p.snitt}
+                        </span>
+                        <span className="pb-1">
+                          <Stjarnor storlek={12} />
+                        </span>
+                      </p>
+                      <p className="type-caption text-white/65 mt-1.5">{p.antal} omdömen</p>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -225,6 +243,14 @@ export default async function Landningssida({
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* ── MÄRKEN ─────────────────────────────────
+            Samma rad som under startsidans hero. */}
+        <section className="bg-white border-b border-line">
+          <div className="ram py-7 lg:py-9">
+            <TrustBadgesRow className="sm:!justify-center lg:gap-6" />
           </div>
         </section>
 
