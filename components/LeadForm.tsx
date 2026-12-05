@@ -372,7 +372,7 @@ export default function LeadForm({
       {hideHeader !== true && (
         <div className={hideHeader === "mobile" ? "hidden lg:block mb-6" : "mb-6"}>
           <p className={`type-eyebrow flex items-center gap-2.5 mb-3 ${mork ? "text-white/80" : "text-muted"}`}>
-            <span className="h-2 w-2 rounded-full bg-tegel" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
             Kostnadsfri takkontroll
           </p>
           <h2 className={`type-h3 ${mork ? "text-white" : "text-ink"}`}>

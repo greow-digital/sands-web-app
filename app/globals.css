@@ -8,7 +8,7 @@
   --color-dark: #060607;
   --color-bg-light: #F1F4F7;
   --color-border: #BDBDBD;
-  --color-accent: #FC5F2A;
+  --color-accent: #8A6227;
   --color-trust-green: #085B69;
   --color-white: #FFFFFF;
 
@@ -64,9 +64,6 @@
   --color-line-inverse: #5f6875;
 
   /* Signaler */
-  --color-tegel: #fc5f2a;
-  --color-tegel-soft: #fff1e9;
-  --color-tegel-strong: #b8400f;
   --color-trust: #085b69;
   --color-trust-soft: #e4f1f2;
   --color-danger: #c8281e;
@@ -93,6 +90,24 @@
   /* Typografi, Manrope genomgående */
   --font-heading: 'Manrope', sans-serif;
   --font-body: 'Manrope', sans-serif;
+}
+
+/* ── Accent: varm sand (dec 2026) ─────────────────────────
+   Ersätter den tegelröda accenten, som inte hörde till varumärket. Står
+   utanför `inline`, så att klasserna (text-sand, bg-sand) läser variabeln
+   och kan byta nyans efter ytan: mörk sand på ljus yta (5,1:1 mot
+   krämvitt), ljus sand på marinblått (9,7:1). Knappar förblir Sands-blå. */
+@theme {
+  --color-sand: #8a6227;
+  --color-sand-soft: #f6eedf;
+  --color-sand-strong: #6e4e1f;
+}
+.pa-morkt {
+  --color-sand: #e0bf85;
+}
+/* Ljus yta inuti en mörk sektion, t.ex. ett vitt kort på marinblått. */
+.pa-ljust {
+  --color-sand: #8a6227;
 }
 
 /* ── Textstilar ────────────────────────────────────────────

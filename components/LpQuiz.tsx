@@ -357,7 +357,7 @@ export default function LpQuiz({
             {Array.from({ length: antalSteg }).map((_, i) => (
               <span key={i} className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/15">
                 <span
-                  className={`absolute inset-0 origin-left rounded-full bg-tegel transition-transform duration-500 ease-sands ${
+                  className={`absolute inset-0 origin-left rounded-full bg-sand transition-transform duration-500 ease-sands ${
                     i + 1 <= steg ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -631,7 +631,7 @@ export default function LpQuiz({
                       : "inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-ink"
                   }
                 >
-                  <CheckCircle size={mork ? 13 : 12} className={mork ? "text-tegel" : "text-action"} />
+                  <CheckCircle size={mork ? 13 : 12} className={mork ? "text-sand" : "text-action"} />
                   {t}
                 </span>
               ))}
@@ -710,7 +710,7 @@ export default function LpQuiz({
               <ul className="space-y-1.5">
                 {I_OFFERTEN.map((t) => (
                   <li key={t} className={`flex items-start gap-2 text-[13px] ${mork ? "text-white/85" : "text-body"}`}>
-                    <CheckCircle size={15} className={`shrink-0 mt-0.5 ${mork ? "text-tegel" : "text-action"}`} />
+                    <CheckCircle size={15} className={`shrink-0 mt-0.5 ${mork ? "text-sand" : "text-action"}`} />
                     {t}
                   </li>
                 ))}

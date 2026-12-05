@@ -38,7 +38,7 @@ export default function SectionHeader({
               centrerad ? "justify-center" : ""
             } ${ljus ? "text-white/80" : "text-muted"}`}
           >
-            <span className="h-2 w-2 rounded-full bg-tegel" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
             {etikett}
           </p>
         )}

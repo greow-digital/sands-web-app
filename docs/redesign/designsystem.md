@@ -12,7 +12,7 @@ Det här är systemet så som det är byggt på startsidan och /offert. Källan 
 | Varm ljus yta | `cream` | #faf7f1 | Varannan ljus sektion |
 | Kant på krämvitt | `cream-strong` | #f0eadf | Kortkanter och linjer på `cream` |
 | Vit yta | `surface` | #ffffff | Sektioner och kort |
-| Accent | `tegel` | #fc5f2a | Nyckelord i rubrik, numrering, "kr", förloppslinje, etikettpunkt |
+| Accent | `sand` | #8a6227 på ljus yta, #e0bf85 på mörk yta (`.pa-morkt`) | Nyckelord i rubrik, numrering, "kr", förloppslinje, etikettpunkt |
 | Handling | `action` | #1d5fd9 | Knappar och bockar. Hover: `action-hover` #1648b3 |
 | Länk på mörkt | `brand-on-inverse` | #7aa9ff | Textlänkar på mörk yta |
 | Rubriktext | `ink` | #060607 | Rubriker på ljus yta |
@@ -26,7 +26,8 @@ Det här är systemet så som det är byggt på startsidan och /offert. Källan 
 Regler:
 
 - Sektioner växlar mellan vitt, krämvitt och marinblått. Inga ljusgrå ytor.
-- Tegelrött är accent i text och detaljer, aldrig knappfärg och aldrig stor yta.
+- Varm sand är accent i text och detaljer, aldrig knappfärg och aldrig stor yta. Den ersatte sand 5 dec 2026, som inte hörde till varumärket (Erik).
+- `sand` byter nyans efter ytan: mörk sand på vitt och krämvitt (5,1:1 mot krämvitt), ljus sand inuti `.pa-morkt` (9,7:1 mot `navy`). Ett vitt kort inuti en mörk sektion får `.pa-ljust`.
 - Sands-blått (`action`) är knappfärg, aldrig sektionsbakgrund.
 - Text på mörk yta: vit för rubriker, `white/85` för brödtext, `white/70` för underrader.
 - De gamla variablerna (`--color-primary`, `--color-dark`, `--color-bg-light` med flera) finns kvar för orörda sidor och tas bort i fas H.
@@ -52,7 +53,7 @@ Manrope överallt, i rubriker och brödtext.
 | `type-label` | 14 px | 600 | Fältetiketter, listrader |
 | `type-stat` | 36 → 56 px | 800 | Nyckeltal |
 
-Rubriker har tät spärrning (-0,03 till -0,04em) och balanserad radbrytning. Ett eller två ord i H1 får tegelrött.
+Rubriker har tät spärrning (-0,03 till -0,04em) och balanserad radbrytning. Ett eller två ord i H1 får sand.
 
 ## Mått
 
@@ -75,21 +76,21 @@ Rubriker har tät spärrning (-0,03 till -0,04em) och balanserad radbrytning. Et
 
 **Knapp** (`components/ui/Button.tsx`: `ButtonLink`, `Button`). Pill. Varianter `primary` (blå), `secondary`, `inverse` (vit på mörkt), `outline-inverse`. Storlekar `lg` 56 px, `md` 48 px, `sm` 40 px. Pilen sitter i en rund bricka och glider igenom vid hover. `ArrowLink` är textlänk med pil för vägar som inte är sidans huvudhandling.
 
-**Etikett över rubrik.** Tegelröd punkt (i sektioner) eller tegelröd linje (i hero) följd av `type-eyebrow`. `SectionHeader` samlar etikett, H2 och ingress.
+**Etikett över rubrik.** Sandfärgad punkt (i sektioner) eller sandfärgad linje (i hero) följd av `type-eyebrow`. `SectionHeader` samlar etikett, H2 och ingress.
 
 **Glasruta** (val, fakta, fält på mörk yta). `rounded-card border border-white/15 bg-white/10 backdrop-blur-md`, vit text. Hover: ljusare kant och bakgrund. Vald: helt vit med `navy` text, `shadow-float` och blå rund bock. Ett alternativ är alltid förvalt där det finns en knapp att gå vidare med.
 
 **Glasfält** (formulär på mörk yta, `LeadForm mork`). 56 px högt, `rounded-option`, `border-white/20 bg-white/10`, vit text, vit kant vid fokus. Etikett i vitt ovanför.
 
-**Hero.** `navy-deep` med skymningsbild till höger, marinblå toning från vänster, genomskinlig meny (`Header overHero`). Till vänster: etikett, H1 med tegelröd accent, ingress med pris, offertstart som glasrutor med knapp, och en rad med betyg och nyckeltal.
+**Hero.** `navy-deep` med skymningsbild till höger, marinblå toning från vänster, genomskinlig meny (`Header overHero`). Till vänster: etikett, H1 med sandfärgad accent, ingress med pris, offertstart som glasrutor med knapp, och en rad med betyg och nyckeltal.
 
-**Offertflödet** (`LpQuiz tema="mork"`). "Steg 2 av 5" och tegelröd förloppslinje, en fråga i taget i stor rubrik, svar som glasrutor som går vidare vid klick, formuläret sist med glasfält.
+**Offertflödet** (`LpQuiz tema="mork"`). "Steg 2 av 5" och sandfärgad förloppslinje, en fråga i taget i stor rubrik, svar som glasrutor som går vidare vid klick, formuläret sist med glasfält.
 
 **Bildpanel.** Hög bild med marinblå toning nedifrån och text ovanpå. På desktop vidgas panelen man pekar på. En rund pilbricka visar att den är klickbar.
 
-**Numrerat kort.** Stor siffra (01, 02, 03), rubrik och text. Hover: marinblå fyllning nedifrån eller tegelröd linje överst, och siffran blir tegelröd.
+**Numrerat kort.** Stor siffra (01, 02, 03), rubrik och text. Hover: marinblå fyllning nedifrån eller sandfärgad linje överst, och siffran blir sandfärgad.
 
-**Omdömeskort.** Vitt på krämvitt, tegelrött citattecken, citat i `type-body-lg`, namn och ort, stjärnor och plattformens logga. Ligger i `Svep` (svepbar rad med pilknappar).
+**Omdömeskort.** Vitt på krämvitt, sand citattecken, citat i `type-body-lg`, namn och ort, stjärnor och plattformens logga. Ligger i `Svep` (svepbar rad med pilknappar).
 
 **Panel på vit yta.** `rounded-panel bg-navy` med text till vänster och bild med ett vitt, lätt snedställt kort till höger (garantisektionen).
 

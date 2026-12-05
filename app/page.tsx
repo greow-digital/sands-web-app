@@ -177,11 +177,11 @@ const omraden = [
   { name: "Nykvarn", slug: "nykvarn" },
 ];
 
-// Liten etikett ovanför rubriken: en tegelröd punkt och versaler.
+// Liten etikett ovanför rubriken: en sandfärgad punkt och versaler.
 function Etikett({ children, ljus = false }: { children: React.ReactNode; ljus?: boolean }) {
   return (
     <p className={`type-eyebrow flex items-center gap-2.5 mb-4 ${ljus ? "text-white/80" : "text-muted"}`}>
-      <span className="h-2 w-2 rounded-full bg-tegel" aria-hidden="true" />
+      <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
       {children}
     </p>
   );
@@ -255,17 +255,17 @@ export default async function Home() {
                 /offert-flöde. Det är tillbaka eftersom 96 procent av den
                 betalda trafiken aldrig nådde /offert. */}
             <div className="text-white">
-              <p className="hidden lg:flex items-center gap-2.5 type-eyebrow text-tegel mb-5">
-                <span className="h-px w-8 bg-tegel" aria-hidden="true" />
+              <p className="hidden lg:flex items-center gap-2.5 type-eyebrow text-sand mb-5">
+                <span className="h-px w-8 bg-sand" aria-hidden="true" />
                 Sands Entreprenad · sedan {company.grundades}
               </p>
 
               <h1 className="type-display lg:!text-[60px] xl:!text-[68px]">
                 Din takläggare i Stockholm,
                 <br className="hidden lg:block" /> med fast pris och{" "}
-                {/* Tegelrött mot marinblått i stället för blå toning: den
+                {/* Sandfärgat mot marinblått i stället för blå toning: den
                     varma färgen bär rubrikens löfte. */}
-                <span className="text-tegel whitespace-nowrap">30 års garanti</span>
+                <span className="text-sand whitespace-nowrap">30 års garanti</span>
               </h1>
 
               {/* En rad i stället för brödtext plus prisrad. Priset ligger
@@ -400,7 +400,7 @@ export default async function Home() {
                 <h2 className="type-h2 text-white">Vad kostar det att byta tak?</h2>
                 <p className="mt-7 lg:mt-9 font-extrabold tracking-[-0.045em] leading-[0.9] text-[52px] sm:text-[80px] lg:text-[104px] tabular-nums">
                   <span className="block text-[0.34em] tracking-[-0.02em] leading-tight text-white/75 mb-1">från</span>
-                  {kr(FLAGGSKEPP_PRIS)} <span className="text-tegel">kr</span>
+                  {kr(FLAGGSKEPP_PRIS)} <span className="text-sand">kr</span>
                 </p>
 
                 <ul className="mt-9 grid sm:grid-cols-3 gap-3">
@@ -430,7 +430,7 @@ export default async function Home() {
                 </div>
               </div>
 
-              <div className="fram rounded-panel bg-white text-ink p-7 sm:p-9 lg:p-10 shadow-overlay">
+              <div className="fram pa-ljust rounded-panel bg-white text-ink p-7 sm:p-9 lg:p-10 shadow-overlay">
                 <h3 className="type-h4 text-ink">Detta ingår i takpaketet</h3>
                 <ul className="mt-6 space-y-3.5">
                   {takpaket.map((t) => (
@@ -481,7 +481,7 @@ export default async function Home() {
                 </p>
                 <p className="mt-8 lg:mt-10 pt-7 lg:pt-8 border-t border-white/15 flex items-end gap-4">
                   <span className="font-extrabold leading-[0.8] tracking-[-0.05em] text-[72px] lg:text-[104px] text-white">
-                    30<span className="text-tegel text-[0.45em] tracking-[-0.02em] ml-1.5">år</span>
+                    30<span className="text-sand text-[0.45em] tracking-[-0.02em] ml-1.5">år</span>
                   </span>
                   <span className="type-body-sm text-white/75 pb-1">upp till, Monier Tätt tak</span>
                 </p>
@@ -605,7 +605,7 @@ export default async function Home() {
                     className="absolute inset-0 bg-navy origin-bottom scale-y-0 transition-transform duration-500 ease-sands group-hover:scale-y-100"
                   />
                   <div className="relative flex flex-1 flex-col">
-                    <p className="font-extrabold tracking-[-0.05em] leading-none text-[64px] lg:text-[88px] text-cream-strong transition-colors duration-500 group-hover:text-tegel" aria-hidden="true">
+                    <p className="font-extrabold tracking-[-0.05em] leading-none text-[64px] lg:text-[88px] text-cream-strong transition-colors duration-500 group-hover:text-sand" aria-hidden="true">
                       0{i + 1}
                     </p>
                     <h3 className="type-h3 text-ink mt-6 mb-3 transition-colors duration-500 group-hover:text-white">
@@ -672,7 +672,7 @@ export default async function Home() {
 
         {/* ── VÅR PROCESS ──────────────────────────
             Bilden i brett format överst, stegen som fyra kolumner under.
-            Linjen ovanför varje steg fylls i tegelrött när man pekar. */}
+            Linjen ovanför varje steg fylls i sandfärgat när man pekar. */}
         <section className="luft bg-white">
           <div className="ram">
             <div className="fram">
@@ -696,7 +696,7 @@ export default async function Home() {
               {process.map((s, i) => (
                 <li key={s.rubrik} className="group relative pt-6">
                   <span className="absolute inset-x-0 top-0 h-[3px] rounded-full bg-line overflow-hidden" aria-hidden="true">
-                    <span className={`block h-full bg-tegel origin-left transition-transform duration-500 ease-sands group-hover:scale-x-100 ${i === 0 ? "scale-x-100" : "scale-x-0"}`} />
+                    <span className={`block h-full bg-sand origin-left transition-transform duration-500 ease-sands group-hover:scale-x-100 ${i === 0 ? "scale-x-100" : "scale-x-0"}`} />
                   </span>
                   <p className="type-eyebrow text-muted tabular-nums" aria-hidden="true">
                     Steg 0{i + 1}
@@ -716,8 +716,8 @@ export default async function Home() {
                 omkastad DOM, så mobil behåller bild före text. */}
             <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-20 items-center">
               <div className="fram relative lg:order-2">
-                {/* Tegelröd platta bakom bilden, förskjuten nedåt höger. */}
-                <span className="absolute -bottom-4 -right-4 lg:-bottom-6 lg:-right-6 h-2/3 w-2/3 rounded-panel bg-tegel" aria-hidden="true" />
+                {/* Sandfärgad platta bakom bilden, förskjuten nedåt höger. */}
+                <span className="absolute -bottom-4 -right-4 lg:-bottom-6 lg:-right-6 h-2/3 w-2/3 rounded-panel bg-sand" aria-hidden="true" />
                 <div className="group relative aspect-[4/3] lg:aspect-[5/4] rounded-panel overflow-hidden bg-surface-muted">
                   <Image
                     src="/images/bromma-tak-fore.jpg"
@@ -808,7 +808,7 @@ export default async function Home() {
               </div>
               <span className="shrink-0 inline-flex items-center gap-3 type-h5 text-ink">
                 Läs köpguiden
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white transition-[background-color,transform] duration-300 ease-sands group-hover:bg-tegel group-hover:text-ink group-hover:rotate-45" aria-hidden="true">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white transition-[background-color,transform] duration-300 ease-sands group-hover:bg-sand group-hover:text-ink group-hover:rotate-45" aria-hidden="true">
                   <ArrowUpRight size={20} />
                 </span>
               </span>

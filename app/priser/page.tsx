@@ -239,7 +239,7 @@ export default function PriserPage() {
                   Prisguide
                 </Etikett>
                 <h1 className="type-h1 lg:text-[60px] xl:text-[68px] lg:leading-[1.02] lg:tracking-[-0.04em] text-white">
-                  Vad kostar takbyte i <span className="text-tegel">Stockholm?</span>
+                  Vad kostar takbyte i <span className="text-sand">Stockholm?</span>
                 </h1>
                 {/* Synonymklustret enligt SEO.md §3 vävs in här: takbyte,
                     byta tak, lägga om tak och pris per kvadratmeter. "Räkna"
@@ -309,7 +309,7 @@ export default function PriserPage() {
                     <h3 className="type-h4 text-white">{p.typ}</h3>
                     <p className="mt-3 font-extrabold tracking-[-0.035em] leading-none text-[34px] lg:text-[38px] tabular-nums">
                       <span className="block text-[13px] tracking-normal font-semibold text-white/70 mb-1.5">Från</span>
-                      {kr(p.krPerM2)} <span className="text-tegel text-[0.55em] tracking-[-0.01em]">kr/m²</span>
+                      {kr(p.krPerM2)} <span className="text-sand text-[0.55em] tracking-[-0.01em]">kr/m²</span>
                     </p>
                     <p className="type-caption text-white/70 mt-2">
                       {FLAGGSKEPP_KVM} m²: {p.ex140}*
@@ -384,12 +384,12 @@ export default function PriserPage() {
                 </ul>
               </div>
 
-              <div className="fram rounded-panel bg-white text-ink p-7 sm:p-9 lg:p-10 shadow-overlay">
+              <div className="fram pa-ljust rounded-panel bg-white text-ink p-7 sm:p-9 lg:p-10 shadow-overlay">
                 <h3 className="type-h4 text-ink">Vad påverkar priset?</h3>
                 <ol className="mt-6">
                   {påverkar.map((item, i) => (
                     <li key={item} className="flex items-baseline gap-4 py-3 border-b border-line last:border-b-0">
-                      <span className="type-label text-tegel tabular-nums" aria-hidden="true">
+                      <span className="type-label text-sand tabular-nums" aria-hidden="true">
                         0{i + 1}
                       </span>
                       <span className="type-body text-body">{item}</span>
@@ -465,7 +465,7 @@ export default function PriserPage() {
                 ].map((text, i) => (
                   <li key={i} className="group flex gap-5 lg:gap-8 py-6 lg:py-7 border-b border-line">
                     <span
-                      className="text-[32px] lg:text-[40px] leading-none font-extrabold tracking-[-0.04em] text-navy/15 tabular-nums transition-colors duration-300 group-hover:text-tegel"
+                      className="text-[32px] lg:text-[40px] leading-none font-extrabold tracking-[-0.04em] text-navy/15 tabular-nums transition-colors duration-300 group-hover:text-sand"
                       aria-hidden="true"
                     >
                       0{i + 1}

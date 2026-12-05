@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 /*
   Numrerade stegkort (dec 2026), som "Vad händer härnäst?" på /offert.
-  Stor siffra, rubrik och text. Vid hover lyfter kortet, en tegelröd linje
-  växer fram överst och siffran blir tegelröd. På mörk yta är korten
+  Stor siffra, rubrik och text. Vid hover lyfter kortet, en sandfärgad linje
+  växer fram överst och siffran blir sandfärgad. På mörk yta är korten
   glasrutor.
 */
 export type Steg = { rubrik: ReactNode; text: ReactNode };
@@ -34,11 +34,11 @@ export default function Stegkort({
           }`}
         >
           <span
-            className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-tegel transition-transform duration-500 ease-sands group-hover:scale-x-100"
+            className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-sand transition-transform duration-500 ease-sands group-hover:scale-x-100"
             aria-hidden="true"
           />
           <p
-            className={`text-[56px] leading-none font-extrabold tracking-[-0.04em] tabular-nums transition-colors duration-300 group-hover:text-tegel ${
+            className={`text-[56px] leading-none font-extrabold tracking-[-0.04em] tabular-nums transition-colors duration-300 group-hover:text-sand ${
               ljus ? "text-white/20" : "text-navy/15"
             }`}
             aria-hidden="true"

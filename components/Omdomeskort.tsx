@@ -4,7 +4,7 @@ import { SOURCE_META, type ReviewSource, type Testimonial } from "@/lib/testimon
 
 /*
   Omdömeskortet från startsidan (dec 2026), delat så att omdömen ser
-  likadana ut på alla sidor: tegelrött citattecken, citatet, namn och ort,
+  likadana ut på alla sidor: sandfärgat citattecken, citatet, namn och ort,
   stjärnor och plattformens egen logga.
 */
 
@@ -60,7 +60,7 @@ export default function Omdomeskort({
     <figure
       className={`group rounded-panel bg-white p-7 lg:p-9 flex flex-col border border-cream-strong transition-[transform,box-shadow] duration-300 ease-sands hover:-translate-y-1.5 hover:shadow-float ${className}`}
     >
-      <span className="block text-[72px] leading-[0.6] font-extrabold text-tegel h-8" aria-hidden="true">
+      <span className="block text-[72px] leading-[0.6] font-extrabold text-sand h-8" aria-hidden="true">
         &rdquo;
       </span>
       <blockquote className="type-body-lg text-ink mt-5 flex-1">{o.text}</blockquote>

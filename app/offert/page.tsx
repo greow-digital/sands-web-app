@@ -116,8 +116,8 @@ export default async function OffertPage({
             {/* Rubriken är liten: frågan under den är det besökaren ska
                 läsa. Den står ovanför båda spalterna, så att flödet och
                 sidopanelen börjar på samma linje. */}
-            <h1 className="flex items-center gap-2.5 type-eyebrow text-tegel mb-5 lg:mb-8">
-              <span className="h-px w-8 bg-tegel" aria-hidden="true" />
+            <h1 className="flex items-center gap-2.5 type-eyebrow text-sand mb-5 lg:mb-8">
+              <span className="h-px w-8 bg-sand" aria-hidden="true" />
               Boka din kostnadsfria takkontroll
             </h1>
 
@@ -164,8 +164,8 @@ export default async function OffertPage({
                   key={s.num}
                   className="group relative overflow-hidden rounded-panel bg-white border border-cream-strong p-7 lg:p-9 transition-[transform,box-shadow] duration-300 ease-sands hover:-translate-y-1.5 hover:shadow-float"
                 >
-                  <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-tegel transition-transform duration-500 ease-sands group-hover:scale-x-100" aria-hidden="true" />
-                  <p className="text-[56px] leading-none font-extrabold tracking-[-0.04em] text-navy/15 transition-colors duration-300 group-hover:text-tegel tabular-nums" aria-hidden="true">
+                  <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-sand transition-transform duration-500 ease-sands group-hover:scale-x-100" aria-hidden="true" />
+                  <p className="text-[56px] leading-none font-extrabold tracking-[-0.04em] text-navy/15 transition-colors duration-300 group-hover:text-sand tabular-nums" aria-hidden="true">
                     {s.num}
                   </p>
                   <h3 className="type-h4 text-ink mt-6">{s.title}</h3>

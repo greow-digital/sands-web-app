@@ -9,10 +9,10 @@ type Crumb = { label: string; href?: string };
   Undersidornas hero (dec 2026), i två lägen:
 
   - "mork": som startsidan. Marinblått med bilden till höger och en toning
-    från vänster, ljus text, etikett med tegelröd linje. Här hör
+    från vänster, ljus text, etikett med sandfärgad linje. Här hör
     offertstarten hemma (`under`).
   - "kram": krämvit utan bild, för textsidor (FAQ, integritetspolicy,
-    blogg). Stor rubrik och en tegelröd linje under.
+    blogg). Stor rubrik och en sandfärgad linje under.
 
   Läget följer av om sidan har en bild, så sidor som ännu inte är omgjorda
   får rätt läge utan ändring. Bilden är sidans LCP-element och laddas
@@ -106,7 +106,7 @@ export default function PageHero({
       {titleAccent && (
         <>
           {" "}
-          <span className="text-tegel">{titleAccent}</span>
+          <span className="text-sand">{titleAccent}</span>
         </>
       )}
     </h1>
@@ -149,7 +149,7 @@ export default function PageHero({
         {schema}
         <div className={`relative ram ${underMeny ? "pt-28 lg:pt-40" : "pt-12 lg:pt-20"} pb-14 lg:pb-24`}>
           {innehall}
-          <span className="block h-1 w-16 rounded-full bg-tegel mt-10 lg:mt-14" aria-hidden="true" />
+          <span className="block h-1 w-16 rounded-full bg-sand mt-10 lg:mt-14" aria-hidden="true" />
         </div>
       </section>
     );

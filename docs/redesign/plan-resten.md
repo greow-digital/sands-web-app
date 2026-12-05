@@ -27,11 +27,11 @@ Allt ligger på grenen `claude/awesome-cerf-hijnpl`. Ingen PR är öppnad och in
 Det här är vad startsidan och /offert slog fast. Resten av sajten ska följa det.
 
 - **Ytor:** marinblått (`navy`, `navy-deep`), krämvitt (`cream`) och vitt bär sektionerna. Inga ljusgrå ytor.
-- **Accent:** tegelrött för det som ska sticka ut i text (nyckelord i rubrik, numrering, "kr", förloppslinje). Sands-blått (`action`) bara på knappar.
+- **Accent:** sand för det som ska sticka ut i text (nyckelord i rubrik, numrering, "kr", förloppslinje). Sands-blått (`action`) bara på knappar.
 - **Bilder:** stora, i full bredd eller som höga kort med text ovanpå. Hero är en skymningsbild med marinblå toning från vänster och genomskinlig meny.
 - **Glas på mörkt:** val, fält och faktarutor på mörk yta är genomskinliga rutor med tunn ljus kant. Det valda blir helt vitt med blå bock.
 - **Knappar:** pill med pilen i en rund bricka som glider igenom vid hover.
-- **Etikett över rubrik:** tegelröd punkt eller linje och versaler.
+- **Etikett över rubrik:** sandfärgad punkt eller linje och versaler.
 - **Rörelse:** sektioner tonar in vid skroll, kort lyfter eller fylls vid hover, bilder zoomar långsamt. Allt stängs av för den som bett om mindre rörelse.
 - **Inga generiska ikoner** som dekoration. Numrering, bilder och loggor gör jobbet.
 - **Loggor:** plattformarnas och Moniers egna märken där de nämns.

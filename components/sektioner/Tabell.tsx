@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
   står som rader med kolumnens namn till vänster. Samma DOM i båda lägena,
   så innehållet finns en gång för sökmotorer och skärmläsare.
 
-  `markerad` lyfter en rad (t.ex. det vanligaste valet) med en tegelröd
+  `markerad` lyfter en rad (t.ex. det vanligaste valet) med en sandfärgad
   kant och en etikett.
 */
 export type Kolumn = {
@@ -68,8 +68,8 @@ export default function Tabell({
                 className={`group transition-colors duration-200 max-sm:block max-sm:rounded-card max-sm:border max-sm:p-5 sm:border-b ${kant} ${
                   aktiv
                     ? ljus
-                      ? "max-sm:border-tegel bg-white/[0.06]"
-                      : "max-sm:border-tegel max-sm:bg-white sm:bg-cream"
+                      ? "max-sm:border-sand bg-white/[0.06]"
+                      : "max-sm:border-sand max-sm:bg-white sm:bg-cream"
                     : ljus
                       ? "sm:hover:bg-white/[0.04] max-sm:bg-white/[0.04]"
                       : "sm:hover:bg-cream max-sm:bg-white"
@@ -84,11 +84,11 @@ export default function Tabell({
                         scope="row"
                         className={`type-h5 py-5 px-4 pl-0 sm:pl-0 align-top max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:p-0 max-sm:pb-3 max-sm:mb-1 max-sm:border-b ${kant} ${
                           ljus ? "text-white" : "text-ink"
-                        } ${aktiv ? "sm:relative sm:pl-4 sm:before:absolute sm:before:left-0 sm:before:top-4 sm:before:bottom-4 sm:before:w-[3px] sm:before:rounded-full sm:before:bg-tegel" : ""}`}
+                        } ${aktiv ? "sm:relative sm:pl-4 sm:before:absolute sm:before:left-0 sm:before:top-4 sm:before:bottom-4 sm:before:w-[3px] sm:before:rounded-full sm:before:bg-sand" : ""}`}
                       >
                         <span>{cell}</span>
                         {aktiv && (
-                          <span className="type-eyebrow text-tegel sm:block sm:mt-1.5">{markering}</span>
+                          <span className="type-eyebrow text-sand sm:block sm:mt-1.5">{markering}</span>
                         )}
                       </th>
                     );

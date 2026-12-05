@@ -287,7 +287,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
 
   /*
     Mörkt uttryck sedan dec 2026: flödet är en glasruta som ligger på
-    sidans marinblå hero, med tegelröd förloppslinje och svaren som
+    sidans marinblå hero, med sandfärgad förloppslinje och svaren som
     glasrutor. Sidan sätter den mörka ytan runt omkring.
   */
   return (
@@ -304,7 +304,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                   <span
                     key={s.id}
                     className={`h-1 flex-1 rounded-full transition-colors duration-300 ${
-                      i < steg ? "bg-tegel" : i === steg ? "bg-tegel/45" : "bg-white/15"
+                      i < steg ? "bg-sand" : i === steg ? "bg-sand/45" : "bg-white/15"
                     }`}
                   />
                 ))}
@@ -351,7 +351,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                 <div className="flex items-baseline justify-between mb-4">
                   <span className="type-body-sm text-white/70">Takyta</span>
                   <span className="type-stat text-white">
-                    {svar.kvm} <span className="text-tegel text-[0.5em]">m²</span>
+                    {svar.kvm} <span className="text-sand text-[0.5em]">m²</span>
                   </span>
                 </div>
                 <input
@@ -472,7 +472,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
             <div className="px-5 pt-5 pb-4 sm:px-7 sm:pt-7 lg:px-9 lg:pt-9 border-b border-white/15">
               <div className="flex items-start justify-between gap-3">
                 <p className="type-eyebrow flex items-center gap-2.5 text-white/75">
-                  <span className="h-2 w-2 rounded-full bg-tegel" aria-hidden="true" />
+                  <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
                   Ungefärligt pris efter ROT
                 </p>
                 {visaSkick && (
@@ -594,7 +594,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                     "Du får ett fast pris. Säg ja eller nej, det kostar ingenting.",
                   ].map((t, i) => (
                     <li key={t} className="flex gap-3 items-start">
-                      <span className="shrink-0 text-[22px] leading-none font-extrabold tracking-[-0.04em] text-tegel tabular-nums" aria-hidden="true">
+                      <span className="shrink-0 text-[22px] leading-none font-extrabold tracking-[-0.04em] text-sand tabular-nums" aria-hidden="true">
                         0{i + 1}
                       </span>
                       <span className="type-body-sm text-white/80">{t}</span>
@@ -625,7 +625,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                       <ul className="mt-2 space-y-1.5">
                         {forklaringar.map((f) => (
                           <li key={f} className="flex gap-2 type-body-sm text-white/80">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-tegel" />
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand" />
                             {f}
                           </li>
                         ))}

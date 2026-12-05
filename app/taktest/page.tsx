@@ -108,7 +108,7 @@ export default function TaktestPage() {
                   Taktest
                 </Etikett>
                 <h1 className="type-h1 lg:text-[60px] xl:text-[68px] lg:leading-[1.02] lg:tracking-[-0.04em] text-white">
-                  Är det dags för <span className="text-tegel">takbyte?</span>
+                  Är det dags för <span className="text-sand">takbyte?</span>
                 </h1>
                 <p className="type-body lg:type-lead text-white/85 max-w-[540px] mt-3 lg:mt-6">
                   Gör taktestet på en minut. Du får en bedömning av takets skick
@@ -161,7 +161,7 @@ export default function TaktestPage() {
               <ol className="mt-8 border-t border-line">
                 {TECKEN.map((t, i) => (
                   <li key={t} className="group flex items-baseline gap-5 py-4 border-b border-line">
-                    <span className="type-label text-tegel tabular-nums" aria-hidden="true">
+                    <span className="type-label text-sand tabular-nums" aria-hidden="true">
                       0{i + 1}
                     </span>
                     <span className="type-body-lg text-ink">{t}</span>

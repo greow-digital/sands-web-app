@@ -4,7 +4,7 @@ import Etikett from "@/components/ui/Etikett";
 
 /*
   Bild med text bredvid (dec 2026), som läckagesektionen på startsidan.
-  Bilden står på en förskjuten tegelröd platta och zoomar långsamt vid
+  Bilden står på en förskjuten sandfärgad platta och zoomar långsamt vid
   hover. På mobil kommer bilden först. `bildTillHoger` byter sida på
   desktop med order-klasser, så DOM-ordningen är densamma.
 */
@@ -30,7 +30,7 @@ export default function BildText({
   handling?: ReactNode;
   bildTillHoger?: boolean;
   yta?: "vit" | "kram";
-  /** Den tegelröda plattan bakom bilden. */
+  /** Den sandfärgade plattan bakom bilden. */
   platta?: boolean;
   id?: string;
 }) {
@@ -41,7 +41,7 @@ export default function BildText({
           <div className={`fram relative ${bildTillHoger ? "lg:order-2" : ""}`}>
             {platta && (
               <span
-                className={`absolute -bottom-4 lg:-bottom-6 h-2/3 w-2/3 rounded-panel bg-tegel ${
+                className={`absolute -bottom-4 lg:-bottom-6 h-2/3 w-2/3 rounded-panel bg-sand ${
                   bildTillHoger ? "-right-4 lg:-right-6" : "-left-4 lg:-left-6"
                 }`}
                 aria-hidden="true"

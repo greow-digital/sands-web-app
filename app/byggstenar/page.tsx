@@ -62,7 +62,7 @@ function Namn({ namn, om }: { namn: string; om: ReactNode }) {
   return (
     <div className="bg-ink text-white">
       <div className="ram py-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <code className="font-mono text-[13px] font-bold text-tegel">{namn}</code>
+        <code className="font-mono text-[13px] font-bold text-sand">{namn}</code>
         <span className="type-caption text-white/70">{om}</span>
       </div>
     </div>
@@ -179,7 +179,7 @@ export default async function Byggstenar() {
               <Stegkort steg={STEG} />
             </div>
           </section>
-          <Namn namn="Stegkort" om="Numrerade kort. Siffran blir tegelröd och en linje växer fram vid hover." />
+          <Namn namn="Stegkort" om="Numrerade kort. Siffran blir sandfärgad och en linje växer fram vid hover." />
 
           <section className="pa-morkt luft bg-navy">
             <div className="ram">
@@ -233,7 +233,7 @@ export default async function Byggstenar() {
               Stockholms län, ofta samma vecka.
             </p>
           </BildText>
-          <Namn namn="BildText" om="Bild på tegelröd platta, text bredvid. bildTillHoger byter sida på desktop." />
+          <Namn namn="BildText" om="Bild på sandfärgad platta, text bredvid. bildTillHoger byter sida på desktop." />
 
           {/* ── INLINE-UPPMANINGAR OCH SMÅDELAR ───── */}
           <section className="luft bg-white">

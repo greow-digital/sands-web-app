@@ -33,7 +33,7 @@ function getSeasonMessage(): string {
 }
 
 /*
-  Säsongsrad i hero (dec 2026): glasruta med pulserande tegelröd punkt på
+  Säsongsrad i hero (dec 2026): glasruta med pulserande sandfärgad punkt på
   mörk yta, eller tunn ram på ljus yta. Plattan bär sin egen bakgrund, så
   kontrasten är densamma oavsett vilken bild som ligger bakom.
 */
@@ -54,8 +54,8 @@ export default function SeasonBanner({
       } ${className}`}
     >
       <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-        <span className="absolute inline-flex h-full w-full rounded-full bg-tegel opacity-70 motion-safe:animate-ping" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-tegel" />
+        <span className="absolute inline-flex h-full w-full rounded-full bg-sand opacity-70 motion-safe:animate-ping" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-sand" />
       </span>
       {getSeasonMessage()}
     </div>
