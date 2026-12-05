@@ -11,7 +11,7 @@ import LatestProjekt from "@/components/LatestProjekt";
 import TaktestCta from "@/components/TaktestCta";
 import HeroCtaTracker from "@/components/HeroCtaTracker";
 import LeadForm from "@/components/LeadForm";
-import LpQuiz from "@/components/LpQuiz";
+import OffertStart from "@/components/OffertStart";
 import { Bock, Fragor, Stjarnor } from "@/components/Byggblock";
 import {
   AVG_RATING,
@@ -19,7 +19,6 @@ import {
   SOURCE_META,
   type ReviewSource,
   TOTAL_REVIEWS,
-  formularFortroende,
   startsidaTestimonials,
 } from "@/lib/testimonials";
 import { company, stats } from "@/lib/company";
@@ -308,13 +307,13 @@ export default async function Home() {
               </p>
 
               {/* data-hero-anchor: mobilbaren i botten tar över när det här
-                  blocket skrollat ur bild. Frågeflödet från landningssidan
-                  (beslut 1 nov 2026, Samuel), här med ett kompakt första
-                  steg och en uttalad knapp (dec 2026). Leaden får formId
-                  home_hero som tidigare, så källan i Sheets och GA4 är
-                  densamma. */}
+                  blocket skrollat ur bild. Första frågan ur offertflödet
+                  står här; knappen leder till /offert där resten ligger
+                  (dec 2026). Dessförinnan låg hela flödet i heron (beslut
+                  1 nov 2026, Samuel). Leaden får formId home_hero som
+                  tidigare, så källan i Sheets och GA4 är densamma. */}
               <div id="formular" className="scroll-mt-20 mt-6 lg:mt-9" data-hero-anchor>
-                <LpQuiz plats="startsida" fortroende={formularFortroende} />
+                <OffertStart />
               </div>
 
               {/* Betyget och nyckeltalen på en rad under kortet. */}

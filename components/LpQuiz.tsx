@@ -15,7 +15,6 @@ import {
   Star,
 } from "lucide-react";
 import LeadForm from "@/components/LeadForm";
-import { Button } from "@/components/ui/Button";
 import type { MaterialKey } from "@/lib/material";
 
 /*
@@ -95,7 +94,7 @@ const I_OFFERTEN = [
 type GtagFn = (event: string, name: string, params: object) => void;
 
 /** Var flödet ligger. Styr formId, källan i spårningen och meddelandet. */
-export type Plats = "lp" | "startsida";
+export type Plats = "lp" | "startsida" | "offert";
 
 // scrollMt: startsidan har en fast meny på 64/80 px som kortet annars
 // hamnar under när det flyttas upp. /lp saknar meny.
@@ -107,6 +106,14 @@ const PLATSER: Record<Plats, { formId: string; etikett: string; fran: string; sc
     fran: "Från startsidan",
     scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
   },
+  // Den som kommer direkt till /offert (menyn, annonser, länkar). Samma
+  // formId som sidans tidigare formulär, så källan i Sheets och GA4 håller.
+  offert: {
+    formId: "offert",
+    etikett: "offertsida",
+    fran: "Från offertsidan",
+    scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
+  },
 };
 
 export default function LpQuiz({
@@ -114,11 +121,14 @@ export default function LpQuiz({
   forval,
   fortroende,
   plats = "lp",
+  tema = "ljus",
 }: {
   sokord?: string;
   forval?: Arende;
   fortroende?: Fortroende;
   plats?: Plats;
+  /** "mork": glasrutor direkt på en mörk yta (/offert). "ljus": vitt kort (/lp). */
+  tema?: "ljus" | "mork";
 }) {
   const { formId, etikett, fran, scrollMt } = PLATSER[plats];
   const [arende, setArende] = useState<Arende | undefined>(forval);
@@ -126,9 +136,7 @@ export default function LpQuiz({
   const [storlek, setStorlek] = useState<string>();
   const [upplagg, setUpplagg] = useState<Upplagg>();
   const [steg, setSteg] = useState(forval ? 2 : 1);
-  // Startsidans första steg markerar ett val och går vidare med knappen.
-  const kompakt = plats === "startsida";
-  const [markerat, setMarkerat] = useState<Arende>("byta");
+  const mork = tema === "mork";
   const ref = useRef<HTMLDivElement>(null);
   const rubrikRef = useRef<HTMLParagraphElement>(null);
   const visad = useRef(false);
@@ -205,11 +213,11 @@ export default function LpQuiz({
   }
 
   // Envalsfrågor går vidare av sig själva efter en kort markering.
-  function valjArende(a: Arende, vanta = 170) {
+  function valjArende(a: Arende) {
     setArende(a);
     ga("lp_answer", { question: "arende", answer: a });
     const direktKontakt = a === "lackage" || a === "annat";
-    setTimeout(() => till(2, { arende: a }, direktKontakt), vanta);
+    setTimeout(() => till(2, { arende: a }, direktKontakt), 170);
   }
   function valjTaktyp(t: string) {
     setTaktyp(t);
@@ -269,20 +277,90 @@ export default function LpQuiz({
         : "border-line-strong bg-white hover:border-control hover:shadow-raised"
     }`;
 
-  return (
-    <div
-      ref={ref}
-      className={
-        // Startsidans första steg ligger direkt på herobilden, som glasrutor.
-        // Från steg två är det ett vitt kort, eftersom formuläret behöver det.
-        kompakt && steg === 1
-          ? `${scrollMt} lg:max-w-[800px]`
-          : `${scrollMt} rounded-panel bg-white shadow-overlay ring-1 ring-black/5 p-5 sm:p-7 ${kompakt ? "lg:max-w-[640px]" : ""}`
-      }
+  // Mörkt tema: ett val som en glasruta. Det valda blir vitt med blå bock.
+  const val = (nyckel: string, aktiv: boolean, label: string, sub: string | undefined, onClick: () => void) => (
+    <button
+      key={nyckel}
+      type="button"
+      aria-pressed={aktiv}
+      onClick={onClick}
+      className={`group relative flex w-full items-center gap-3 sm:gap-4 rounded-card border px-4 sm:px-5 text-left transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
+        sub ? "py-4 lg:py-5" : "py-4 min-h-[60px] lg:min-h-[68px]"
+      } ${
+        aktiv
+          ? "border-white bg-white text-navy shadow-float"
+          : "border-white/15 bg-white/10 text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.16] hover:-translate-y-0.5"
+      }`}
     >
-      {/* Progress och tillbaka. Startsidans kompakta första steg har
-          ingen stapel: där är kortet en inbjudan, inte ett formulär. */}
-      {!(kompakt && steg === 1) && (
+      <span className="flex-1 min-w-0">
+        <span className="block font-bold text-[16px] lg:text-[17px] leading-6">{label}</span>
+        {sub && (
+          <span className={`block text-[14px] leading-5 mt-0.5 ${aktiv ? "text-muted" : "text-white/70"}`}>{sub}</span>
+        )}
+      </span>
+      <span
+        aria-hidden="true"
+        className={`${sub ? "flex" : "hidden sm:flex"} h-6 w-6 shrink-0 items-center justify-center rounded-full transition-[background-color,border-color,color] duration-200 ${
+          aktiv
+            ? "bg-action text-white"
+            : "border border-white/35 text-transparent group-hover:border-white/70 group-hover:text-white/70"
+        }`}
+      >
+        <Check size={13} strokeWidth={3.5} />
+      </span>
+    </button>
+  );
+
+  const rubrik = mork
+    ? "text-[28px] leading-[1.1] lg:text-[40px] font-extrabold tracking-[-0.03em] text-white outline-none"
+    : "type-h3 text-ink outline-none";
+  const underrubrik = mork ? "type-body text-white/75 mt-2 mb-5 lg:mb-6" : "type-body-sm text-muted mt-1.5 mb-4";
+  // Sista steget i mörkt tema är ett vitt kort, eftersom fälten behöver det.
+  const somKort = !mork || steg === kontaktSteg;
+
+  return (
+    <div ref={ref} className={scrollMt}>
+      {mork && (
+        <div className="mb-6 lg:mb-8">
+          <div className="flex items-center justify-between gap-4 mb-3">
+            <p className="type-eyebrow text-white/70">
+              Steg {steg} av {antalSteg}
+            </p>
+            {steg > 1 && (
+              <button
+                type="button"
+                onClick={tillbaka}
+                className="inline-flex items-center gap-1.5 min-h-9 text-[14px] font-semibold text-white/80 hover:text-white"
+              >
+                <ArrowLeft size={14} /> Tillbaka
+              </button>
+            )}
+          </div>
+          <div className="flex gap-1.5" aria-hidden="true">
+            {Array.from({ length: antalSteg }).map((_, i) => (
+              <span key={i} className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/15">
+                <span
+                  className={`absolute inset-0 origin-left rounded-full bg-tegel transition-transform duration-500 ease-sands ${
+                    i + 1 <= steg ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div
+        // key: varje steg tonar in när det byts.
+        key={mork ? steg : undefined}
+        className={
+          somKort
+            ? `rounded-panel bg-white shadow-overlay ring-1 ring-black/5 p-5 sm:p-7 ${mork ? "lg:p-9 animate-[fadeIn_0.35s_ease-out]" : ""}`
+            : "animate-[fadeIn_0.35s_ease-out]"
+        }
+      >
+      {/* Progress och tillbaka */}
+      {!mork && (
       <div className="flex items-center gap-3 mb-3">
         <div className="flex flex-1 gap-1.5" aria-hidden="true">
           {Array.from({ length: antalSteg }).map((_, i) => (
@@ -308,62 +386,19 @@ export default function LpQuiz({
       </div>
       )}
 
-      {/* Startsidan (dec 2026): första frågan som fyra glasrutor och en
-          tydlig knapp, i stället för fyra höga rader utan knapp. Valet
-          markeras och knappen tar besökaren vidare. "Byta tak" är förvalt
-          och vitt, eftersom det är det vanligaste ärendet. */}
-      {steg === 1 && kompakt && (
+      {steg === 1 && mork && (
         <>
-          <p
-            ref={rubrikRef}
-            tabIndex={-1}
-            id={`${formId}-fraga`}
-            className="type-label text-white/85 outline-none mb-3"
-          >
+          <p ref={rubrikRef} tabIndex={-1} className={rubrik}>
             Vad behöver du hjälp med?
           </p>
-          <div role="group" aria-labelledby={`${formId}-fraga`} className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-            {ARENDEN.map((a) => {
-              const aktiv = markerat === a.value;
-              return (
-                <button
-                  key={a.value}
-                  type="button"
-                  aria-pressed={aktiv}
-                  onClick={() => setMarkerat(a.value)}
-                  className={`relative flex flex-col justify-start rounded-card border px-4 py-3.5 sm:py-4 text-left transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
-                    aktiv
-                      ? "border-white bg-white text-navy shadow-float"
-                      : "border-white/15 bg-white/10 text-white backdrop-blur-md hover:border-white/40 hover:bg-white/15"
-                  }`}
-                >
-                  {/* Bocken visar vilket val som gäller, även utan färg. */}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full transition-[background-color,border-color] duration-200 ${
-                      aktiv ? "bg-action text-white" : "border border-white/35 text-transparent"
-                    }`}
-                  >
-                    <Check size={12} strokeWidth={3.5} />
-                  </span>
-                  <span className="block pr-6 font-bold text-[15px] leading-5">{a.label}</span>
-                  <span className={`hidden sm:block text-[13px] leading-[18px] mt-1.5 ${aktiv ? "text-muted" : "text-white/70"}`}>
-                    {a.sub}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
-            <Button size="lg" pil onClick={() => valjArende(markerat, 0)} className="w-full sm:w-auto">
-              Få kostnadsfri offert
-            </Button>
-            <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 24 h</p>
+          <p className={underrubrik}>Tre snabba frågor, sedan får du en kostnadsfri offert.</p>
+          <div className="grid sm:grid-cols-2 gap-2.5 lg:gap-3">
+            {ARENDEN.map((a) => val(a.value, arende === a.value, a.label, a.sub, () => valjArende(a.value)))}
           </div>
         </>
       )}
 
-      {steg === 1 && !kompakt && (
+      {steg === 1 && !mork && (
         <>
           <p
             ref={rubrikRef}
@@ -398,7 +433,7 @@ export default function LpQuiz({
         </>
       )}
 
-      {steg === 2 && offertSpar && (
+      {steg === 2 && offertSpar && !mork && (
         <>
           {forval && (
             <p className="text-xs font-bold mb-1 text-action">
@@ -437,7 +472,7 @@ export default function LpQuiz({
         </>
       )}
 
-      {steg === 3 && offertSpar && (
+      {steg === 3 && offertSpar && !mork && (
         <>
           <p
             ref={rubrikRef}
@@ -463,7 +498,7 @@ export default function LpQuiz({
         </>
       )}
 
-      {steg === 4 && offertSpar && (
+      {steg === 4 && offertSpar && !mork && (
         <>
           <p
             ref={rubrikRef}
@@ -493,6 +528,53 @@ export default function LpQuiz({
                 </button>
               );
             })}
+          </div>
+        </>
+      )}
+
+      {steg === 2 && offertSpar && mork && (
+        <>
+          {/* Den som valde ärende i startsidans hero ser valet och kan ändra det. */}
+          {forval && (
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 pl-3.5 pr-1.5 py-1 text-[13px] font-semibold text-white">
+              {arendeLabel}
+              <button
+                type="button"
+                onClick={() => till(1)}
+                className="rounded-full bg-white/15 px-2.5 py-1 text-[12px] font-semibold text-white hover:bg-white/25"
+              >
+                Ändra
+              </button>
+            </p>
+          )}
+          <p ref={rubrikRef} tabIndex={-1} className={`${rubrik} mb-5 lg:mb-6`}>
+            Vilket tak har du idag?
+          </p>
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 lg:gap-3">
+            {TAKTYPER.map((x) => val(x.value, taktyp === x.value, x.label, undefined, () => valjTaktyp(x.value)))}
+          </div>
+        </>
+      )}
+
+      {steg === 3 && offertSpar && mork && (
+        <>
+          <p ref={rubrikRef} tabIndex={-1} className={rubrik}>
+            Hur stort är huset?
+          </p>
+          <p className={underrubrik}>Boytan räcker, vi räknar om till takyta.</p>
+          <div className="grid grid-cols-2 gap-2.5 lg:gap-3">
+            {STORLEKAR.map((s) => val(s.value, storlek === s.value, s.label, undefined, () => valjStorlek(s.value)))}
+          </div>
+        </>
+      )}
+
+      {steg === 4 && offertSpar && mork && (
+        <>
+          <p ref={rubrikRef} tabIndex={-1} className={`${rubrik} mb-5 lg:mb-6`}>
+            Hur vill du gå vidare?
+          </p>
+          <div className="grid sm:grid-cols-2 gap-2.5 lg:gap-3">
+            {UPPLAGG.map((u) => val(u.value, upplagg === u.value, u.label, u.sub, () => valjUpplagg(u.value)))}
           </div>
         </>
       )}
@@ -619,6 +701,7 @@ export default function LpQuiz({
           )}
         </>
       )}
+      </div>
     </div>
   );
 }
