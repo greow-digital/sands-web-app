@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Offertflode from "@/components/Offertflode";
@@ -11,6 +10,13 @@ import OmradenInline from "@/components/OmradenInline";
 import SourcesFooter from "@/components/SourcesFooter";
 import SeasonBanner from "@/components/SeasonBanner";
 import TrustBadgesRow from "@/components/TrustBadgesRow";
+import FaqSektion from "@/components/sektioner/FaqSektion";
+import Etikett from "@/components/ui/Etikett";
+import Pilbricka from "@/components/ui/Pilbricka";
+import { ButtonLink } from "@/components/ui/Button";
+import { Bock, Stjarnor } from "@/components/Byggblock";
+import { AVG_RATING, TOTAL_REVIEWS } from "@/lib/testimonials";
+import { FLAGGSKEPP_KVM, FLAGGSKEPP_PRIS, MATERIAL } from "@/lib/material";
 
 import { pageMeta } from "@/lib/seo";
 
@@ -24,37 +30,45 @@ export const metadata: Metadata = pageMeta({
 /** Formaterar heltal med tusentalsmellanrum: 120000 -> "120 000". */
 const kr = (n: number) => n.toLocaleString("sv-SE").replace(/ /g, " ");
 
-/* krPerM2 är den enda platsen kvadratmeterpriset finns (SEO.md §5). Både
-   priskorten och FAQ-svaren räknas ut härifrån. ex140 står kvar som text
-   eftersom betongtakets 140 m²-exempel är avrundat uppåt till 169 000. */
+/* Kvadratmeterpriserna kommer från lib/material.ts (SEO.md §5), så att
+   priskorten och FAQ-svaren följer med vid nästa prisjustering. Exemplet
+   på 140 m² räknas ur samma siffror. Betongtakets exempel är det
+   kanoniska flaggskeppspriset, avrundat uppåt till 169 000 kr. */
+const ex140 = (krPerM2: number, flaggskepp = false) =>
+  `Från ${kr(flaggskepp ? FLAGGSKEPP_PRIS : krPerM2 * FLAGGSKEPP_KVM)} kr`;
+
 const priser = [
   {
     typ: "Betongtak",
-    krPerM2: 1200,
-    ex140: "Från 169 000 kr",
+    krPerM2: MATERIAL.betong.prisM2,
+    ex140: ex140(MATERIAL.betong.prisM2, true),
     text: "Det vanligaste alternativet i Sverige. Robust, prisvärt och brett sortiment av kulörer.",
     slug: "betongtak",
+    bild: "/images/taktyp-betongtak.jpg",
   },
   {
     typ: "Tegeltak",
-    krPerM2: 1500,
-    ex140: "Från 210 000 kr",
+    krPerM2: MATERIAL.tegel.prisM2,
+    ex140: ex140(MATERIAL.tegel.prisM2),
     text: "Klassiskt naturmaterial med upp till 50 års livslängd. Håller sin kulör livet ut.",
     slug: "tegeltak",
+    bild: "/images/taktyp-tegeltak.jpg",
   },
   {
     typ: "Plåttak",
-    krPerM2: 1800,
-    ex140: "Från 252 000 kr",
+    krPerM2: MATERIAL.plat.prisM2,
+    ex140: ex140(MATERIAL.plat.prisM2),
     text: "Modernt och lättviktigt. Passar villor med flacka tak eller modern arkitektur.",
     slug: "plattak",
+    bild: "/images/taktyp-plattak.jpg",
   },
   {
     typ: "Papptak",
-    krPerM2: 800,
-    ex140: "Från 112 000 kr",
+    krPerM2: MATERIAL.papp.prisM2,
+    ex140: ex140(MATERIAL.papp.prisM2),
     text: "Prisvärt val för platta tak och enklare konstruktioner med professionellt resultat.",
     slug: "papptak",
+    bild: "/images/taktyp-papptak.jpg",
   },
 ];
 
@@ -135,10 +149,17 @@ export default function PriserPage() {
     ],
   };
 
+  const lank = "font-semibold text-link underline-offset-4 hover:underline";
+
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20 bg-white">
+      <Header overHero />
+      {/*
+        /priser, omgjord dec 2026 (fas B). Samma innehåll och ordning som
+        tidigare: offertflödet först, sedan priserna per material, omdömen,
+        takpaketet, fördjupning, områden, FAQ och källor.
+      */}
+      <main className="bg-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -164,138 +185,160 @@ export default function PriserPage() {
           }}
         />
 
-        {/* Kompakt centrerad hero. Kalkylatorn (nedan) overlappar upp hit sa
-            den blir hjalten nara fold men bred och mittstalld, med plats for
-            expanderbara detaljer och allt innehall under. */}
-        <section className="relative overflow-hidden">
-          <Image
-            src="/images/bromma-tak-efter.jpg"
-            alt="Villa i Stockholm med nytt tak"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+        {/* ── HERO MED OFFERTFLÖDET ─────────────────
+            Rubriken till vänster och flödet som glasruta till höger, på
+            samma marinblå yta som startsidan och /offert. På mobil kommer
+            flödet direkt under rubriken. */}
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white">
+          <div className="absolute inset-0 lg:left-auto lg:w-[70%]">
+            <Image
+              src="/images/bromma-tak-efter.jpg"
+              alt="Villa i Stockholm med nytt tak"
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 70vw, 100vw"
+              className="object-cover opacity-35 lg:opacity-60"
+            />
+          </div>
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 lg:hidden"
             style={{
               background:
-                "linear-gradient(180deg, rgba(6,6,7,0.74) 0%, rgba(6,6,7,0.70) 45%, rgba(6,6,7,0.84) 100%)",
+                "linear-gradient(180deg, rgba(6,18,42,0.6) 0%, rgba(6,18,42,0.88) 30%, #06122a 60%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 hidden lg:block"
+            style={{
+              background:
+                "linear-gradient(90deg, #06122a 0%, #06122a 30%, rgba(6,18,42,0.82) 48%, rgba(6,18,42,0.55) 75%, rgba(6,18,42,0.7) 100%), linear-gradient(180deg, rgba(6,18,42,0.6) 0%, rgba(6,18,42,0) 25%, rgba(6,18,42,0) 70%, rgba(6,18,42,0.85) 100%)",
             }}
           />
 
-          <div className="relative max-w-[820px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-8 lg:pt-12 lg:pb-36 text-left lg:text-center">
-            <nav className="flex items-center justify-start lg:justify-center gap-2 text-xs text-gray-300 mb-6">
-              <Link href="/" className="hover:text-white">
-                Hem
-              </Link>
-              <span>/</span>
-              <span className="text-gray-200">Priser</span>
-            </nav>
+          <div className="relative ram pt-20 pb-12 lg:pt-36 lg:pb-24">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] gap-8 lg:gap-16 items-start">
+              <div className="lg:pt-6">
+                <nav aria-label="Brödsmulor" className="hidden sm:flex items-center gap-2 type-caption text-white/60 mb-6">
+                  <Link href="/" className="hover:text-white">
+                    Hem
+                  </Link>
+                  <span aria-hidden="true">/</span>
+                  <span className="text-white/85">Priser</span>
+                </nav>
 
-            {/* Säsongsargumentet är den enda tidsdrivna anledningen att agera,
-                och prissidan är den sida där den gör mest nytta. Bara på
-                desktop: på mobil sköt pillret och badgesen ner kalkylatorn
-                till 647 px, under den synliga ytan. */}
-            <div className="hidden lg:flex lg:justify-center">
-              <SeasonBanner />
-            </div>
+                {/* Säsongsargumentet är den enda tidsdrivna anledningen att
+                    agera, och prissidan är den sida där den gör mest nytta.
+                    Bara på desktop: på mobil sköt den ner kalkylatorn under
+                    den synliga ytan. */}
+                <div className="hidden lg:block">
+                  <SeasonBanner />
+                </div>
 
-            <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-300 mb-3">
-              Prisguide
-            </p>
-            <h1
-              className="text-white text-[34px] sm:text-[44px] lg:text-[54px] font-extrabold leading-[1.04] tracking-[-0.035em] max-w-3xl mx-auto"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Vad kostar takbyte i{" "}
-              <span style={{ color: "var(--color-primary)" }}>Stockholm?</span>
-            </h1>
-            {/* Synonymklustret enligt SEO.md §3 vävs in här: takbyte, byta
-                tak, lägga om tak och pris per kvadratmeter. "Räkna" är med
-                avsiktligt, sidan rankar redan på "räkna på takbyte" men sa
-                aldrig ordet i synlig copy. */}
-            <p className="text-base lg:text-lg text-gray-200 leading-relaxed max-w-2xl mx-auto mt-5">
-              Räkna ut vad det kostar att byta tak eller lägga om taket, efter
-              30 % ROT-avdrag. Vill du ha ett fast pris kan du sedan begära en
-              gratis offert, utan förpliktelser.
-            </p>
-            {/* Badges i stället för textrad: samma tre budskap, men
-                BraByggare-betyget och Monier-garantin syns som verifierbara
-                märken i stället för påståenden i löptext. */}
-            <div className="hidden lg:flex mt-7 lg:justify-center">
-              <TrustBadgesRow />
+                <Etikett linje className="mb-4 lg:mb-5">
+                  Prisguide
+                </Etikett>
+                <h1 className="type-h1 lg:text-[60px] xl:text-[68px] lg:leading-[1.02] lg:tracking-[-0.04em] text-white">
+                  Vad kostar takbyte i <span className="text-tegel">Stockholm?</span>
+                </h1>
+                {/* Synonymklustret enligt SEO.md §3 vävs in här: takbyte,
+                    byta tak, lägga om tak och pris per kvadratmeter. "Räkna"
+                    är med avsiktligt, sidan rankar redan på "räkna på
+                    takbyte" men sa aldrig ordet i synlig copy. */}
+                <p className="type-body lg:type-lead text-white/85 max-w-[560px] mt-3 lg:mt-6">
+                  Räkna ut vad det kostar att byta tak eller lägga om taket, efter
+                  30 % ROT-avdrag. Vill du ha ett fast pris kan du sedan begära en
+                  gratis offert, utan förpliktelser.
+                </p>
+
+                <div className="hidden lg:flex mt-8 flex-wrap items-center gap-x-6 gap-y-2.5 type-body-sm text-white/85">
+                  <p className="flex items-center gap-2.5">
+                    <Stjarnor storlek={15} />
+                    <span>
+                      <span className="font-bold text-white">{AVG_RATING} av 5</span> från {TOTAL_REVIEWS} omdömen
+                    </span>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Bock ljus />
+                    Upp till 30 års garanti, Monier Tätt tak
+                  </p>
+                </div>
+              </div>
+
+              <div className="min-w-0">
+                <Offertflode ingang="priser" />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Mobil: staplad direkt under heron (ingen overlap, som Erik gillar).
-            Desktop: bred, mittställd, overlappar upp i heron. */}
-        <div className="relative z-10 mt-6 lg:-mt-28 mb-4 lg:mb-8 max-w-[880px] mx-auto px-4 sm:px-6 lg:px-8">
-          <Offertflode ingang="priser" />
-        </div>
+        {/* ── MÄRKEN ─────────────────────────────── */}
+        <section className="bg-white border-b border-line">
+          <div className="ram py-7 lg:py-9">
+            <TrustBadgesRow className="sm:!justify-center lg:gap-6" />
+          </div>
+        </section>
 
-        {/* Prisintervall direkt under offertflödet: svarar på "vad kostar
-            det" för den som inte vill klicka sig igenom flödet. ROT-sektionen
-            som låg här är nu en rad i fotnoten. */}
-        <section className="py-14 lg:py-20">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* ── PRIS PER MATERIAL ───────────────────
+            Svarar på "vad kostar det" för den som inte vill klicka sig
+            igenom flödet. Höga bildkort med priset ovanpå, svepbara på
+            mobil. */}
+        <section className="luft bg-white overflow-hidden">
+          <div className="ram">
+            <Etikett className="fram mb-8 lg:mb-10">Pris per m² efter ROT</Etikett>
+            <div className="fram -mx-4 sm:-mx-6 lg:mx-0 px-4 sm:px-6 lg:px-0 flex gap-3 lg:gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-6 pb-2 lg:pb-0 lg:overflow-visible lg:grid lg:grid-cols-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {priser.map((p) => (
                 <Link
                   key={p.typ}
                   href={`/tjanster/${p.slug}`}
-                  className="block p-6 rounded-2xl border border-gray-100 hover:border-[#2B74FC] transition-colors group"
+                  className="group relative flex flex-col justify-end snap-start shrink-0 w-[80%] sm:w-[46%] lg:w-auto min-h-[440px] lg:min-h-[520px] overflow-hidden rounded-panel bg-navy text-white"
                 >
-                  <h3
-                    className="text-lg font-bold mb-3 group-hover:text-[#2B74FC] transition-colors"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
-                    {p.typ}
-                  </h3>
+                  <Image
+                    src={p.bild}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 80vw, 25vw"
+                    className="object-cover transition-transform duration-700 ease-sands group-hover:scale-105"
+                  />
                   <div
-                    className="text-2xl font-extrabold mb-1"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-primary)",
-                    }}
-                  >
-                    Från {kr(p.krPerM2)} kr/m²
+                    className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/75 to-navy-deep/10"
+                    aria-hidden="true"
+                  />
+                  <Pilbricka className="absolute top-4 right-4 lg:top-5 lg:right-5" />
+                  <div className="relative p-6 lg:p-7">
+                    <h3 className="type-h4 text-white">{p.typ}</h3>
+                    <p className="mt-3 font-extrabold tracking-[-0.035em] leading-none text-[34px] lg:text-[38px] tabular-nums">
+                      <span className="block text-[13px] tracking-normal font-semibold text-white/70 mb-1.5">Från</span>
+                      {kr(p.krPerM2)} <span className="text-tegel text-[0.55em] tracking-[-0.01em]">kr/m²</span>
+                    </p>
+                    <p className="type-caption text-white/70 mt-2">
+                      {FLAGGSKEPP_KVM} m²: {p.ex140}*
+                    </p>
+                    <p className="type-body-sm text-white/85 mt-4 pt-4 border-t border-white/15">{p.text}</p>
                   </div>
-                  <div className="text-xs text-gray-500 mb-4">
-                    140 m²: {p.ex140}*
-                  </div>
-                  <p className="text-sm text-gray-500">{p.text}</p>
                 </Link>
               ))}
             </div>
-            <p className="text-xs text-gray-400 mt-6">
-              * Riktpris sadeltak 140 m² efter 30 % ROT-avdrag. ROT-avdraget
-              gäller arbetskostnaden, högst 50 000 kr per person och år, och vi
-              sköter ansökan. Bindande fast pris får du efter kostnadsfri
-              takkontroll.
-            </p>
-            <p className="text-sm text-gray-600 leading-relaxed max-w-2xl mt-6">
-              Priserna gäller en komplett{" "}
-              <Link
-                href="/tjanster/taklaggning"
-                className="font-semibold text-[#2B74FC] hover:underline"
-              >
-                takomläggning
-              </Link>{" "}
-              inklusive rivning, nytt underlag, plåt och taksäkerhet. Vill du
-              veta hur du bedömer en offert och{" "}
-              <Link
-                href="/basta-taklaggare-stockholm"
-                className="font-semibold text-[#2B74FC] hover:underline"
-              >
-                jämför takläggare i Stockholm
-              </Link>{" "}
-              har vi samlat råden i vår köpguide.
-            </p>
+            <div className="fram grid lg:grid-cols-2 gap-x-16 gap-y-4 mt-8 lg:mt-10">
+              <p className="type-caption text-subtle">
+                * Riktpris sadeltak {FLAGGSKEPP_KVM} m² efter 30 % ROT-avdrag. ROT-avdraget
+                gäller arbetskostnaden, högst 50 000 kr per person och år, och vi
+                sköter ansökan. Bindande fast pris får du efter kostnadsfri
+                takkontroll.
+              </p>
+              <p className="type-body text-muted">
+                Priserna gäller en komplett{" "}
+                <Link href="/tjanster/taklaggning" className={lank}>
+                  takomläggning
+                </Link>{" "}
+                inklusive rivning, nytt underlag, plåt och taksäkerhet. Vill du
+                veta hur du bedömer en offert och{" "}
+                <Link href="/basta-taklaggare-stockholm" className={lank}>
+                  jämför takläggare i Stockholm
+                </Link>{" "}
+                har vi samlat råden i vår köpguide.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -303,172 +346,134 @@ export default function PriserPage() {
           heading="Nöjda kunder om pris och offert"
           pool={takTestimonials}
           match={["offert", "faktura", "pris", "överenskomm", "konkurrensmässig"]}
-          background
         />
 
-        {/* Sands takpaket. Formuläret som låg bredvid är borttaget: det
-            konkurrerade med offertflödet, som ger Sands bättre leads. */}
-        <section
-          className="py-20 lg:py-28 border-t border-gray-100"
-          style={{ backgroundColor: "#F8F9FB" }}
-        >
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <div>
-                <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                  Takpaket från Sands
-                </p>
-                <h2
-                  className="text-[34px] lg:text-[48px] font-extrabold tracking-[-0.03em] mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Vad ingår i priset?
-                </h2>
-                <p className="text-gray-600 mb-8 leading-relaxed">
+        {/* ── TAKPAKETET ──────────────────────────
+            Formuläret som låg bredvid är borttaget: det konkurrerade med
+            offertflödet, som ger Sands bättre leads. */}
+        <section className="pa-morkt relative overflow-hidden bg-navy text-white luft">
+          <Image src="/images/hero-priser.jpg" alt="" fill sizes="100vw" className="object-cover opacity-30" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(10,27,59,0.96) 0%, rgba(10,27,59,0.82) 55%, rgba(10,27,59,0.6) 100%), radial-gradient(60% 60% at 0% 0%, rgba(43,116,252,0.28), transparent 70%)",
+            }}
+          />
+          <div className="relative ram">
+            <div className="grid lg:grid-cols-[1fr_minmax(0,460px)] gap-10 lg:gap-20 items-start">
+              <div className="fram">
+                <Etikett ljus>Takpaket från Sands</Etikett>
+                <h2 className="type-h2 text-white">Vad ingår i priset?</h2>
+                <p className="type-body-lg text-white/85 mt-5 max-w-xl">
                   Exempelpris{" "}
-                  <strong style={{ color: "var(--color-dark)" }}>
-                    169 000 kr
-                  </strong>{" "}
-                  för sadeltak 140 m² med betongpannor efter ROT. Allt är
+                  <strong className="text-white">{kr(FLAGGSKEPP_PRIS)} kr</strong>{" "}
+                  för sadeltak {FLAGGSKEPP_KVM} m² med betongpannor efter ROT. Allt är
                   inkluderat, vi lämnar inga dolda notor.
                 </p>
-                <ul className="space-y-3 mb-10">
+                <ul className="mt-9 grid sm:grid-cols-2 gap-3">
                   {ingår.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm text-gray-700"
+                      className="flex items-start gap-3 rounded-card border border-white/15 bg-white/[0.07] backdrop-blur-sm px-5 py-4 type-body-sm font-semibold text-white transition-[background-color,border-color] duration-300 ease-sands hover:bg-white/[0.12] hover:border-white/30"
                     >
-                      <CheckCircle
-                        size={16}
-                        className="shrink-0 mt-0.5"
-                        style={{ color: "var(--color-primary)" }}
-                      />
+                      <Bock ljus />
                       {item}
                     </li>
                   ))}
                 </ul>
-
-                <h3
-                  className="text-xl font-bold mb-4"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Vad påverkar priset?
-                </h3>
-                <ul className="space-y-2 mb-8">
-                  {påverkar.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm text-gray-600"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-gray-400 shrink-0 mt-1.5" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Fördjupning. Den här sidan äger det transaktionella
-                    intentet ("takbyte pris Stockholm"): tabell, kalkylator,
-                    boka. Blogginlägget vad-kostar-takbyte äger det
-                    informationella ("hur byggs priset upp", "varför skiljer
-                    offerterna sig"). De ska länka till varandra, inte
-                    upprepa varandra. Eternit saknas medvetet i pristabellen
-                    ovan eftersom saneringen inte går att prissätta per m²
-                    på förhand. */}
-                <h3
-                  className="text-xl font-bold mb-4"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Fördjupning om kostnaden
-                </h3>
-                <ul className="space-y-2 mb-8">
-                  <li className="flex items-start gap-2 text-sm text-gray-600">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gray-400 shrink-0 mt-1.5" />
-                    <span>
-                      Undrar du varför två offerter på samma tak kan skilja
-                      tiotusentals kronor? Vi bryter ner de fyra delarna i{" "}
-                      <Link
-                        href="/blogg/vad-kostar-takbyte"
-                        className="font-semibold text-[#2B74FC] hover:underline"
-                      >
-                        hur priset på ett takbyte byggs upp
-                      </Link>
-                      .
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2 text-sm text-gray-600">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gray-400 shrink-0 mt-1.5" />
-                    <span>
-                      Har du eternittak tillkommer asbestsanering utöver det nya
-                      taket. Vi har räknat på det i guiden om att{" "}
-                      <Link
-                        href="/blogg/byta-eternittak-kostnad"
-                        className="font-semibold text-[#2B74FC] hover:underline"
-                      >
-                        byta eternittak
-                      </Link>
-                      .
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2 text-sm text-gray-600">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gray-400 shrink-0 mt-1.5" />
-                    <span>
-                      Underlagspapp, ströläkt och råspont är de poster som
-                      avgör om taket blir tätt, och de som oftast skiljer två
-                      offerter åt. Se{" "}
-                      <Link
-                        href="/blogg/under-takpannorna-underlagspapp-strolakt"
-                        className="font-semibold text-[#2B74FC] hover:underline"
-                      >
-                        vad som finns under takpannorna
-                      </Link>
-                      .
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2 text-sm text-gray-600">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gray-400 shrink-0 mt-1.5" />
-                    <span>
-                      Är pannorna hela räcker det ofta med omläggning i stället
-                      för komplett byte, vilket sänker priset. Läs mer om{" "}
-                      <Link
-                        href="/tjanster/taklaggning"
-                        className="font-semibold text-[#2B74FC] hover:underline"
-                      >
-                        takbyte och omläggning av tak
-                      </Link>
-                      .
-                    </span>
-                  </li>
-                </ul>
-
-                <a
-                  href="#offertflode"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-white font-semibold text-sm mb-6"
-                  style={{ backgroundColor: "var(--color-primary)" }}
-                >
-                  Få gratis offert
-                </a>
-
-                <p className="text-xs text-gray-500">
-                  Föredrar du telefon? Ring{" "}
-                  <a
-                    href="tel:08283888"
-                    className="font-semibold text-[#2B74FC] hover:underline"
-                  >
-                    08-28 38 88
-                  </a>
-                  .
-                </p>
               </div>
 
+              <div className="fram rounded-panel bg-white text-ink p-7 sm:p-9 lg:p-10 shadow-overlay">
+                <h3 className="type-h4 text-ink">Vad påverkar priset?</h3>
+                <ol className="mt-6">
+                  {påverkar.map((item, i) => (
+                    <li key={item} className="flex items-baseline gap-4 py-3 border-b border-line last:border-b-0">
+                      <span className="type-label text-tegel tabular-nums" aria-hidden="true">
+                        0{i + 1}
+                      </span>
+                      <span className="type-body text-body">{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── FÖRDJUPNING ─────────────────────────
+            Den här sidan äger det transaktionella intentet ("takbyte pris
+            Stockholm"): tabell, kalkylator, boka. Blogginlägget
+            vad-kostar-takbyte äger det informationella ("hur byggs priset
+            upp", "varför skiljer offerterna sig"). De ska länka till
+            varandra, inte upprepa varandra. Eternit saknas medvetet i
+            pristabellen ovan eftersom saneringen inte går att prissätta per
+            m² på förhand. */}
+        <section className="luft bg-white">
+          <div className="ram">
+            <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-24 items-start">
+              <div className="fram lg:sticky lg:top-28">
+                <h2 className="type-h2 text-ink">Fördjupning om kostnaden</h2>
+                <div className="mt-8 flex flex-col items-start gap-4">
+                  <ButtonLink href="#offertflode" size="lg">
+                    Boka kostnadsfri takkontroll
+                  </ButtonLink>
+                  <p className="type-body-sm text-muted">
+                    Föredrar du telefon? Ring{" "}
+                    <a href="tel:08283888" className={lank}>
+                      08-28 38 88
+                    </a>
+                    .
+                  </p>
+                </div>
+              </div>
+              <ol className="fram border-t border-line">
+                {[
+                  <>
+                    Undrar du varför två offerter på samma tak kan skilja
+                    tiotusentals kronor? Vi bryter ner de fyra delarna i{" "}
+                    <Link href="/blogg/vad-kostar-takbyte" className={lank}>
+                      hur priset på ett takbyte byggs upp
+                    </Link>
+                    .
+                  </>,
+                  <>
+                    Har du eternittak tillkommer asbestsanering utöver det nya
+                    taket. Vi har räknat på det i guiden om att{" "}
+                    <Link href="/blogg/byta-eternittak-kostnad" className={lank}>
+                      byta eternittak
+                    </Link>
+                    .
+                  </>,
+                  <>
+                    Underlagspapp, ströläkt och råspont är de poster som avgör
+                    om taket blir tätt, och de som oftast skiljer två offerter
+                    åt. Se{" "}
+                    <Link href="/blogg/under-takpannorna-underlagspapp-strolakt" className={lank}>
+                      vad som finns under takpannorna
+                    </Link>
+                    .
+                  </>,
+                  <>
+                    Är pannorna hela räcker det ofta med omläggning i stället
+                    för komplett byte, vilket sänker priset. Läs mer om{" "}
+                    <Link href="/tjanster/taklaggning" className={lank}>
+                      takbyte och omläggning av tak
+                    </Link>
+                    .
+                  </>,
+                ].map((text, i) => (
+                  <li key={i} className="group flex gap-5 lg:gap-8 py-6 lg:py-7 border-b border-line">
+                    <span
+                      className="text-[32px] lg:text-[40px] leading-none font-extrabold tracking-[-0.04em] text-navy/15 tabular-nums transition-colors duration-300 group-hover:text-tegel"
+                      aria-hidden="true"
+                    >
+                      0{i + 1}
+                    </span>
+                    <p className="type-body-lg text-body">{text}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
@@ -480,63 +485,14 @@ export default function PriserPage() {
         <OmradenInline />
 
         {/* ── FAQ ─────────────────────────────────
-            Öppen som default enligt SEO.md §6 punkt 9, till skillnad från
-            accordion-mönstret på tjänstesidorna. Innehållet är sidans
-            SEO-nyttolast mot kvm-klustret och ska synas utan klick. */}
-        <section className="py-20 lg:py-28 border-t border-gray-100">
-          <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                Vanliga frågor
-              </p>
-              <h2
-                className="text-[34px] lg:text-[46px] font-extrabold tracking-[-0.03em]"
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  color: "var(--color-dark)",
-                }}
-              >
-                Vad kostar det för just ditt tak?
-              </h2>
-            </div>
-            <div className="space-y-3">
-              {faq.map((f, i) => (
-                <details
-                  key={i}
-                  open
-                  className="group rounded-2xl border border-gray-100 bg-white"
-                >
-                  <summary className="flex items-start justify-between gap-3 p-5 cursor-pointer list-none">
-                    <h3
-                      className="text-base font-bold pr-2"
-                      style={{
-                        fontFamily: "var(--font-heading)",
-                        color: "var(--color-dark)",
-                      }}
-                    >
-                      {f.q}
-                    </h3>
-                    <ChevronRight
-                      size={18}
-                      className="shrink-0 mt-1 text-gray-400 transition-transform group-open:rotate-90"
-                    />
-                  </summary>
-                  <div className="px-5 pb-5 -mt-1 text-base text-gray-600 leading-relaxed">
-                    {f.a}
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Taktest-CTA:n låg tidigare direkt under kalkylatorn och sådde
-            tvivel i det ögonblick intentionen var som högst. Den som kommit
-            hit för att räkna pris har redan bestämt sig för att taket är en
-            fråga. Nere här fångar den i stället den som skrollat förbi allt
-            utan att höra av sig. */}
-        <div className="max-w-[880px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        </div>
+            Öppen enligt SEO.md §6 punkt 9. Innehållet är sidans
+            SEO-nyttolast mot kvm-klustret och ska synas utan klick.
+            Schemat ligger överst på sidan. */}
+        <FaqSektion
+          rubrik="Vad kostar det för just ditt tak?"
+          fragor={faq}
+          knappHref="#offertflode"
+        />
 
         <SourcesFooter show={["rot", "bygglov"]} />
       </main>

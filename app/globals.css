@@ -391,6 +391,29 @@ h1, h2, h3, h4, h5, h6 {
   transform: scale(1.1);
 }
 
+/* Reglaget på mörk yta (offertflödet, dec 2026): ljus skena, blå fyllning. */
+.pa-morkt .sands-slider {
+  background: linear-gradient(
+    to right,
+    var(--color-blue-500) 0%,
+    var(--color-blue-500) var(--progress, 0%),
+    rgba(255, 255, 255, 0.18) var(--progress, 0%),
+    rgba(255, 255, 255, 0.18) 100%
+  );
+}
+.pa-morkt .sands-slider::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  border: 4px solid var(--color-blue-500);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.pa-morkt .sands-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 4px solid var(--color-blue-500);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
 /* Taktest: mjuk fade mellan frågesteg */
 @keyframes fadeIn {
   from {

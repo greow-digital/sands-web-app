@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Offertflode from "@/components/Offertflode";
+import Stegkort from "@/components/sektioner/Stegkort";
+import FaqSektion from "@/components/sektioner/FaqSektion";
+import SectionHeader from "@/components/ui/SectionHeader";
+import Etikett from "@/components/ui/Etikett";
+import { Bock, Stjarnor } from "@/components/Byggblock";
+import { AVG_RATING, TOTAL_REVIEWS } from "@/lib/testimonials";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -37,203 +44,163 @@ const TECKEN = [
   "Original underlagspapp på ett äldre hus",
 ];
 
+const SA_FUNGERAR = [
+  {
+    rubrik: "Svara på frågorna",
+    text: "Några snabba klick om takets ålder, material, byggår och skick. Inga uppgifter krävs för att göra själva testet.",
+  },
+  {
+    rubrik: "Få din bedömning",
+    text: "Du får direkt en personlig bedömning med angelägenhetsgrad och de punkter som sticker ut i dina svar.",
+  },
+  {
+    rubrik: "Boka takkontroll",
+    text: "Vill du ha säkert besked bokar du en kostnadsfri takkontroll på plats. Vi hör av oss inom 24 timmar.",
+  },
+];
+
+const LAS_VIDARE = [
+  { href: "/tjanster/taklaggning", label: "Takläggning och takbyte i Stockholm" },
+  { href: "/priser", label: "Vad kostar ett takbyte?" },
+  { href: "/blogg/nar-byta-tak", label: "Hur vet du att det är dags att byta tak?" },
+  { href: "/projekt", label: "Se våra senaste takprojekt" },
+];
+
 export default function TaktestPage() {
   return (
     <>
-      <Header />
-      <main className="bg-white pt-16 lg:pt-20">
+      <Header overHero />
+      <main className="bg-white">
         {/* Taktestet är samma flöde som priskalkylatorn på /priser sedan
             19 okt 2026, med en annan ingång. Båda slutar i pris, skick och
-            en gratis offert. */}
-        <section className="bg-gray-50 border-b border-gray-100">
-          <div className="max-w-[880px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-14 lg:pb-16">
-            <h1
-              className="text-[30px] sm:text-[38px] lg:text-[46px] font-extrabold tracking-[-0.03em] leading-[1.08] mb-3"
-              style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
-            >
-              Är det dags för takbyte?
-            </h1>
-            <p className="text-gray-600 leading-relaxed max-w-xl mb-6">
-              Gör taktestet på en minut. Du får en bedömning av takets skick
-              och ett riktpris, och kan sedan begära en gratis offert utan
-              förpliktelser.
-            </p>
-            <Offertflode ingang="taktest" />
+            en gratis offert. Omgjord dec 2026 (fas B): rubriken till
+            vänster och flödet som glasruta till höger på marinblått. */}
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white">
+          <div className="absolute inset-0 lg:left-auto lg:w-[70%]">
+            <Image
+              src="/images/hero-offert.jpg"
+              alt=""
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 70vw, 100vw"
+              className="object-cover object-[70%_50%] opacity-35 lg:opacity-55"
+            />
           </div>
-        </section>
-
-        {/* ── SÅ FUNGERAR DET ─────────────────── */}
-        <section className="py-20 lg:py-28">
-          <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                Så fungerar taktestet
-              </p>
-              <h2
-                className="text-[34px] lg:text-[46px] font-extrabold tracking-[-0.03em]"
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  color: "var(--color-dark)",
-                }}
-              >
-                Från fråga till svar på en minut
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                {
-                  num: "01",
-                  titel: "Svara på frågorna",
-                  text: "Några snabba klick om takets ålder, material, byggår och skick. Inga uppgifter krävs för att göra själva testet.",
-                },
-                {
-                  num: "02",
-                  titel: "Få din bedömning",
-                  text: "Du får direkt en personlig bedömning med angelägenhetsgrad och de punkter som sticker ut i dina svar.",
-                },
-                {
-                  num: "03",
-                  titel: "Boka takkontroll",
-                  text: "Vill du ha säkert besked bokar du en kostnadsfri takkontroll på plats. Vi hör av oss inom 24 timmar.",
-                },
-              ].map((s) => (
-                <div
-                  key={s.num}
-                  className="rounded-2xl border border-gray-100 bg-[#F8F9FB] p-7"
-                >
-                  <div
-                    className="text-2xl font-extrabold mb-3"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-primary)",
-                    }}
-                  >
-                    {s.num}
-                  </div>
-                  <h3
-                    className="text-lg font-bold mb-2"
-                    style={{ color: "var(--color-dark)" }}
-                  >
-                    {s.titel}
-                  </h3>
-                  <p className="text-base text-gray-600 leading-relaxed">
-                    {s.text}
+          <div
+            className="absolute inset-0 lg:hidden"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(6,18,42,0.6) 0%, rgba(6,18,42,0.88) 30%, #06122a 60%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 hidden lg:block"
+            style={{
+              background:
+                "linear-gradient(90deg, #06122a 0%, #06122a 30%, rgba(6,18,42,0.82) 48%, rgba(6,18,42,0.55) 75%, rgba(6,18,42,0.7) 100%), linear-gradient(180deg, rgba(6,18,42,0.6) 0%, rgba(6,18,42,0) 25%, rgba(6,18,42,0) 70%, rgba(6,18,42,0.85) 100%)",
+            }}
+          />
+          <div className="relative ram pt-20 pb-12 lg:pt-36 lg:pb-24">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] gap-6 lg:gap-16 items-start">
+              <div className="lg:pt-6">
+                <Etikett linje className="hidden lg:flex mb-5">
+                  Taktest
+                </Etikett>
+                <h1 className="type-h1 lg:text-[60px] xl:text-[68px] lg:leading-[1.02] lg:tracking-[-0.04em] text-white">
+                  Är det dags för <span className="text-tegel">takbyte?</span>
+                </h1>
+                <p className="type-body lg:type-lead text-white/85 max-w-[540px] mt-3 lg:mt-6">
+                  Gör taktestet på en minut. Du får en bedömning av takets skick
+                  och ett riktpris, och kan sedan begära en gratis offert utan
+                  förpliktelser.
+                </p>
+                <div className="hidden lg:flex mt-8 flex-wrap items-center gap-x-6 gap-y-2.5 type-body-sm text-white/85">
+                  <p className="flex items-center gap-2.5">
+                    <Stjarnor storlek={15} />
+                    <span>
+                      <span className="font-bold text-white">{AVG_RATING} av 5</span> från {TOTAL_REVIEWS} omdömen
+                    </span>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Bock ljus />
+                    Kostnadsfritt och utan förpliktelser
                   </p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── TECKEN + LÄNKAR ─────────────────── */}
-        <section
-          className="py-20 lg:py-28 border-t border-gray-100"
-          style={{ backgroundColor: "#F8F9FB" }}
-        >
-          <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
-            <div>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                Vanliga tecken
-              </p>
-              <h2
-                className="text-[32px] lg:text-[44px] font-extrabold tracking-[-0.02em] mb-5"
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  color: "var(--color-dark)",
-                }}
-              >
-                Tecken på att taket behöver bytas
-              </h2>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                Känner du igen något av det här är det klokt att göra taktestet
-                och boka en kostnadsfri takkontroll. Ju tidigare du fångar
-                slitaget desto billigare blir åtgärden.
-              </p>
-              <ul className="space-y-3">
-                {TECKEN.map((t) => (
-                  <li key={t} className="flex items-start gap-3">
-                    <CheckCircle
-                      size={19}
-                      className="shrink-0 mt-0.5"
-                      style={{ color: "var(--color-primary)" }}
-                    />
-                    <span className="text-[15px] text-gray-700">{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-2xl bg-white border border-gray-100 p-7 lg:p-8">
-              <h3
-                className="text-lg font-bold mb-4"
-                style={{ color: "var(--color-dark)" }}
-              >
-                Läs vidare
-              </h3>
-              <div className="space-y-3">
-                {[
-                  { href: "/tjanster/taklaggning", label: "Takläggning och takbyte i Stockholm" },
-                  { href: "/priser", label: "Vad kostar ett takbyte?" },
-                  { href: "/blogg/nar-byta-tak", label: "Hur vet du att det är dags att byta tak?" },
-                  { href: "/projekt", label: "Se våra senaste takprojekt" },
-                ].map((l) => (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-[#F8F9FB] p-4 hover:border-[#2B74FC]/40 transition-colors"
-                  >
-                    <span className="text-sm font-medium text-gray-700 group-hover:text-[#2B74FC]">
-                      {l.label}
-                    </span>
-                    <ArrowRight
-                      size={15}
-                      className="text-gray-400 group-hover:text-[#2B74FC] shrink-0"
-                    />
-                  </Link>
-                ))}
+              </div>
+              <div className="min-w-0">
+                <Offertflode ingang="taktest" />
               </div>
             </div>
           </div>
         </section>
 
-        {/* ── FAQ ─────────────────────────────── */}
-        <section className="py-20 lg:py-28">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                Vanliga frågor
+        {/* ── SÅ FUNGERAR DET ─────────────────── */}
+        <section className="luft bg-cream">
+          <div className="ram">
+            <SectionHeader
+              className="fram mb-10 lg:mb-14"
+              etikett="Så fungerar taktestet"
+              rubrik="Från fråga till svar på en minut"
+            />
+            <Stegkort steg={SA_FUNGERAR} className="fram" />
+          </div>
+        </section>
+
+        {/* ── TECKEN + LÄNKAR ─────────────────── */}
+        <section className="luft bg-white">
+          <div className="ram grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-20 items-start">
+            <div className="fram">
+              <Etikett>Vanliga tecken</Etikett>
+              <h2 className="type-h2 text-ink">Tecken på att taket behöver bytas</h2>
+              <p className="type-body-lg text-muted mt-5">
+                Känner du igen något av det här är det klokt att göra taktestet
+                och boka en kostnadsfri takkontroll. Ju tidigare du fångar
+                slitaget desto billigare blir åtgärden.
               </p>
-              <h2
-                className="text-[32px] lg:text-[44px] font-extrabold tracking-[-0.02em]"
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  color: "var(--color-dark)",
-                }}
-              >
-                Frågor om taktestet
-              </h2>
+              <ol className="mt-8 border-t border-line">
+                {TECKEN.map((t, i) => (
+                  <li key={t} className="group flex items-baseline gap-5 py-4 border-b border-line">
+                    <span className="type-label text-tegel tabular-nums" aria-hidden="true">
+                      0{i + 1}
+                    </span>
+                    <span className="type-body-lg text-ink">{t}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <div className="divide-y divide-gray-100">
-              {FAKTA.map((f) => (
-                <div key={f.q} className="py-6">
-                  <h3
-                    className="text-lg font-bold mb-2"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
-                    {f.q}
-                  </h3>
-                  <p className="text-[15px] text-gray-700 leading-relaxed">
-                    {f.a}
-                  </p>
-                </div>
-              ))}
+
+            <div className="fram pa-morkt rounded-panel bg-navy text-white p-7 sm:p-9 lg:p-10 lg:mt-14">
+              <h3 className="type-h4 text-white mb-5">Läs vidare</h3>
+              <ul className="border-t border-white/15">
+                {LAS_VIDARE.map((l) => (
+                  <li key={l.href} className="border-b border-white/15">
+                    <Link
+                      href={l.href}
+                      className="group flex items-center justify-between gap-4 py-4 type-body font-semibold text-white"
+                    >
+                      <span className="underline-offset-4 group-hover:underline">{l.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 transition-[background-color,color,transform] duration-300 ease-sands group-hover:bg-white group-hover:text-ink group-hover:translate-x-0.5"
+                      >
+                        <ArrowRight size={16} />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
+
+        {/* ── FAQ ─────────────────────────────── */}
+        <FaqSektion
+          rubrik="Frågor om taktestet"
+          fragor={FAKTA}
+          yta="kram"
+          knappHref="#offertflode"
+        />
       </main>
       <Footer />
     </>

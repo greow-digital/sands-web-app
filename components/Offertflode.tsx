@@ -1,17 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CheckCircle,
-  ChevronDown,
-  RotateCcw,
-  Star,
-} from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, RotateCcw } from "lucide-react";
 import LeadForm from "@/components/LeadForm";
 import RoofSvg from "@/components/RoofSvg";
+import { Button } from "@/components/ui/Button";
+import { Bock, Stjarnor } from "@/components/Byggblock";
 import {
   ALDER,
   DETALJER,
@@ -93,12 +87,27 @@ type GtagFn = (event: string, name: string, params: object) => void;
 
 const kr = (n: number) => Math.round(n).toLocaleString("sv-SE") + " kr";
 
+// Glasrutor på mörk yta, som offertstarten och frågeflödet på /offert.
+// Det valda blir vitt med blå bock.
 const knappCls = (aktiv: boolean) =>
-  `relative flex items-center justify-center gap-2 rounded-2xl border-2 px-3 py-4 text-center transition-all ${
+  `relative flex items-center justify-center gap-2 rounded-card border px-3 py-4 text-center transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
     aktiv
-      ? "border-[#2B74FC] bg-[rgba(43,116,252,0.06)]"
-      : "border-gray-200 hover:border-gray-300 bg-white"
+      ? "border-white bg-white text-navy shadow-float"
+      : "border-white/15 bg-white/10 text-white backdrop-blur-md hover:border-white/40 hover:bg-white/15"
   }`;
+
+function Valbock({ aktiv }: { aktiv: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full transition-[background-color,border-color] duration-200 ${
+        aktiv ? "bg-action text-white" : "border border-white/35 text-transparent"
+      }`}
+    >
+      <Check size={12} strokeWidth={3.5} />
+    </span>
+  );
+}
 
 /** Knappval i rutnät. valda är de värden som är markerade. */
 function ValLista({
@@ -111,7 +120,7 @@ function ValLista({
   onVal: (v: string) => void;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
       {lista.map((v) => {
         const aktiv = valda.includes(v.value);
         return (
@@ -120,21 +129,10 @@ function ValLista({
             type="button"
             aria-pressed={aktiv}
             onClick={() => onVal(v.value)}
-            className={knappCls(aktiv)}
+            className={`${knappCls(aktiv)} min-h-[60px] !justify-start pl-4 pr-9 text-left`}
           >
-            {aktiv && (
-              <Check
-                size={14}
-                className="absolute top-2 right-2"
-                style={{ color: "var(--color-primary)" }}
-              />
-            )}
-            <span
-              className="text-sm font-semibold leading-tight"
-              style={{ color: "var(--color-dark)" }}
-            >
-              {v.label}
-            </span>
+            <Valbock aktiv={aktiv} />
+            <span className="text-[15px] font-bold leading-tight">{v.label}</span>
           </button>
         );
       })}
@@ -266,8 +264,10 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
     TAKMATERIAL.find((m) => m.key === svar.material)?.namn ?? "";
 
   const fortsatt = (aktiv: boolean, text = "Fortsätt") => (
-    <button
-      type="button"
+    <Button
+      size="lg"
+      full
+      pil
       disabled={!aktiv}
       onClick={() => {
         if (aktuellt === "yta")
@@ -276,36 +276,36 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
         if (aktuellt === "tecken") ga("offert_answer", { question: "tecken", answer: svar.tecken.join(",") });
         gaTill(steg + 1);
       }}
-      className="mt-6 w-full inline-flex items-center justify-center gap-2 py-4 rounded-full text-white font-semibold text-sm transition-all enabled:hover:scale-[1.01] disabled:opacity-40"
-      style={{ backgroundColor: "var(--color-primary)" }}
+      className="mt-6 justify-between pl-8 pr-2"
     >
-      {text} <ArrowRight size={15} />
-    </button>
+      {text}
+    </Button>
   );
 
   const pagaende = steg < RESULTAT;
   const aktuellt: StegId | undefined = stegLista[steg]?.id;
 
+  /*
+    Mörkt uttryck sedan dec 2026: flödet är en glasruta som ligger på
+    sidans marinblå hero, med tegelröd förloppslinje och svaren som
+    glasrutor. Sidan sätter den mörka ytan runt omkring.
+  */
   return (
-    <section ref={sektionRef} id="offertflode" className="scroll-mt-24">
-      <div className="rounded-3xl border border-gray-100 bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] overflow-hidden">
+    <section ref={sektionRef} id="offertflode" className="pa-morkt scroll-mt-20 lg:scroll-mt-24 text-white">
+      <div className="rounded-panel border border-white/15 bg-white/[0.07] backdrop-blur-md overflow-hidden">
         {pagaende && (
-          <div className="p-6 lg:p-8">
-            {/* Progress: klara steg fyllda, pågående tonat */}
-            <div className="flex items-center gap-3 mb-5">
+          <div className="p-5 sm:p-7 lg:p-9">
+            {/* Förloppet: klara steg fyllda, pågående tonat. Ingen räknare
+                ("Fråga 1 av 7"): en siffra framhäver bara hur många frågor
+                som är kvar. */}
+            <div className="flex items-center gap-4 mb-6">
               <div className="flex flex-1 items-center gap-1.5">
                 {stegLista.map((s, i) => (
                   <span
                     key={s.id}
-                    className="h-1 flex-1 rounded-full transition-colors"
-                    style={{
-                      backgroundColor:
-                        i < steg
-                          ? "var(--color-primary)"
-                          : i === steg
-                            ? "rgba(43,116,252,0.45)"
-                            : "#E6E9EF",
-                    }}
+                    className={`h-1 flex-1 rounded-full transition-colors duration-300 ${
+                      i < steg ? "bg-tegel" : i === steg ? "bg-tegel/45" : "bg-white/15"
+                    }`}
                   />
                 ))}
               </div>
@@ -316,20 +316,17 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                     ga("offert_back", { step: steg + 1 });
                     gaTill(steg - 1);
                   }}
-                  className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-[#2B74FC]"
+                  className="shrink-0 inline-flex items-center gap-1.5 type-caption text-white/70 hover:text-white"
                 >
-                  <ArrowLeft size={13} /> Tillbaka
+                  <ArrowLeft size={14} aria-hidden="true" /> Tillbaka
                 </button>
               )}
             </div>
 
-            {/* Ingen räknare ("Fråga 1 av 7"). Progressraden visar läget,
-                och en siffra framhäver bara hur många frågor som är kvar. */}
             <h2
               ref={rubrikRef}
               tabIndex={-1}
-              className="text-xl lg:text-2xl font-extrabold tracking-[-0.02em] outline-none mb-5"
-              style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+              className="type-h3 text-white outline-none mb-5"
             >
               {stegLista[steg].fraga}
             </h2>
@@ -338,7 +335,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
               <>
                 {/* Bara från sm: på mobil sköt texten ner materialknapparna
                     halvvägs under vikningen, och heron säger redan samma sak. */}
-                <p className="hidden sm:block text-sm text-gray-600 leading-relaxed -mt-2 mb-5">
+                <p className="hidden sm:block type-body-sm text-white/75 -mt-2 mb-5">
                   {INTRO[ingang]}
                 </p>
                 <ValLista
@@ -352,12 +349,9 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
             {aktuellt === "yta" && (
               <div>
                 <div className="flex items-baseline justify-between mb-4">
-                  <span className="text-sm text-gray-500">Takyta</span>
-                  <span
-                    className="text-3xl font-extrabold tracking-[-0.02em] tabular-nums"
-                    style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
-                  >
-                    {svar.kvm} m²
+                  <span className="type-body-sm text-white/70">Takyta</span>
+                  <span className="type-stat text-white">
+                    {svar.kvm} <span className="text-tegel text-[0.5em]">m²</span>
                   </span>
                 </div>
                 <input
@@ -377,12 +371,12 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                   }
                   aria-label="Takyta i kvadratmeter"
                 />
-                <div className="flex justify-between text-xs text-gray-400 mt-1">
+                <div className="flex justify-between type-caption text-white/55 mt-1.5">
                   <span>60 m²</span>
                   <span>300 m²</span>
                 </div>
 
-                <label className="mt-5 flex items-center gap-3 rounded-2xl bg-gray-50 border border-gray-100 p-4 cursor-pointer">
+                <label className="mt-6 flex items-center gap-3 rounded-option border border-white/15 bg-white/[0.06] p-4 cursor-pointer hover:border-white/35 transition-colors">
                   <input
                     type="checkbox"
                     checked={boyta !== null}
@@ -391,15 +385,13 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                       setBoyta(b);
                       if (b) setSvar((s) => ({ ...s, kvm: Math.round(b * 1.2) }));
                     }}
-                    className="h-4 w-4 accent-[#2B74FC]"
+                    className="h-4 w-4 accent-action"
                   />
-                  <span className="text-sm font-medium text-gray-700">
-                    Vet inte takytan, räkna på boytan
-                  </span>
+                  <span className="type-label text-white">Vet inte takytan, räkna på boytan</span>
                 </label>
                 {boyta !== null && (
                   <div className="mt-3 flex items-center gap-3 pl-1">
-                    <span className="text-sm text-gray-500">Boyta</span>
+                    <span className="type-body-sm text-white/70">Boyta</span>
                     <input
                       type="number"
                       min={40}
@@ -410,9 +402,9 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                         setBoyta(v);
                         if (v >= 40) setSvar((s) => ({ ...s, kvm: Math.round(v * 1.2) }));
                       }}
-                      className="w-24 px-3 py-2 rounded-lg border border-gray-200 text-sm outline-none focus:border-[#2B74FC]"
+                      className="w-24 h-11 px-3 rounded-field border border-white/20 bg-white/10 text-white outline-none focus:border-white"
                     />
-                    <span className="text-sm text-gray-500">m² + 20 %</span>
+                    <span className="type-body-sm text-white/70">m² + 20 %</span>
                   </div>
                 )}
                 {fortsatt(true)}
@@ -420,7 +412,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
             )}
 
             {aktuellt === "takform" && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                 {TAKFORM.map((t) => {
                   const aktiv = svar.takform === t.value;
                   return (
@@ -430,12 +422,12 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                       aria-pressed={aktiv}
                       onClick={() => valj("takform", t.value)}
                       className={`${knappCls(aktiv)} flex-col !py-5`}
-                      style={{ color: aktiv ? "var(--color-primary)" : "var(--color-dark)" }}
                     >
-                      <RoofSvg shape={t.value} />
-                      <span className="text-sm font-semibold" style={{ color: "var(--color-dark)" }}>
-                        {t.label}
+                      <Valbock aktiv={aktiv} />
+                      <span className={aktiv ? "text-action" : "text-white/85"}>
+                        <RoofSvg shape={t.value} />
                       </span>
+                      <span className="text-[15px] font-bold">{t.label}</span>
                     </button>
                   );
                 })}
@@ -454,83 +446,119 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
 
             {aktuellt === "tecken" && (
               <>
-                <p className="text-sm text-gray-500 -mt-2 mb-4">Välj allt som stämmer.</p>
+                <p className="type-body-sm text-white/70 -mt-2 mb-4">Välj allt som stämmer.</p>
                 <ValLista lista={TECKEN} valda={svar.tecken} onVal={(v) => vaxla("tecken", v)} />
                 {fortsatt(svar.tecken.length > 0)}
               </>
             )}
-
           </div>
         )}
 
         {!pagaende && pris && (
           <div>
-            {/* Resultatet är byggt för att namnfältet ska synas utan scroll
-                på mobil när det visas: kompakt pris med skicket som etikett,
-                sedan direkt offerten. Förklaringar och "så går det till"
-                ligger under knappen, där de svarar på tvekan i stället för
-                att skjuta ner formuläret.
+            {/*
+              Resultatet (K1 i auditen, dec 2026): priset och formuläret ska
+              rymmas i samma skärm på en 375×667 mobil, med knappen synlig
+              utan skroll. Därför kompakt pris överst, sedan direkt
+              formuläret med lägre fält. Löftena, tidsplanen och "så går det
+              till" ligger under knappen, där de svarar på tvekan i stället
+              för att skjuta ner formuläret.
 
-                Mjukare sedan 20 okt 2026: spannet presenteras som en första
-                uppskattning och offerten som det exakta priset, så att det
-                fortfarande finns ett skäl att skicka in efter att ha sett
-                spannet. Mindre siffra, ingen prisskala. */}
-            <div className="p-5 lg:p-7" style={{ backgroundColor: "var(--color-dark)" }}>
+              Mjukare sedan 20 okt 2026: spannet presenteras som en första
+              uppskattning och offerten som det exakta priset, så att det
+              fortfarande finns ett skäl att skicka in efter att ha sett
+              spannet.
+            */}
+            <div className="px-5 pt-5 pb-4 sm:px-7 sm:pt-7 lg:px-9 lg:pt-9 border-b border-white/15">
               <div className="flex items-start justify-between gap-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-400">
+                <p className="type-eyebrow flex items-center gap-2.5 text-white/75">
+                  <span className="h-2 w-2 rounded-full bg-tegel" aria-hidden="true" />
                   Ungefärligt pris efter ROT
                 </p>
                 {visaSkick && (
                   <span
-                    className="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full"
-                    style={{ color: niva.color, backgroundColor: "#fff" }}
+                    className="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white"
+                    style={{ color: niva.color }}
                   >
                     {niva.label}
                   </span>
                 )}
               </div>
-              <p
-                className="text-[22px] lg:text-[28px] font-extrabold tracking-[-0.02em] text-white tabular-nums leading-tight mt-1"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
+              <p className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold tracking-[-0.035em] text-white tabular-nums leading-tight mt-2">
                 {prisText}
               </p>
-              <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">
+              <p className="type-caption text-white/65 mt-1.5">
                 En första uppskattning för {materialNamn.toLowerCase()} på {svar.kvm} m².
                 Var i spannet ditt tak hamnar avgörs av underlaget, och det
                 syns först på plats.
               </p>
             </div>
 
-            <div className="p-5 lg:p-8" style={{ backgroundColor: "#F5F8FF" }}>
-              <h3
-                className="text-[22px] lg:text-[28px] font-extrabold tracking-[-0.02em] leading-tight"
-                style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
-              >
-                Få ditt exakta pris, gratis
-              </h3>
-              <p className="text-sm text-gray-600 mt-1">
+            <div className="p-5 sm:p-7 lg:p-9">
+              <h3 className="type-h3 text-white">Få ditt exakta pris, gratis</h3>
+              <p className="type-body-sm text-white/75 mt-1 mb-4">
                 Offerten är ett fast pris för just ditt tak, med ROT-avdraget
                 inräknat. Det är det priset som gäller.
               </p>
-              <ul className="mt-3 mb-4 space-y-1.5">
+
+              <LeadForm
+                variant="section"
+                formId={FORM_ID[ingang]}
+                fields="minimal"
+                contact="phone-or-email"
+                stapla
+                flat
+                mork
+                kompakt
+                hideHeader
+                ctaText="Få gratis offert"
+                extraPayload={{
+                  roofType: materialNamn,
+                  area: `${svar.kvm} m²`,
+                  message: sammanfattning(svar, prisText, visaSkick ? niva : undefined),
+                }}
+                onSubmitSuccess={() => {
+                  ga("offert_submit", {
+                    material: svar.material,
+                    area: svar.kvm,
+                    tidsplan: svar.tidsplan ?? "ej angiven",
+                    skick: visaSkick ? niva.key : "ej_bedomt",
+                  });
+                  if (ingang === "priser")
+                    ga("calc_bridge_submit", { material: svar.material, area: svar.kvm });
+                }}
+              />
+
+              <p className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 type-caption text-white/70">
+                <span className="inline-flex items-center gap-1.5">
+                  <Stjarnor storlek={11} />
+                  {AVG_RATING} av 5 i {TOTAL_REVIEWS} omdömen
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>Upp till 30 års garanti</span>
+                <span aria-hidden="true">·</span>
+                <span>Svar inom 24 timmar</span>
+              </p>
+
+              <ul className="mt-5 pt-5 border-t border-white/15 space-y-2">
                 {[
                   "Kostnadsfri takkontroll på plats",
                   "Skriftlig offert med fast pris",
                   "Säger du nej kostar det ingenting",
                 ].map((t) => (
-                  <li key={t} className="flex items-start gap-2 text-[13px] text-gray-700">
-                    <CheckCircle size={15} className="shrink-0 mt-0.5" style={{ color: "var(--color-primary)" }} />
+                  <li key={t} className="flex items-start gap-2.5 type-body-sm text-white/85">
+                    <Bock ljus />
                     {t}
                   </li>
                 ))}
               </ul>
 
-              {/* Frivilligt. Ger Sands tidsplanen utan ett eget steg. */}
-              <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-primary)" }}>
-                När vill du byta tak? <span className="text-gray-400 font-normal">(valfritt)</span>
+              {/* Frivilligt. Ger Sands tidsplanen utan ett eget steg. Under
+                  knappen sedan dec 2026 (K1). */}
+              <p className="type-label text-white mt-6 mb-2.5">
+                När vill du byta tak? <span className="text-white/55 font-normal">(valfritt)</span>
               </p>
-              <div className="flex gap-2 overflow-x-auto pb-1 mb-4 -mx-1 px-1">
+              <div className="flex flex-wrap gap-2">
                 {TIDSPLAN.map((t) => {
                   const aktiv = svar.tidsplan === t.value;
                   return (
@@ -542,10 +570,10 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                         if (!aktiv) ga("offert_timeline", { tidsplan: t.value });
                         setSvar((s) => ({ ...s, tidsplan: aktiv ? undefined : t.value }));
                       }}
-                      className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                      className={`whitespace-nowrap rounded-full border h-10 px-4 text-[13px] font-semibold transition-colors duration-200 ${
                         aktiv
-                          ? "border-[#2B74FC] bg-[#2B74FC] text-white"
-                          : "border-gray-200 bg-white text-gray-700"
+                          ? "border-white bg-white text-navy"
+                          : "border-white/20 bg-white/[0.06] text-white hover:border-white/45"
                       }`}
                     >
                       {t.label}
@@ -553,106 +581,57 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                   );
                 })}
               </div>
-
-              <div className="rounded-2xl bg-white border border-gray-100 p-4 lg:p-6">
-                <LeadForm
-                  variant="section"
-                  formId={FORM_ID[ingang]}
-                  fields="minimal"
-                  contact="phone-or-email"
-                  stapla
-                  flat
-                  hideHeader
-                  ctaText="Få gratis offert"
-                  extraPayload={{
-                    roofType: materialNamn,
-                    area: `${svar.kvm} m²`,
-                    message: sammanfattning(svar, prisText, visaSkick ? niva : undefined),
-                  }}
-                  onSubmitSuccess={() => {
-                    ga("offert_submit", {
-                      material: svar.material,
-                      area: svar.kvm,
-                      tidsplan: svar.tidsplan ?? "ej angiven",
-                      skick: visaSkick ? niva.key : "ej_bedomt",
-                    });
-                    if (ingang === "priser")
-                      ga("calc_bridge_submit", { material: svar.material, area: svar.kvm });
-                  }}
-                />
-                <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-gray-500">
-                  <span className="inline-flex items-center gap-1">
-                    <Star size={11} className="fill-yellow-400 text-yellow-400" />
-                    {AVG_RATING} av 5 i {TOTAL_REVIEWS} omdömen
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>Upp till 30 års garanti</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Svar inom 24 timmar</span>
-                </p>
-              </div>
             </div>
 
-            {/* Under knappen: det som svarar på tvekan */}
-            <div className="p-5 lg:p-8 space-y-6">
+            {/* Under formuläret: det som svarar på tvekan */}
+            <div className="px-5 pb-6 sm:px-7 lg:px-9 space-y-6">
               <div>
-                <p className="text-sm font-bold mb-3" style={{ color: "var(--color-dark)" }}>
-                  Så går det till
-                </p>
+                <p className="type-label text-white mb-3">Så går det till</p>
                 <ol className="grid gap-3 sm:grid-cols-3">
                   {[
-                    "Fyll i namn och telefon eller e\u2011post. Det tar 30 sekunder.",
+                    "Fyll i namn och telefon eller e‑post. Det tar 30 sekunder.",
                     "Vi hör av oss inom 24 timmar och bokar en kostnadsfri takkontroll.",
                     "Du får ett fast pris. Säg ja eller nej, det kostar ingenting.",
                   ].map((t, i) => (
                     <li key={t} className="flex gap-3 items-start">
-                      <span
-                        className="h-6 w-6 shrink-0 rounded-full text-white text-[11px] font-bold flex items-center justify-center"
-                        style={{ backgroundColor: "var(--color-primary)" }}
-                      >
-                        {i + 1}
+                      <span className="shrink-0 text-[22px] leading-none font-extrabold tracking-[-0.04em] text-tegel tabular-nums" aria-hidden="true">
+                        0{i + 1}
                       </span>
-                      <span className="text-sm text-gray-700 leading-snug">{t}</span>
+                      <span className="type-body-sm text-white/80">{t}</span>
                     </li>
                   ))}
                 </ol>
               </div>
 
-              <div className={visaSkick ? "grid gap-4 sm:grid-cols-2" : ""}>
-                <div className="rounded-2xl border border-gray-100 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-400 mb-2">
-                    Ditt pris
-                  </p>
-                  <p className="text-sm text-gray-700 leading-relaxed">{lage.text}</p>
-                  <p className="text-xs text-gray-500 mt-2">
+              <div className={visaSkick ? "grid gap-3 sm:grid-cols-2" : ""}>
+                <div className="rounded-card border border-white/15 bg-white/[0.05] p-5">
+                  <p className="type-eyebrow text-white/60 mb-2">Ditt pris</p>
+                  <p className="type-body-sm text-white/85">{lage.text}</p>
+                  <p className="type-caption text-white/60 mt-2">
                     Före ROT: {kr(pris.undreForeRot)} – {kr(pris.ovreForeRot)}
                   </p>
                 </div>
                 {visaSkick && (
-                <div className="rounded-2xl border border-gray-100 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-400 mb-2">
-                    Takets skick
-                  </p>
-                  <span
-                    className="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full mb-2"
-                    style={{ color: niva.color, backgroundColor: niva.bg }}
-                  >
-                    {niva.label}
-                  </span>
-                  <p className="text-sm font-semibold leading-snug" style={{ color: "var(--color-dark)" }}>
-                    {niva.rubrik}
-                  </p>
-                  {forklaringar.length > 0 && (
-                    <ul className="mt-2 space-y-1.5">
-                      {forklaringar.map((f) => (
-                        <li key={f} className="flex gap-2 text-sm text-gray-600 leading-relaxed">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gray-300" />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                  <div className="rounded-card border border-white/15 bg-white/[0.05] p-5">
+                    <p className="type-eyebrow text-white/60 mb-2">Takets skick</p>
+                    <span
+                      className="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full mb-2 bg-white"
+                      style={{ color: niva.color }}
+                    >
+                      {niva.label}
+                    </span>
+                    <p className="type-label text-white">{niva.rubrik}</p>
+                    {forklaringar.length > 0 && (
+                      <ul className="mt-2 space-y-1.5">
+                        {forklaringar.map((f) => (
+                          <li key={f} className="flex gap-2 type-body-sm text-white/80">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-tegel" />
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 )}
               </div>
             </div>
@@ -664,27 +643,26 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                 setVisaIngar(!visaIngar);
               }}
               aria-expanded={visaIngar}
-              className="w-full flex items-center justify-between px-5 py-4 lg:px-8 border-t border-gray-100 hover:bg-gray-50"
+              className="w-full flex items-center justify-between min-h-14 px-5 sm:px-7 lg:px-9 border-t border-white/15 hover:bg-white/[0.05] transition-colors"
             >
-              <span className="text-sm font-bold" style={{ color: "var(--color-dark)" }}>
-                Vad ingår i priset?
-              </span>
+              <span className="type-label text-white">Vad ingår i priset?</span>
               <ChevronDown
                 size={18}
-                className={`text-gray-400 transition-transform ${visaIngar ? "rotate-180" : ""}`}
+                aria-hidden="true"
+                className={`text-white/60 transition-transform ${visaIngar ? "rotate-180" : ""}`}
               />
             </button>
             {visaIngar && (
-              <div className="px-5 pb-6 lg:px-8">
-                <ul className="grid sm:grid-cols-2 gap-x-4 gap-y-2">
+              <div className="px-5 pb-6 sm:px-7 lg:px-9">
+                <ul className="grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
                   {INGAR.map((t) => (
-                    <li key={t} className="flex items-start gap-2 text-sm text-gray-700">
-                      <CheckCircle size={14} className="shrink-0 mt-0.5" style={{ color: "var(--color-primary)" }} />
+                    <li key={t} className="flex items-start gap-2.5 type-body-sm text-white/85">
+                      <Bock ljus />
                       {t}
                     </li>
                   ))}
                 </ul>
-                <p className="text-xs text-gray-500 leading-relaxed mt-4">
+                <p className="type-caption text-white/60 mt-4">
                   Riktpriset förutsätter frisk råspont och normal åtkomst för
                   ställning. Båda kontrolleras vid takkontrollen innan du får
                   ditt fasta pris. ROT-avdraget är 30 % av arbetskostnaden,
@@ -693,7 +671,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
               </div>
             )}
 
-            <div className="px-5 pb-5 lg:px-8 border-t border-gray-100 pt-4">
+            <div className="px-5 sm:px-7 lg:px-9 py-4 border-t border-white/15">
               <button
                 type="button"
                 onClick={() => {
@@ -702,9 +680,9 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                   setBoyta(null);
                   gaTill(0);
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-[#2B74FC]"
+                className="inline-flex items-center gap-1.5 type-caption text-white/65 hover:text-white"
               >
-                <RotateCcw size={12} /> Börja om
+                <RotateCcw size={12} aria-hidden="true" /> Börja om
               </button>
             </div>
           </div>

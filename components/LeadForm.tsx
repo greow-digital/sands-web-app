@@ -62,8 +62,9 @@ interface LeadFormProps {
    */
   mork?: boolean;
   /**
-   * Lägre fält och knapp. Används av frågeflödet på /lp, där knappen i
-   * kontaktsteget ska synas utan skroll på 375×667. Görs om i fas C.
+   * Lägre fält och knapp, där knappen ska synas utan skroll på 375×667:
+   * frågeflödet på /lp och resultatsteget i offertflödet (/priser,
+   * /taktest).
    */
   kompakt?: boolean;
   /**
@@ -334,7 +335,7 @@ export default function LeadForm({
 
   const inputCls = (hasError: boolean) =>
     mork
-      ? `w-full h-14 px-4 rounded-option text-[16px] text-white placeholder:text-white/45 outline-none border backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-150 ${
+      ? `w-full ${kompakt ? "h-12" : "h-14"} px-4 rounded-option text-[16px] text-white placeholder:text-white/45 outline-none border backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-150 ${
           hasError
             ? "border-[#ff8a7a] bg-[#ff8a7a]/15"
             : "border-white/20 bg-white/10 hover:border-white/45 focus:border-white focus:bg-white/[0.16] focus:ring-2 focus:ring-white/25"
@@ -656,7 +657,7 @@ export default function LeadForm({
           disabled={isSubmitting}
           className={
             mork
-              ? "group/knapp w-full sm:w-auto h-14 pl-8 pr-2.5 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center justify-center gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70"
+              ? `group/knapp w-full ${kompakt ? "h-12 pr-1.5 justify-between" : "sm:w-auto h-14 pr-2.5 justify-center"} pl-8 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
               : `group/knapp w-full ${kompakt ? "h-12 pr-1.5 text-base" : "h-14 pr-2.5 text-[17px]"} pl-8 rounded-full bg-action text-white font-bold inline-flex items-center justify-between gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
           }
         >
