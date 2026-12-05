@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle, ArrowRight, Phone, MapPin, Star } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import OmdomenInline from "@/components/OmdomenInline";
 import { takTestimonials } from "@/lib/testimonials";
 import PageHero from "@/components/PageHero";
-import TrustBadgesRow from "@/components/TrustBadgesRow";
 import LeadForm from "@/components/LeadForm";
-import FormPromise from "@/components/FormPromise";
+import OffertStart from "@/components/OffertStart";
+import BildText from "@/components/sektioner/BildText";
+import FaqSektion from "@/components/sektioner/FaqSektion";
+import AvslutCta from "@/components/sektioner/AvslutCta";
+import Etikett from "@/components/ui/Etikett";
+import { ArrowLink, ButtonLink } from "@/components/ui/Button";
+import { Stjarnor } from "@/components/Byggblock";
+import { Grannar, HeroFakta, Markesrad } from "@/components/omrade/Omradesdelar";
+import { MATERIAL, FLAGGSKEPP_KVM, FLAGGSKEPP_PRIS, prisEfterRot } from "@/lib/material";
 import { pageMeta } from "@/lib/seo";
 import { client } from "@/sanity/lib/client";
 import { ALL_PROJEKT_QUERY } from "@/sanity/lib/queries";
@@ -130,10 +138,28 @@ export default async function NorrtaljePage() {
   const visadeProjekt = ortProjekt.length > 0 ? ortProjekt : grannProjekt;
   const referens = ortProjekt[0];
 
+  const lank = "font-semibold text-link underline underline-offset-4 decoration-line-strong hover:decoration-current";
+  const kr = (n: number) => n.toLocaleString("sv-SE");
+  // Samma riktvärden som tidigare stod som punktlista, nu ur lib/material.ts.
+  const riktpriser = [
+    { namn: MATERIAL.betong.namn, pris: MATERIAL.betong.prisM2, villa: FLAGGSKEPP_PRIS },
+    { namn: MATERIAL.tegel.namn, pris: MATERIAL.tegel.prisM2, villa: prisEfterRot("tegel", FLAGGSKEPP_KVM) },
+    { namn: MATERIAL.plat.namn, pris: MATERIAL.plat.prisM2 },
+    { namn: `${MATERIAL.papp.namn} (vanligt på fritidshus)`, pris: MATERIAL.papp.prisM2 },
+  ];
+
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20 bg-white">
+      <Header overHero />
+      {/*
+        Norrtälje, omgjord dec 2026 (fas E). Sidan konverterar bäst på
+        sajten, så innehållet står i samma ordning som tidigare: omdömen,
+        förtroenderad med knapp, de fem textavsnitten, frågor, grannar,
+        projekt, avslutning. Formuläret i heron är ersatt av offertstarten
+        (beslut 2 i plan-resten.md), och det korta formuläret med formId
+        omrade_hero ligger i avslutningen.
+      */}
+      <main className="bg-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICE_JSONLD) }}
@@ -144,6 +170,7 @@ export default async function NorrtaljePage() {
         />
 
         <PageHero
+          underMeny
           eyebrow="Norrtälje kommun & Roslagen"
           title="Takläggare i"
           titleAccent="Norrtälje och hela Roslagen"
@@ -155,18 +182,17 @@ export default async function NorrtaljePage() {
           ]}
           backgroundImage="/images/hero-sands-construction.jpg"
           imageAlt="Sands Entreprenads servicebilar vid ett pågående takbyte"
-          aside={
-            <LeadForm
-              variant="hero"
-              formId="omrade_hero"
-              fields="minimal"
-              contact="phone-or-email"
-              showMessage
-              ctaText="Få mitt prisförslag"
-            />
+          under={
+            // data-hero-anchor: mobilbaren i botten tar över när
+            // offertstarten skrollat ur bild.
+            <div data-hero-anchor>
+              <OffertStart fran="omrade" sida="/omraden/norrtalje" />
+            </div>
           }
-          asideUnder={<TrustBadgesRow />}
+          fakta={<HeroFakta />}
         />
+
+        <Markesrad />
 
         <OmdomenInline
           heading="Vad våra kunder säger"
@@ -177,241 +203,275 @@ export default async function NorrtaljePage() {
           )}
           narliggande={GRANNAR.map((g) => g.name)}
           match={["tak"]}
-          background
         />
 
-        {/* ── HERO-CTA + TRUST ─────────────────── */}
-        <section className="border-b border-gray-100 bg-[#F8F9FB]">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-gray-600">
-              <span className="inline-flex items-center gap-1.5 font-medium">
-                <Star size={14} className="fill-yellow-400 text-yellow-400" />
+        {/* ── FÖRTROENDERAD MED KNAPP ─────────────── */}
+        <section className="bg-white border-b border-line">
+          <div className="ram py-8 lg:py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <ul className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-7 gap-y-2.5 type-label text-ink">
+              <li className="flex items-center gap-2.5">
+                <Stjarnor storlek={15} />
                 4,8 på BraByggare
-              </span>
-              <span className="text-gray-300">·</span>
-              <span className="font-medium">2 500+ tak sedan 2016</span>
-              <span className="text-gray-300">·</span>
-              <span className="font-medium">Monier-certifierad takpartner</span>
-            </div>
-            <div className="flex items-center gap-3 shrink-0">
-              <Link
-                href="/offert"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white text-sm transition-all hover:scale-[1.02]"
-                style={{ backgroundColor: "var(--color-primary)" }}
-              >
-                Boka kostnadsfri takkontroll <ArrowRight size={14} />
-              </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
+                2 500+ tak sedan 2016
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
+                Monier-certifierad takpartner
+              </li>
+            </ul>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3 shrink-0">
+              <ButtonLink href="/offert" size="lg" className="w-full sm:w-auto">
+                Boka kostnadsfri takkontroll
+              </ButtonLink>
               <a
                 href="tel:08283888"
-                className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold"
-                style={{ color: "var(--color-dark)" }}
+                className="hidden sm:inline type-label text-ink underline underline-offset-4 decoration-line-strong hover:decoration-current"
               >
-                <Phone size={14} style={{ color: "var(--color-primary)" }} />
                 Eller ring 08-28 38 88
               </a>
             </div>
           </div>
         </section>
 
-        {/* ── INNEHÅLL + SIDOFORM ──────────────── */}
-        <section className="py-20 lg:py-28">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16">
-              <div className="prose-norrtalje max-w-none">
-                {/* Sektion 1 */}
-                <h2
-                  className="text-[32px] lg:text-[44px] font-extrabold tracking-[-0.02em] mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Din takläggare i Roslagen
-                </h2>
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-4">
-                  Norrtälje kommun är speciell för oss som lägger tak. Här möts
-                  två helt olika takvärldar: åretruntvillorna i Norrtälje stad,
-                  Rimbo och Hallstavik, och tiotusentals fritidshus längs
-                  kusten, från Väddö till Rådmansö. De ställer olika krav, och
-                  vi hanterar båda.
-                </p>
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-4">
-                  Kustklimatet i Roslagen sliter mer på tak än inlandsklimat.
-                  Salthaltig luft påskyndar korrosion på plåtdetaljer,
-                  infästningar och hängrännor, och de öppna, vindutsatta lägena
-                  vid kusten ställer högre krav på korrekt montering av pannor
-                  och vindskivor. Vid en takkontroll i Norrtälje tittar vi
-                  därför extra noga på just plåtarbeten, nockpannor och
-                  infästningar, det är där kustklimatet syns först.
-                </p>
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-10">
-                  Vi utför takbyte och takomläggning med betongpannor, tegel,
-                  plåt och papp, och tar hand om hela kedjan: besiktning,
-                  materialval, ROT-avdrag, ställning, läggning och
-                  slutkontroll enligt ABT-06. Som{" "}
-                  <Link
-                    href="/"
-                    className="font-semibold text-[#2B74FC] hover:underline"
-                  >
-                    takläggare i Stockholm
-                  </Link>
-                  {" "}servar vi hela Stockholms län, inklusive
-                  hela Norrtälje kommun och Roslagen.
-                </p>
+        {/* ── Sektion 1 ────────────────────────── */}
+        <BildText
+          bild="/images/hero-dannemora.jpg"
+          alt="Vit trävilla med nylagt rött tegeltak"
+          etikett="Norrtälje kommun & Roslagen"
+          rubrik="Din takläggare i Roslagen"
+          bildTillHoger
+        >
+          <p>
+            Norrtälje kommun är speciell för oss som lägger tak. Här möts
+            två helt olika takvärldar: åretruntvillorna i Norrtälje stad,
+            Rimbo och Hallstavik, och tiotusentals fritidshus längs
+            kusten, från Väddö till Rådmansö. De ställer olika krav, och
+            vi hanterar båda.
+          </p>
+          <p>
+            Kustklimatet i Roslagen sliter mer på tak än inlandsklimat.
+            Salthaltig luft påskyndar korrosion på plåtdetaljer,
+            infästningar och hängrännor, och de öppna, vindutsatta lägena
+            vid kusten ställer högre krav på korrekt montering av pannor
+            och vindskivor. Vid en takkontroll i Norrtälje tittar vi
+            därför extra noga på just plåtarbeten, nockpannor och
+            infästningar, det är där kustklimatet syns först.
+          </p>
+          <p>
+            Vi utför takbyte och takomläggning med betongpannor, tegel,
+            plåt och papp, och tar hand om hela kedjan: besiktning,
+            materialval, ROT-avdrag, ställning, läggning och
+            slutkontroll enligt ABT-06. Som{" "}
+            <Link href="/" className={lank}>
+              takläggare i Stockholm
+            </Link>
+            {" "}servar vi hela Stockholms län, inklusive
+            hela Norrtälje kommun och Roslagen.
+          </p>
+        </BildText>
 
-                {/* Sektion 2 */}
-                <h2
-                  className="text-[22px] lg:text-[28px] font-extrabold tracking-[-0.02em] mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
+        {/* ── Sektion 2 ────────────────────────── */}
+        <section className="luft bg-cream">
+          <div className="ram">
+            <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] gap-8 lg:gap-24 items-start">
+              <div className="fram lg:sticky lg:top-28">
+                <h2 className="type-h2 text-ink">
                   Takbyte på fritidshus och sommarstugor
                 </h2>
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-4">
+                <p className="type-body-lg text-muted mt-6">
                   Roslagen är ett av Sveriges tätaste fritidshusområden, och en
                   stor del av taken på sommarstugor lades för 40-60 år sedan. Vi
                   byter regelbundet tak på fritidshus och vet vad som skiljer
                   dem från villaprojekt:
                 </p>
-                <ul className="space-y-2.5 mb-4">
+              </div>
+              <div className="fram">
+                <ul className="border-t border-cream-strong">
                   {[
                     "Papptak och plåttak är vanligast, snabbare byten och lägre kostnad per kvm",
                     "Enklare byggnader kräver ofta mindre ställning, vilket sänker totalpriset",
                     "Vi planerar gärna arbetet utanför högsäsong så taket är klart till sommaren",
                     "ROT-avdrag gäller även fritidshus, så länge du äger fastigheten",
-                  ].map((item) => (
+                  ].map((item, i) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-[15px] text-gray-600 leading-relaxed"
+                      className="group flex items-baseline gap-5 border-b border-cream-strong py-5 lg:py-6"
                     >
-                      <CheckCircle
-                        size={16}
-                        className="shrink-0 mt-1"
-                        style={{ color: "var(--color-primary)" }}
-                      />
-                      {item}
+                      <span
+                        className="type-eyebrow tabular-nums text-subtle transition-colors duration-300 group-hover:text-sand"
+                        aria-hidden="true"
+                      >
+                        0{i + 1}
+                      </span>
+                      <span className="type-h5 lg:text-[19px] text-ink">{item}</span>
                     </li>
                   ))}
                 </ul>
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-10">
+                <p className="type-body-lg text-muted mt-7">
                   Osäker på om stugans tak klarar fler säsonger? En kostnadsfri
                   takkontroll ger dig svar, och du får ett fast prisförslag om
                   något behöver göras.
                 </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-                {/* Sektion 3 */}
-                <h2
-                  className="text-[22px] lg:text-[28px] font-extrabold tracking-[-0.02em] mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Eternittak i Roslagen? Vi hanterar asbest säkert
-                </h2>
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-4">
-                  På äldre hus och gårdar runt Norrtälje är eternittak
-                  fortfarande vanliga. Eternit innehåller asbest och får inte
-                  rivas hur som helst, det kräver behörighet, skyddsutrustning
-                  och korrekt deponering. Vi är fullförsäkrade och hanterar hela
-                  processen: säker rivning, borttransport och nytt tak.
-                </p>
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-10">
-                  <Link
-                    href="/blogg/eternittak-asbest"
-                    className="font-semibold text-[#2B74FC] hover:underline"
-                  >
-                    Läs mer: Eternittak och asbest, det här gäller
-                  </Link>
-                  {"  ·  "}
-                  <Link
-                    href="/tjanster/eternittak"
-                    className="font-semibold text-[#2B74FC] hover:underline"
-                  >
-                    Tjänst: Byte av eternittak
-                  </Link>
-                </p>
-
-                {/* Sektion 4 */}
-                <h2
-                  className="text-[22px] lg:text-[28px] font-extrabold tracking-[-0.02em] mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Här jobbar vi i Norrtälje kommun
-                </h2>
-                <div className="space-y-3 mb-10">
-                  {OMRADEN.map((o) => (
-                    <p
-                      key={o.namn}
-                      className="text-[15px] text-gray-600 leading-[1.75]"
-                    >
-                      <strong className="text-gray-900">{o.namn}</strong>
-                      {": "}
-                      {o.text}
-                    </p>
-                  ))}
+        {/* ── Sektion 3 ────────────────────────── */}
+        <section className="luft bg-white">
+          <div className="ram">
+            <div className="fram pa-morkt relative overflow-hidden rounded-panel bg-navy text-white p-7 sm:p-10 lg:p-16">
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{ background: "radial-gradient(60% 90% at 100% 0%, rgba(43,116,252,0.32), transparent 70%)" }}
+                aria-hidden="true"
+              />
+              <div className="relative grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] gap-8 lg:gap-20 items-end">
+                <div>
+                  <h2 className="type-h2 text-white">
+                    Eternittak i Roslagen? Vi hanterar asbest säkert
+                  </h2>
+                  <p className="type-body-lg text-white/85 mt-6 max-w-xl">
+                    På äldre hus och gårdar runt Norrtälje är eternittak
+                    fortfarande vanliga. Eternit innehåller asbest och får inte
+                    rivas hur som helst, det kräver behörighet, skyddsutrustning
+                    och korrekt deponering. Vi är fullförsäkrade och hanterar hela
+                    processen: säker rivning, borttransport och nytt tak.
+                  </p>
                 </div>
+                <ul className="space-y-3">
+                  {[
+                    { href: "/blogg/eternittak-asbest", text: "Läs mer: Eternittak och asbest, det här gäller" },
+                    { href: "/tjanster/eternittak", text: "Tjänst: Byte av eternittak" },
+                  ].map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        className="group flex items-center justify-between gap-4 rounded-card border border-white/15 bg-white/[0.07] backdrop-blur-md px-6 py-5 type-h5 text-white transition-[background-color,color,border-color,transform] duration-300 ease-sands hover:bg-white hover:text-ink hover:border-white hover:-translate-y-1"
+                      >
+                        {l.text}
+                        <span
+                          aria-hidden="true"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 transition-[background-color,color,transform] duration-300 ease-sands group-hover:bg-ink group-hover:text-white group-hover:rotate-45"
+                        >
+                          <ArrowUpRight size={17} />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
 
-                {/* Sektion 5 */}
-                <h2
-                  className="text-[22px] lg:text-[28px] font-extrabold tracking-[-0.02em] mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
+        {/* ── Sektion 4 ────────────────────────── */}
+        <section className="luft bg-cream">
+          <div className="ram">
+            <h2 className="fram type-h2 text-ink max-w-3xl mb-8 lg:mb-12">
+              Här jobbar vi i Norrtälje kommun
+            </h2>
+            <div className="fram grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+              {OMRADEN.map((o, i) => (
+                <div
+                  key={o.namn}
+                  className="group relative overflow-hidden rounded-panel bg-white border border-cream-strong p-7 lg:p-9 transition-[transform,box-shadow] duration-300 ease-sands hover:-translate-y-1.5 hover:shadow-float"
                 >
+                  <span
+                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-sand transition-transform duration-500 ease-sands group-hover:scale-x-100"
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="block type-eyebrow tabular-nums text-subtle transition-colors duration-300 group-hover:text-sand"
+                    aria-hidden="true"
+                  >
+                    0{i + 1}
+                  </span>
+                  {/* Samma mening som förut ("Namn: text"), satt som
+                      rubrik och stycke. */}
+                  <p className="mt-5">
+                    <strong className="block type-h3 text-ink">{o.namn}</strong>
+                    <span className="sr-only">: </span>
+                    <span className="block type-body text-body mt-3 first-letter:uppercase">{o.text}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Sektion 5 ────────────────────────── */}
+        <section className="pa-morkt relative overflow-hidden bg-navy text-white luft">
+          <Image src="/images/hero-priser.jpg" alt="" fill sizes="100vw" className="object-cover opacity-30" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(10,27,59,0.96) 0%, rgba(10,27,59,0.8) 50%, rgba(10,27,59,0.55) 100%), radial-gradient(60% 60% at 0% 0%, rgba(43,116,252,0.28), transparent 70%)",
+            }}
+            aria-hidden="true"
+          />
+          <div className="relative ram">
+            <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] gap-10 lg:gap-20 items-start">
+              <div className="fram">
+                <Etikett ljus>Riktpriser efter ROT</Etikett>
+                <h2 className="type-h2 text-white">
                   Vad kostar ett takbyte i Norrtälje?
                 </h2>
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-4">
+                <p className="type-body-lg text-white/85 mt-6">
                   Priset styrs av takyta, material och takets komplexitet, inte
                   av postnumret. Som riktvärden (samma priser som i hela
                   Stockholms län):
                 </p>
-                <ul className="space-y-2.5 mb-4">
-                  {[
-                    "Betongpannor: från ca 1 200 kr/m², villa 140 m² från ca 169 000 kr",
-                    "Tegeltak: från ca 1 500 kr/m², villa 140 m² från ca 210 000 kr",
-                    "Plåttak: från ca 1 800 kr/m²",
-                    "Papptak (vanligt på fritidshus): från ca 800 kr/m²",
-                  ].map((item) => (
+                <div className="hidden lg:block mt-9">
+                  <ButtonLink href="/offert" size="lg">
+                    Boka kostnadsfri takkontroll
+                  </ButtonLink>
+                </div>
+              </div>
+
+              <div className="fram">
+                <ul className="grid sm:grid-cols-2 gap-3 lg:gap-4">
+                  {riktpriser.map((r) => (
                     <li
-                      key={item}
-                      className="flex items-start gap-3 text-[15px] text-gray-600 leading-relaxed"
+                      key={r.namn}
+                      className="rounded-card border border-white/15 bg-white/[0.07] backdrop-blur-sm p-6 lg:p-7 transition-[background-color,border-color,transform] duration-300 ease-sands hover:bg-white/[0.14] hover:border-white/35 hover:-translate-y-1"
                     >
-                      <CheckCircle
-                        size={16}
-                        className="shrink-0 mt-1"
-                        style={{ color: "var(--color-primary)" }}
-                      />
-                      {item}
+                      <span className="block type-label text-white/80">{r.namn}</span>
+                      <span className="sr-only">: </span>
+                      <span className="block mt-3 font-extrabold tracking-[-0.03em] leading-none text-[34px] lg:text-[40px] tabular-nums">
+                        <span className="type-body-sm font-medium tracking-normal text-white/75">från ca </span>
+                        {kr(r.pris)} <span className="text-sand text-[0.55em] tracking-normal">kr/m²</span>
+                      </span>
+                      {r.villa && (
+                        <span className="block type-body-sm text-white/75 mt-3 pt-3 border-t border-white/15 tabular-nums">
+                          <span className="sr-only">, </span>
+                          villa {FLAGGSKEPP_KVM} m² från ca {kr(r.villa)} kr
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-4">
+                <p className="type-body text-white/80 mt-7">
                   Riktpriser efter 30 % ROT-avdrag, samma prislista som i hela
                   Stockholms län. Du får alltid ett bindande fast pris efter en
                   kostnadsfri takkontroll, inga dolda tillägg.
                 </p>
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-4">
-                  <Link
-                    href="/priser"
-                    className="font-semibold text-[#2B74FC] hover:underline"
-                  >
+                <p className="mt-5">
+                  <ArrowLink href="/priser" ljus>
                     Se fullständiga prisexempel och räkna på ditt tak
-                  </Link>
+                  </ArrowLink>
                 </p>
                 {/* Norrtälje har egen sida och missar därför länken som
                     ligger i [slug]-mallen. Samma uppåtlänk läggs här. */}
-                <p className="text-[15px] text-gray-600 leading-[1.75] mb-10">
+                <p className="type-body text-white/80 mt-5">
                   Läs hur ett{" "}
                   <Link
                     href="/tjanster/taklaggning"
-                    className="font-semibold text-[#2B74FC] hover:underline"
+                    className="font-semibold text-brand-on-inverse underline underline-offset-4"
                   >
                     takbyte
                   </Link>{" "}
@@ -426,101 +486,39 @@ export default async function NorrtaljePage() {
                 {Ort}, {år}, {material}, {yta} m²
                 Utmaning: {1-2 meningar} / Lösning: {1-2 meningar} / Resultat: {1 mening + kundcitat}
                 */}
-                <div className="rounded-2xl border border-gray-100 bg-[#F8F9FB] p-5">
-                  <p className="text-sm text-gray-700 leading-relaxed">
-                    Se exempel på vårt arbete:{" "}
-                    <Link
-                      href={
-                        referens?.slug
-                          ? `/projekt/${referens.slug}`
-                          : "/projekt"
-                      }
-                      className="font-semibold text-[#2B74FC] hover:underline"
-                    >
-                      {referens?.title ?? "Alla våra takprojekt"}
-                    </Link>
-                  </p>
+                <p className="type-body text-white/80 mt-7 pt-6 border-t border-white/15">
+                  Se exempel på vårt arbete:{" "}
+                  <Link
+                    href={
+                      referens?.slug
+                        ? `/projekt/${referens.slug}`
+                        : "/projekt"
+                    }
+                    className="font-semibold text-brand-on-inverse underline underline-offset-4"
+                  >
+                    {referens?.title ?? "Alla våra takprojekt"}
+                  </Link>
+                </p>
+                <div className="lg:hidden mt-8">
+                  <ButtonLink href="/offert" size="lg" full>
+                    Boka kostnadsfri takkontroll
+                  </ButtonLink>
                 </div>
               </div>
-
-              <aside className="lg:sticky lg:top-28 h-fit">
-                <LeadForm variant="section" />
-                <div className="mt-4">
-                  <FormPromise variant="checklist" />
-                </div>
-              </aside>
             </div>
           </div>
         </section>
 
         {/* ── Sektion 7: FAQ ───────────────────── */}
-        <section
-          className="py-20 lg:py-24 border-t border-gray-100"
-          style={{ backgroundColor: "#F8F9FB" }}
-        >
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2
-              className="text-[30px] lg:text-[42px] font-extrabold tracking-[-0.02em] mb-8"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Vanliga frågor om takbyte i Norrtälje
-            </h2>
-            <div className="space-y-4">
-              {FAQ.map((f) => (
-                <div
-                  key={f.q}
-                  className="rounded-2xl border border-gray-100 bg-white p-6"
-                >
-                  <h3
-                    className="text-base font-bold mb-2"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
-                    {f.q}
-                  </h3>
-                  <p className="text-[15px] text-gray-600 leading-[1.75]">
-                    {f.a}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FaqSektion
+          rubrik="Vanliga frågor om takbyte i Norrtälje"
+          fragor={FAQ}
+        />
 
         {/* ── GRANNAR ──────────────────────────── */}
-        <section className="py-16 bg-white border-t border-gray-100">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2
-              className="text-lg font-bold mb-5"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Takläggare i närliggande kommuner
-            </h2>
-            <div className="flex flex-wrap gap-3">
-              {GRANNAR.map((g) => (
-                <Link
-                  key={g.slug}
-                  href={`/omraden/${g.slug}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-sm font-medium hover:border-[#2B74FC] hover:text-[#2B74FC] transition-colors"
-                  style={{ color: "var(--color-dark)" }}
-                >
-                  <MapPin size={12} style={{ color: "var(--color-primary)" }} />
-                  {g.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Grannar grannar={GRANNAR} />
 
-        {/* ── OMDÖMEN ─────────────────────────── */}
+        {/* ── PROJEKT ──────────────────────────── */}
         <RelateradeProjekt
           projekt={visadeProjekt}
           heading={
@@ -531,41 +529,35 @@ export default async function NorrtaljePage() {
           limit={6}
         />
 
-
-        {/* ── BOTTOM CTA ───────────────────────── */}
-        <section className="py-20 lg:py-28 border-t border-gray-100">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2
-              className="text-[26px] lg:text-[36px] font-extrabold tracking-[-0.02em] mb-4"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Boka kostnadsfri takkontroll i Norrtälje
-            </h2>
-            <p className="text-gray-600 mb-8">
+        {/* ── AVSLUTNING ───────────────────────── */}
+        <AvslutCta
+          bild="/images/hero-priser.jpg"
+          etikett="Norrtälje"
+          rubrik="Boka kostnadsfri takkontroll i Norrtälje"
+          ingress={
+            <>
               Vi inspekterar ditt tak kostnadsfritt och ger dig ett fast pris
               utan förbindelser. Svar inom 24 h, fast prisförslag inom 72 h efter kontrollen.
-            </p>
-            <div className="flex flex-col items-center gap-4">
-              <Link
-                href="/offert"
-                className="inline-flex items-center gap-2 px-9 py-[18px] rounded-full font-semibold text-white text-base transition-all hover:scale-[1.02]"
-                style={{ backgroundColor: "var(--color-primary)" }}
-              >
-                Boka kostnadsfri takkontroll <ArrowRight size={14} />
-              </Link>
               <a
                 href="tel:08283888"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-[#2B74FC] transition-colors"
+                className="block mt-5 type-body font-bold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
               >
-                <Phone size={13} />
                 Eller ring 08-28 38 88
               </a>
-            </div>
-          </div>
-        </section>
+            </>
+          }
+        >
+          <LeadForm
+            mork
+            variant="section"
+            formId="omrade_hero"
+            fields="minimal"
+            contact="phone-or-email"
+            showMessage
+            hideHeader
+            ctaText="Få mitt prisförslag"
+          />
+        </AvslutCta>
       </main>
       <Footer />
     </>

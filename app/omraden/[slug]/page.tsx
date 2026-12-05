@@ -2,12 +2,16 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle, ArrowRight, Phone, MapPin } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import LeadForm from "@/components/LeadForm";
-import FormPromise from "@/components/FormPromise";
+import OffertStart from "@/components/OffertStart";
+import Stegkort from "@/components/sektioner/Stegkort";
+import AvslutCta from "@/components/sektioner/AvslutCta";
+import SectionHeader from "@/components/ui/SectionHeader";
+import Etikett from "@/components/ui/Etikett";
+import { Grannar, HeroFakta, Markesrad } from "@/components/omrade/Omradesdelar";
 import { omraden, getOrt } from "@/lib/omraden";
 import { pageMeta } from "@/lib/seo";
 import { client } from "@/sanity/lib/client";
@@ -19,9 +23,8 @@ import {
 } from "@/lib/projekt-matching";
 import RelateradeProjekt from "@/components/RelateradeProjekt";
 import OmdomenInline from "@/components/OmdomenInline";
-import TrustBadgesRow from "@/components/TrustBadgesRow";
 import { AVG_RATING, TOTAL_REVIEWS, takTestimonials } from "@/lib/testimonials";
-import { MATERIAL } from "@/lib/material";
+import { MATERIAL, RIKTPRIS_NOT } from "@/lib/material";
 import TaktestInlineCta from "@/components/TaktestInlineCta";
 
 export async function generateStaticParams() {
@@ -146,16 +149,26 @@ export default async function OmradesPage({
   const delomraden =
     ort.stadsdelar?.split(",").map((s) => s.trim()).filter(Boolean) ?? [];
 
+  const lank = "font-semibold text-link underline underline-offset-4 decoration-line-strong hover:decoration-current";
+
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20 bg-white">
+      <Header overHero />
+      {/*
+        Områdesmallen, omgjord dec 2026 (fas E). Ordningen är densamma som
+        tidigare: omdömen, tjänster och stadsdelar, pris, process, taktest,
+        projekt, grannar, avslutning. Formuläret i heron är ersatt av
+        offertstarten (beslut 2 i plan-resten.md), och det korta formuläret
+        med formId omrade_hero ligger i avslutningen.
+      */}
+      <main className="bg-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
         <PageHero
+          underMeny
           eyebrow={ort.region}
           title="Takläggare i"
           titleAccent={ort.name}
@@ -167,18 +180,17 @@ export default async function OmradesPage({
           ]}
           backgroundImage="/images/bromma-tak-hero.jpg"
           imageAlt={`Takläggning i ${ort.name}`}
-          aside={
-            <LeadForm
-              variant="hero"
-              formId="omrade_hero"
-              fields="minimal"
-              contact="phone-or-email"
-              showMessage
-              ctaText="Få mitt prisförslag"
-            />
+          under={
+            // data-hero-anchor: mobilbaren i botten tar över när
+            // offertstarten skrollat ur bild.
+            <div data-hero-anchor>
+              <OffertStart fran="omrade" sida={`/omraden/${slug}`} />
+            </div>
           }
-          asideUnder={<TrustBadgesRow />}
+          fakta={<HeroFakta />}
         />
+
+        <Markesrad />
 
         {/* ── OMDÖMEN ─────────────────────────── */}
         <OmdomenInline
@@ -188,35 +200,24 @@ export default async function OmradesPage({
           delomraden={delomraden}
           narliggande={ort.grannar.map((g) => g.name)}
           match={["tak"]}
-          background
         />
 
-        {/* ── TJÄNSTER + SIDEBAR ──────────────────── */}
-        <section className="py-20 lg:py-28">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16">
-              <div>
-                <h2
-                  className="text-[32px] lg:text-[44px] font-extrabold tracking-[-0.02em] mb-6"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
+        {/* ── TJÄNSTER OCH RIKTPRIS ───────────────── */}
+        <section className="luft bg-white overflow-hidden">
+          <div className="ram">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)] gap-12 lg:gap-20 items-start">
+              <div className="fram">
+                <Etikett>{ort.region}</Etikett>
+                <h2 className="type-h2 text-ink">
                   Takbyte och takomläggning i {ort.name}
                 </h2>
 
                 {/* Tier A får unik brödtext. Övriga faller tillbaka på
                     beskrivningen, som redan visas i heron. */}
                 {ort.unikText && (
-                  <div className="mb-8 space-y-4">
+                  <div className="mt-7 space-y-5 type-body-lg text-muted max-w-[62ch]">
                     {ort.unikText.split("\n\n").map((p, i) => (
-                      <p
-                        key={i}
-                        className="text-base text-gray-600 leading-relaxed"
-                      >
-                        {p}
-                      </p>
+                      <p key={i}>{p}</p>
                     ))}
                   </div>
                 )}
@@ -225,7 +226,7 @@ export default async function OmradesPage({
                     "Totalentreprenad enligt ABT-06" här, vilket drog in
                     generella byggqueries (bygghissar, golvavjämning,
                     byggstädning) som vi inte säljer. */}
-                <ul className="grid sm:grid-cols-2 gap-3 mb-8">
+                <ul className="mt-9 border-t border-line">
                   {[
                     "Takbyte med upp till 30 års Monier-garanti",
                     "Omläggning av tak med befintliga pannor",
@@ -233,192 +234,150 @@ export default async function OmradesPage({
                     "Eternitsanering med certifierad partner",
                     "Takfönster, takkupor och taksäkerhet",
                     "Hängrännor, stuprör och vindskivor",
-                  ].map((item) => (
+                  ].map((item, i) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm text-gray-700"
+                      className="group flex items-baseline gap-5 border-b border-line py-4 lg:py-5"
                     >
-                      <CheckCircle
-                        size={16}
-                        className="shrink-0 mt-0.5"
-                        style={{ color: "var(--color-primary)" }}
-                      />
-                      {item}
+                      <span
+                        className="type-eyebrow tabular-nums text-subtle transition-colors duration-300 group-hover:text-sand"
+                        aria-hidden="true"
+                      >
+                        0{i + 1}
+                      </span>
+                      <span className="type-h5 lg:text-[19px] text-ink">{item}</span>
                     </li>
                   ))}
                 </ul>
-
-                {/* Stadsdelarna renderas som eget innehåll när texter finns.
-                    Tidigare låg de bara som en kommaseparerad rad, vilket inte
-                    fångade svansen ("takfirma tumba", "tak djursholm"). */}
-                {ort.stadsdelsTexter?.length ? (
-                  <div className="mb-10">
-                    <h3
-                      className="text-xl font-bold mb-4"
-                      style={{
-                        fontFamily: "var(--font-heading)",
-                        color: "var(--color-dark)",
-                      }}
-                    >
-                      Takarbeten i {ort.name}s olika delar
-                    </h3>
-                    <div className="space-y-4">
-                      {ort.stadsdelsTexter.map((d) => (
-                        <div key={d.namn}>
-                          <h4
-                            className="text-base font-bold mb-1"
-                            style={{ color: "var(--color-dark)" }}
-                          >
-                            {d.namn}
-                          </h4>
-                          <p className="text-base text-gray-600 leading-relaxed">
-                            {d.text}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ) : ort.stadsdelar ? (
-                  <div className="mb-10">
-                    <h3
-                      className="text-base font-bold mb-3"
-                      style={{ color: "var(--color-dark)" }}
-                    >
-                      Stadsdelar & orter vi täcker
-                    </h3>
-                    <p className="text-base text-gray-600 leading-relaxed">
-                      Vi lägger tak i hela {ort.name}, bland annat i{" "}
-                      {ort.stadsdelar}.
-                    </p>
-                  </div>
-                ) : null}
-
-                <div className="mb-10 rounded-2xl border border-gray-100 bg-[#F8F9FB] p-5">
-                  <p className="text-sm text-gray-700 leading-relaxed">
-                    Letar du efter en{" "}
-                    <Link
-                      href="/"
-                      className="font-semibold text-[#2B74FC] hover:underline"
-                    >
-                      takläggare i Stockholm
-                    </Link>
-                    {" "}med verksamhet i {ort.name}? Läs hur ett{" "}
-                    <Link
-                      href="/tjanster/taklaggning"
-                      className="font-semibold text-[#2B74FC] hover:underline"
-                    >
-                      takbyte
-                    </Link>
-                    {" "}går till steg för steg, eller ta{" "}
-                    <Link
-                      href="/basta-taklaggare-stockholm"
-                      className="font-semibold text-[#2B74FC] hover:underline"
-                    >
-                      köpguiden
-                    </Link>
-                    : sju kriterier att gå igenom, fem saker att vara extra noga med och tio frågor som är bra att ställa innan du skriver kontrakt.
-                  </p>
-                </div>
-
-                {/* Prisexempel */}
-                <div className="p-6 rounded-2xl border border-gray-100 bg-[#F8F9FB]">
-                  <div
-                    className="text-xs font-semibold uppercase tracking-[0.15em] mb-2"
-                    style={{ color: "var(--color-primary)" }}
-                  >
-                    Riktpris, {ort.name}
-                  </div>
-                  <div
-                    className="text-2xl font-extrabold mb-1"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
-                    Från ca 1 200 kr/m²
-                  </div>
-                  <div className="text-sm text-gray-500">
-                    Riktpris efter 30 % ROT-avdrag. Du får ett bindande fast
-                    pris efter kostnadsfri takkontroll.
-                  </div>
-                </div>
               </div>
 
-              <aside className="lg:sticky lg:top-28 h-fit">
-                <LeadForm variant="section" />
-                <div className="mt-4">
-                  <FormPromise variant="checklist" />
+              {/* Bilden med riktpriset som en marinblå panel ovanpå nederkanten. */}
+              <div className="fram relative lg:sticky lg:top-28">
+                <span
+                  className="absolute -top-4 -right-4 lg:-top-6 lg:-right-6 h-1/2 w-2/3 rounded-panel bg-sand"
+                  aria-hidden="true"
+                />
+                <div className="group relative aspect-[4/3] lg:aspect-[4/5] rounded-panel overflow-hidden bg-navy">
+                  <Image
+                    src="/images/hero-dannemora.jpg"
+                    alt="Vit trävilla med nylagt rött tegeltak"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className="object-cover transition-transform duration-700 ease-sands group-hover:scale-[1.04]"
+                  />
                 </div>
-              </aside>
+                <div className="pa-morkt relative -mt-16 lg:-mt-28 mx-4 lg:mx-7 rounded-panel bg-navy text-white p-7 lg:p-9 shadow-overlay">
+                  <Etikett ljus className="mb-3">
+                    Riktpris, {ort.name}
+                  </Etikett>
+                  <p className="font-extrabold tracking-[-0.04em] leading-none text-[40px] lg:text-[52px] tabular-nums">
+                    <span className="block type-body-sm font-medium tracking-normal text-white/75 mb-2">Från ca</span>
+                    {MATERIAL.betong.prisM2.toLocaleString("sv-SE")} <span className="text-sand">kr/m²</span>
+                  </p>
+                  <p className="type-body-sm text-white/75 mt-4">{RIKTPRIS_NOT}</p>
+                </div>
+              </div>
             </div>
+          </div>
+        </section>
+
+        {/* ── STADSDELAR ──────────────────────────
+            Stadsdelarna renderas som eget innehåll när texter finns.
+            Tidigare låg de bara som en kommaseparerad rad, vilket inte
+            fångade svansen ("takfirma tumba", "tak djursholm"). */}
+        <section className="luft bg-cream">
+          <div className="ram">
+            {ort.stadsdelsTexter?.length ? (
+              <>
+                <h3 className="fram type-h2 text-ink max-w-3xl mb-8 lg:mb-12">
+                  Takarbeten i {ort.name}s olika delar
+                </h3>
+                <div className="fram grid sm:grid-cols-2 gap-4 lg:gap-6">
+                  {ort.stadsdelsTexter.map((d, i) => (
+                    <div
+                      key={d.namn}
+                      className="group relative overflow-hidden rounded-panel bg-white border border-cream-strong p-7 lg:p-9 transition-[transform,box-shadow] duration-300 ease-sands hover:-translate-y-1.5 hover:shadow-float"
+                    >
+                      <span
+                        className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-sand transition-transform duration-500 ease-sands group-hover:scale-x-100"
+                        aria-hidden="true"
+                      />
+                      <div className="flex items-baseline justify-between gap-4">
+                        <h4 className="type-h3 text-ink">{d.namn}</h4>
+                        <span
+                          className="type-eyebrow tabular-nums text-subtle transition-colors duration-300 group-hover:text-sand"
+                          aria-hidden="true"
+                        >
+                          0{i + 1}
+                        </span>
+                      </div>
+                      <p className="type-body text-body mt-3">{d.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : ort.stadsdelar ? (
+              <div className="fram max-w-3xl">
+                <h3 className="type-h2 text-ink mb-6">Stadsdelar & orter vi täcker</h3>
+                <p className="type-body-lg text-muted">
+                  Vi lägger tak i hela {ort.name}, bland annat i{" "}
+                  {ort.stadsdelar}.
+                </p>
+              </div>
+            ) : null}
+
+            <p
+              className={`fram type-body text-body max-w-3xl ${
+                ort.stadsdelsTexter?.length || ort.stadsdelar
+                  ? "mt-10 lg:mt-14 pt-8 border-t border-cream-strong"
+                  : ""
+              }`}
+            >
+              Letar du efter en{" "}
+              <Link href="/" className={lank}>
+                takläggare i Stockholm
+              </Link>
+              {" "}med verksamhet i {ort.name}? Läs hur ett{" "}
+              <Link href="/tjanster/taklaggning" className={lank}>
+                takbyte
+              </Link>
+              {" "}går till steg för steg, eller ta{" "}
+              <Link href="/basta-taklaggare-stockholm" className={lank}>
+                köpguiden
+              </Link>
+              : sju kriterier att gå igenom, fem saker att vara extra noga med och tio frågor som är bra att ställa innan du skriver kontrakt.
+            </p>
           </div>
         </section>
 
         {/* ── PROCESS ───────────────────────────── */}
-        <section
-          className="py-20 lg:py-24 border-t border-gray-100"
-          style={{ backgroundColor: "#F8F9FB" }}
-        >
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2
-              className="text-[30px] lg:text-[42px] font-extrabold tracking-[-0.02em] mb-10 text-center"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Så går det till
-            </h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
-              {[
-                {
-                  num: "01",
-                  title: "Hembesök",
-                  text: `Kostnadsfritt hembesök i ${ort.name}`,
-                },
-                {
-                  num: "02",
-                  title: "Fast offert",
-                  text: "Fast pris utan förbindelser",
-                },
-                {
-                  num: "03",
-                  title: "Utförande",
-                  text: "Arbetet utförs effektivt och noggrant",
-                },
-                {
-                  num: "04",
-                  title: "Takkontroll",
-                  text: "Vi besiktigar tillsammans med dig",
-                },
-              ].map((p) => (
-                <div key={p.num}>
-                  <div
-                    className="text-3xl font-extrabold mb-3"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-primary)",
-                    }}
-                  >
-                    {p.num}
-                  </div>
-                  <div
-                    className="text-base font-bold mb-1"
-                    style={{ color: "var(--color-dark)" }}
-                  >
-                    {p.title}
-                  </div>
-                  <div className="text-sm text-gray-500">{p.text}</div>
-                </div>
-              ))}
-            </div>
+        <section className="pa-morkt relative overflow-hidden luft bg-navy text-white">
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: "radial-gradient(50% 70% at 100% 0%, rgba(43,116,252,0.3), transparent 65%)" }}
+            aria-hidden="true"
+          />
+          <div className="relative ram">
+            <SectionHeader className="fram mb-8 lg:mb-12" ljus rubrik="Så går det till" />
+            <Stegkort
+              className="fram"
+              ljus
+              kolumner={4}
+              steg={[
+                { rubrik: "Hembesök", text: `Kostnadsfritt hembesök i ${ort.name}` },
+                { rubrik: "Fast offert", text: "Fast pris utan förbindelser" },
+                { rubrik: "Utförande", text: "Arbetet utförs effektivt och noggrant" },
+                { rubrik: "Takkontroll", text: "Vi besiktigar tillsammans med dig" },
+              ]}
+            />
           </div>
         </section>
 
         {/* ── TAKTEST-CTA ──────────────────────── */}
-        <section className="py-10 lg:py-14 bg-white border-t border-gray-100">
-          <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="bg-white pt-16 lg:pt-24">
+          <div className="ram">
             <TaktestInlineCta
+              className="fram"
               heading={`Osäker på ditt tak i ${ort.name}?`}
               text="Gör vårt kostnadsfria taktest på en minut, så får du en personlig bedömning av takets skick, innan du bokar en takkontroll."
             />
@@ -435,74 +394,41 @@ export default async function OmradesPage({
           }
           limit={6}
         />
+        {/* Utan projekt behöver taktestpanelen egen luft nedåt. */}
+        {visadeProjekt.length === 0 && <div className="h-16 lg:h-24" aria-hidden="true" />}
 
         {/* ── GRANNAR ───────────────────────────── */}
-        {ort.grannar.length > 0 && (
-          <section className="py-16 bg-white border-t border-gray-100">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-              <h2
-                className="text-lg font-bold mb-5"
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  color: "var(--color-dark)",
-                }}
-              >
-                Takläggare i närliggande kommuner
-              </h2>
-              <div className="flex flex-wrap gap-3">
-                {ort.grannar.map((g) => (
-                  <Link
-                    key={g.slug}
-                    href={`/omraden/${g.slug}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-sm font-medium hover:border-[#2B74FC] hover:text-[#2B74FC] transition-colors"
-                    style={{ color: "var(--color-dark)" }}
-                  >
-                    <MapPin
-                      size={12}
-                      style={{ color: "var(--color-primary)" }}
-                    />
-                    {g.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
+        <Grannar grannar={ort.grannar} />
 
-        {/* ── BOTTOM CTA ────────────────────────── */}
-        <section className="py-20 lg:py-28 border-t border-gray-100">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2
-              className="text-[26px] lg:text-[36px] font-extrabold tracking-[-0.02em] mb-4"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Boka takkontroll i {ort.name}
-            </h2>
-            <p className="text-gray-600 mb-8">
+        {/* ── AVSLUTNING ────────────────────────── */}
+        <AvslutCta
+          bild="/images/hero-priser.jpg"
+          etikett={ort.name}
+          rubrik={<>Boka takkontroll i {ort.name}</>}
+          ingress={
+            <>
               Vi inspekterar ditt tak kostnadsfritt och ger dig ett fast pris
               utan förbindelser.
-            </p>
-            <div className="flex flex-col items-center gap-4">
-              <Link
-                href="/offert"
-                className="inline-flex items-center gap-2 px-9 py-[18px] rounded-full font-semibold text-white text-base transition-all hover:scale-[1.02]"
-                style={{ backgroundColor: "var(--color-primary)" }}
-              >
-                Boka kostnadsfri takkontroll <ArrowRight size={14} />
-              </Link>
               <a
                 href="tel:08283888"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-[#2B74FC] transition-colors"
+                className="block mt-5 type-body font-bold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
               >
-                <Phone size={13} />
                 Eller ring 08-28 38 88
               </a>
-            </div>
-          </div>
-        </section>
+            </>
+          }
+        >
+          <LeadForm
+            mork
+            variant="section"
+            formId="omrade_hero"
+            fields="minimal"
+            contact="phone-or-email"
+            showMessage
+            hideHeader
+            ctaText="Få mitt prisförslag"
+          />
+        </AvslutCta>
       </main>
       <Footer />
     </>
