@@ -7,7 +7,7 @@ Sidan `/tack` har inte besökts och ingen spårning laddades under genomgången.
 ## Sammanfattning
 
 1. **Sajten har ett konverteringsproblem på ett ställe, inte överallt.** Startsidan och organisk trafik konverterar bra (3,4 % respektive 5,4 %). `/priser` på mobil, som är sajtens största ingång, konverterar 0,3 %.
-2. **Flödena fungerar, överlämningen till kontakt gör det inte.** 76 % av dem som börjar prisflödet går hela vägen till sitt pris. Av dem som ser priset lämnar ungefär 4 % sina uppgifter. Formuläret ligger mer än en skärm under priset på mobil.
+2. **Flödena fungerar, överlämningen till kontakt gör det inte.** 76 % av dem som börjar prisflödet går hela vägen till sitt pris. Av dem som ser priset lämnar ungefär 4 % sina uppgifter. På mobil ligger skicka-knappen under skärmkanten när priset visas.
 3. **Utseendet spretar för att det saknas byggstenar, inte för att designen är fel.** 43 handskrivna primärknappar, 32 olika textstorlekar, 13 radier och 17 skuggor. Grunden (blått, svart, Manrope i rubriker, egna bilder) håller.
 4. **Sidorna är för långa på mobil.** Startsidan är 25 skärmar, takläggningssidan 29, köpguiden 34.
 
@@ -92,11 +92,11 @@ Mobil betald sök är nästan hälften av all trafik och konverterar sämst. Det
 
 ### 3.1 Konvertering
 
-**K1. Priset visas, sedan tappas besökaren.** På `/priser` i mobilen står prisspannet överst i resultatsteget. Därefter kommer rubrik, förklaring, tre punkter och tidsplansval innan formuläret. Telefonfältet börjar 990 px ner och knappen ligger 1 137 px ner på en skärm som är 667 px hög. Besökaren har fått svar på sin fråga och behöver skrolla nästan två skärmar för att göra det vi vill. Det här är sajtens största läcka: 196 personer såg sitt pris, ungefär 7 hörde av sig.
+**K1. Priset visas, sedan tappas besökaren.** På `/priser` i mobilen skrollar flödet till resultatet så att prisspannet står överst. Därefter kommer rubrik, förklaring, tre punkter och tidsplansval innan formuläret. Telefonfältet hamnar precis i skärmens nederkant och knappen ungefär 140 px under den på en 667 px hög skärm. Besökaren har fått svar på sin fråga, och det vi vill att de ska göra syns inte utan skroll. Det här är sajtens största läcka: 196 personer såg sitt pris, ungefär 7 hörde av sig.
 
 **K2. Tre av fyra på `/lp` rör aldrig frågeflödet.** 577 såg sidan, 142 svarade på första frågan. Flödet syns direkt på mobil, så orsaken är inte att det göms. Troligare är att sökordet och sidans löfte inte möts, eller att besökaren vill se pris eller bevis först. Det går inte att avgöra ur datan, det behöver testas.
 
-**K3. Kontaktsteget på `/lp` har fyra fält och knappen under skärmkanten.** Namn, telefon, e-post och adress, följt av ett kundcitat och sedan knappen 861 px ner. 18 % av dem som ser steget skickar.
+**K3. Kontaktsteget på `/lp` har fyra fält.** Namn, telefon, e-post och adress. Knappen syns utan skroll (flödestestet vakar över det), men 18 % av dem som ser steget skickar.
 
 **K4. Den fasta mobilknappen används knappt.** 18 klick på 90 dagar. Den leder till `/offert` och tappar därmed sammanhanget från sidan besökaren läste.
 
@@ -178,7 +178,7 @@ Tas före sidorna eftersom det är här pengarna försvinner. Varje punkt släpp
 | Ändring | Löser | Mäts på | Baslinje |
 | --- | --- | --- | --- |
 | Resultatsteget i `Offertflode`: pris och kontakt i samma skärm på mobil. Tidsplansvalet flyttas till efter sändning eller under knappen. | K1 | Andel av `offert_result` som ger `form_start` och `offert_submit` | ungefär 4 % |
-| Kontaktsteget i `LpQuiz`: knappen synlig utan skroll, citatet under knappen. | K3 | `lp_submit` / `lp_form_view` | 18 % |
+| Kontaktsteget i `LpQuiz`: lugnare fält och tydligare löfte, samma fält som i dag. | K3 | `lp_submit` / `lp_form_view` | 18 % |
 | `/lp`: bevis (betyg, antal tak, garanti) ovanför eller i frågekortet på mobil. | K2 | `lp_answer` / `lp_view` | 25 % |
 | `MobileCTA` pekar på sidans eget formulär när det finns ett, annars `/offert`. | K4 | `sticky_cta_click` per 1 000 sessioner | 5 |
 
