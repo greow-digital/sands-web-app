@@ -15,9 +15,24 @@ import { ButtonLink } from "@/components/ui/Button";
 
   fran=startsida gör att leaden behåller formId home_hero, så att källan
   i Sheets och GA4 är densamma som när hela flödet låg i heron.
+
+  Undersidor (fas A, dec 2026): tjänste- och områdessidor har samma start
+  i sin hero, med ett förvalt ärende per sida. fran=tjanst ger formId
+  tjanst_hero och fran=omrade ger omrade_hero, samma som formulären som
+  låg i deras hero tidigare (lib/lead-source.ts). sida bär sidans adress,
+  så att leaden visar vilken tjänst eller ort den kom från.
 */
 
 type Arende = "byta" | "lagga-om" | "lackage" | "annat";
+
+/** Var starten ligger. Styr formId och källa när flödet skickas på /offert. */
+export type OffertStartFran = "startsida" | "tjanst" | "omrade";
+
+const FORM_ID: Record<OffertStartFran, string> = {
+  startsida: "home_hero",
+  tjanst: "tjanst_hero",
+  omrade: "omrade_hero",
+};
 
 const ARENDEN: { value: Arende; label: string; sub: string }[] = [
   { value: "byta", label: "Byta tak", sub: "Nytt tak med nya pannor" },
@@ -28,16 +43,30 @@ const ARENDEN: { value: Arende; label: string; sub: string }[] = [
 
 type GtagFn = (event: string, name: string, params: object) => void;
 
-export default function OffertStart() {
-  const [markerat, setMarkerat] = useState<Arende>("byta");
+export default function OffertStart({
+  fran = "startsida",
+  sida,
+  forval = "byta",
+}: {
+  fran?: OffertStartFran;
+  /** Sidans adress, t.ex. /tjanster/betongtak. Bara för tjanst och omrade. */
+  sida?: string;
+  /** Det ärende som är förvalt. Byta tak om inget annat passar sidan bättre. */
+  forval?: Arende;
+} = {}) {
+  const [markerat, setMarkerat] = useState<Arende>(forval);
+  const formId = FORM_ID[fran];
+  const href = `/offert?arende=${markerat}&fran=${fran}${
+    sida && fran !== "startsida" ? `&sida=${encodeURIComponent(sida)}` : ""
+  }`;
 
   // Samma händelse som flödet skickar när ärendet väljs.
   function sparaVal() {
     if (typeof window === "undefined" || !("gtag" in window)) return;
     (window as unknown as { gtag: GtagFn }).gtag("event", "lp_answer", {
       event_category: "engagement",
-      event_label: "startsida",
-      form_id: "home_hero",
+      event_label: fran === "startsida" ? "startsida" : (sida ?? fran),
+      form_id: formId,
       question: "arende",
       answer: markerat,
     });
@@ -82,7 +111,7 @@ export default function OffertStart() {
       </div>
       <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
         <ButtonLink
-          href={`/offert?arende=${markerat}&fran=startsida`}
+          href={href}
           size="lg"
           onClick={sparaVal}
           className="w-full sm:w-auto"

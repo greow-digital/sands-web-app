@@ -94,7 +94,7 @@ const I_OFFERTEN = [
 type GtagFn = (event: string, name: string, params: object) => void;
 
 /** Var flödet ligger. Styr formId, källan i spårningen och meddelandet. */
-export type Plats = "lp" | "startsida" | "offert";
+export type Plats = "lp" | "startsida" | "offert" | "tjanst" | "omrade";
 
 // scrollMt: startsidan har en fast meny på 64/80 px som kortet annars
 // hamnar under när det flyttas upp. /lp saknar meny.
@@ -114,6 +114,20 @@ const PLATSER: Record<Plats, { formId: string; etikett: string; fran: string; sc
     fran: "Från offertsidan",
     scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
   },
+  // Offertstarten i heron på tjänste- och områdessidor (fas A, dec 2026).
+  // Samma formId som formulären som låg i deras hero tidigare.
+  tjanst: {
+    formId: "tjanst_hero",
+    etikett: "tjanstesida",
+    fran: "Från tjänstesidan",
+    scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
+  },
+  omrade: {
+    formId: "omrade_hero",
+    etikett: "omradessida",
+    fran: "Från områdessidan",
+    scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
+  },
 };
 
 export default function LpQuiz({
@@ -121,16 +135,20 @@ export default function LpQuiz({
   forval,
   fortroende,
   plats = "lp",
+  sida,
   tema = "ljus",
 }: {
   sokord?: string;
   forval?: Arende;
   fortroende?: Fortroende;
   plats?: Plats;
+  /** Sidan där offertstarten låg, t.ex. /omraden/bromma. Följer med i meddelandet. */
+  sida?: string;
   /** "mork": glasrutor direkt på en mörk yta (/offert). "ljus": vitt kort (/lp). */
   tema?: "ljus" | "mork";
 }) {
-  const { formId, etikett, fran, scrollMt } = PLATSER[plats];
+  const { formId, etikett, scrollMt } = PLATSER[plats];
+  const fran = sida ? `${PLATSER[plats].fran} ${sida}` : PLATSER[plats].fran;
   const [arende, setArende] = useState<Arende | undefined>(forval);
   const [taktyp, setTaktyp] = useState<string>();
   const [storlek, setStorlek] = useState<string>();
@@ -629,6 +647,7 @@ export default function LpQuiz({
             stapla
             flat
             mork={mork}
+            kompakt={!mork}
             hideHeader
             // Fritext på alla vägar, inte bara läckage (beslut 19 okt 2026):
             // många leads vill skriva något själva, och svaren från flödet

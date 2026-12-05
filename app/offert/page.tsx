@@ -54,7 +54,9 @@ const ARENDEN: Arende[] = ["byta", "lagga-om", "lackage", "annat"];
   uttryck som startsidan: frågorna som glasrutor på marinblått, formuläret
   som sista steg. Startsidans hero ställer första frågan och skickar hit
   med ?arende=…&fran=startsida, så att flödet börjar på steg två och
-  leaden behåller formId home_hero. Den som kommer direkt (menyn,
+  leaden behåller formId home_hero. Tjänste- och områdessidornas
+  offertstart skickar fran=tjanst eller fran=omrade och sida=<adress>,
+  som ger tjanst_hero och omrade_hero. Den som kommer direkt (menyn,
   annonser, länkar) börjar på steg ett och får formId offert, samma som
   sidans tidigare formulär.
 
@@ -68,7 +70,16 @@ export default async function OffertPage({
 }) {
   const sp = await searchParams;
   const forval = ARENDEN.find((a) => a === sp.arende);
-  const plats: Plats = sp.fran === "startsida" ? "startsida" : "offert";
+  const plats: Plats =
+    sp.fran === "startsida" || sp.fran === "tjanst" || sp.fran === "omrade" ? sp.fran : "offert";
+  // Sidan offertstarten låg på (tjänste- och områdessidor). Bara en adress
+  // av rätt form följer med i meddelandet.
+  const sida =
+    (plats === "tjanst" || plats === "omrade") &&
+    typeof sp.sida === "string" &&
+    /^\/(tjanster|omraden)\/[a-z0-9-]+$/.test(sp.sida)
+      ? sp.sida
+      : undefined;
 
   return (
     <>
@@ -113,7 +124,7 @@ export default async function OffertPage({
             <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-10 lg:gap-20 items-start">
               <div className="min-w-0">
                 <div id="formular">
-                  <LpQuiz plats={plats} tema="mork" forval={forval} />
+                  <LpQuiz plats={plats} sida={sida} tema="mork" forval={forval} />
                 </div>
               </div>
 

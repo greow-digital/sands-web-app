@@ -12,12 +12,11 @@ import TaktestCta from "@/components/TaktestCta";
 import HeroCtaTracker from "@/components/HeroCtaTracker";
 import LeadForm from "@/components/LeadForm";
 import OffertStart from "@/components/OffertStart";
+import Omdomeskort, { Plattformslogga } from "@/components/Omdomeskort";
 import { Bock, Fragor, Stjarnor } from "@/components/Byggblock";
 import {
   AVG_RATING,
   PLATFORM_STATS,
-  SOURCE_META,
-  type ReviewSource,
   TOTAL_REVIEWS,
   startsidaTestimonials,
 } from "@/lib/testimonials";
@@ -185,31 +184,6 @@ function Etikett({ children, ljus = false }: { children: React.ReactNode; ljus?:
       <span className="h-2 w-2 rounded-full bg-tegel" aria-hidden="true" />
       {children}
     </p>
-  );
-}
-
-// Plattformens egen logga i stället för en färgad punkt. BraByggare och
-// Offerta har runda märken och får namnet utskrivet bredvid; Servicefinders
-// logga är ett ordmärke och står för sig själv.
-const LOGGOR: Record<ReviewSource, { src: string; w: number; h: number; ordmarke?: boolean }> = {
-  brabyggare: { src: "/images/brabyggare-seal.png", w: 102, h: 102 },
-  offerta: { src: "/images/kundfavorit-2025.png", w: 400, h: 420 },
-  servicefinder: { src: "/images/servicefinder-ordmarke.png", w: 727, h: 110, ordmarke: true },
-};
-
-function Plattformslogga({ source, liten = false }: { source: ReviewSource; liten?: boolean }) {
-  const l = LOGGOR[source];
-  const namn = SOURCE_META[source].label;
-  if (l.ordmarke) {
-    return (
-      <Image src={l.src} alt={namn} width={l.w} height={l.h} className={liten ? "h-[15px] w-auto" : "h-[19px] w-auto"} />
-    );
-  }
-  return (
-    <span className="inline-flex items-center gap-2.5">
-      <Image src={l.src} alt="" width={l.w} height={l.h} className={liten ? "h-7 w-auto" : "h-9 w-auto"} />
-      <span className={liten ? "type-caption font-semibold text-muted" : ""}>{namn}</span>
-    </span>
   );
 }
 
@@ -388,31 +362,11 @@ export default async function Home() {
               <div className="fram -mx-4 sm:-mx-6 lg:mx-0 lg:-mr-[max(2rem,calc((100vw-1320px)/2+2rem))] min-w-0" data-nosnippet>
                 <Svep etikett="Omdömen">
                   {startsidaTestimonials.map((o) => (
-                    <figure
+                    <Omdomeskort
                       key={`${o.name}-${o.datumISO}`}
-                      className="group snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-[400px] rounded-panel bg-white p-7 lg:p-9 flex flex-col border border-cream-strong transition-[transform,box-shadow] duration-300 ease-sands hover:-translate-y-1.5 hover:shadow-float"
-                    >
-                      <span className="block text-[72px] leading-[0.6] font-extrabold text-tegel h-8" aria-hidden="true">
-                        &rdquo;
-                      </span>
-                      <blockquote className="type-body-lg text-ink mt-5 flex-1">
-                        {o.text}
-                      </blockquote>
-                      <figcaption className="mt-7 pt-5 border-t border-line flex items-end justify-between gap-3">
-                        <span>
-                          <span className="block type-h5 text-ink">{o.name}</span>
-                          <span className="block type-caption text-subtle mt-0.5">
-                            {[o.tjanst, o.ort].filter(Boolean).join(" · ")}
-                          </span>
-                        </span>
-                        <span className="text-right">
-                          <Stjarnor storlek={13} />
-                          <span className="mt-2 flex justify-end">
-                            <Plattformslogga source={o.source} liten />
-                          </span>
-                        </span>
-                      </figcaption>
-                    </figure>
+                      omdome={o}
+                      className="snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-[400px]"
+                    />
                   ))}
                 </Svep>
               </div>

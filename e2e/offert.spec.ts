@@ -39,4 +39,24 @@ test.describe("Offertsidan /offert", () => {
     await flode.getByRole("button", { name: "Ändra" }).click();
     await expect(flode.getByText("Vad behöver du hjälp med?")).toBeVisible();
   });
+
+  // Offertstarten i heron på tjänste- och områdessidor (fas A, dec 2026).
+  test("offertstart från en områdessida ger omrade_hero och sidans adress", async ({ page }) => {
+    const leads = await forbered(page);
+    await page.goto("/offert?arende=lackage&fran=omrade&sida=%2Fomraden%2Fbromma");
+    const flode = page.locator("#formular");
+    await expect(flode.getByText("Steg 2 av 2")).toBeVisible();
+    await skicka(page, flode, "Få kostnadsfri offert");
+    expect(leads[0]).toMatchObject({ formId: "omrade_hero" });
+    expect(leads[0].message).toContain("Från områdessidan /omraden/bromma: läckage eller skada");
+  });
+
+  test("offertstart från en tjänstesida ger tjanst_hero, och en främmande adress följer inte med", async ({ page }) => {
+    const leads = await forbered(page);
+    await page.goto("/offert?arende=lackage&fran=tjanst&sida=https%3A%2F%2Fexempel.se");
+    const flode = page.locator("#formular");
+    await skicka(page, flode, "Få kostnadsfri offert");
+    expect(leads[0]).toMatchObject({ formId: "tjanst_hero" });
+    expect(leads[0].message).toContain("Från tjänstesidan: läckage eller skada");
+  });
 });

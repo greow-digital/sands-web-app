@@ -1,4 +1,5 @@
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Etikett from "@/components/ui/Etikett";
 
 interface SourcesFooterProps {
   /** Vilka källor som faktiskt refereras på sidan. Default = alla. */
@@ -28,46 +29,51 @@ const SOURCES = {
   },
 } as const;
 
+// Källorna längst ned på sidan (dec 2026): krämvit yta, etikett och
+// länkarna i två spalter med en liten pil som visar att de leder bort.
 export default function SourcesFooter({
   show = ["rot", "bygglov", "taksakerhet", "monier"],
 }: SourcesFooterProps) {
   return (
-    <section className="py-12 lg:py-14 border-t border-gray-100 bg-gray-50/60">
-      <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8">
-        <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-gray-500 mb-3">
-          Källor och gällande regler
-        </h3>
-        <p className="text-xs text-gray-500 leading-relaxed mb-4 max-w-prose">
-          Innehållet på denna sida är baserat på officiella källor och senast
-          uppdaterat 2026. Reglerna kan ändras, så hör gärna av dig om du vill
-          ha aktuell info inför ditt projekt.
-        </p>
-        <ul className="grid sm:grid-cols-2 gap-3">
-          {show.map((key) => {
-            const src = SOURCES[key];
-            return (
-              <li key={key}>
-                <a
-                  href={src.url}
-                  target="_blank"
-                  rel="nofollow noopener"
-                  className="group flex items-start gap-2 text-xs"
-                >
-                  <ExternalLink
-                    size={12}
-                    className="shrink-0 mt-0.5 text-gray-400 group-hover:text-[#2B74FC]"
-                  />
-                  <span>
-                    <span className="block font-semibold text-gray-700 group-hover:text-[#2B74FC]">
-                      {src.label}
+    <section className="py-14 lg:py-20 bg-cream border-t border-cream-strong">
+      <div className="ram">
+        <div className="grid lg:grid-cols-[minmax(0,420px)_1fr] gap-6 lg:gap-20">
+          <div>
+            <Etikett className="mb-3">Källor och gällande regler</Etikett>
+            <p className="type-body-sm text-muted max-w-prose">
+              Innehållet på denna sida är baserat på officiella källor och senast
+              uppdaterat 2026. Reglerna kan ändras, så hör gärna av dig om du vill
+              ha aktuell info inför ditt projekt.
+            </p>
+          </div>
+          <ul className="grid sm:grid-cols-2 border-t border-cream-strong">
+            {show.map((key) => {
+              const src = SOURCES[key];
+              return (
+                <li key={key} className="border-b border-cream-strong">
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="nofollow noopener"
+                    className="group flex items-start justify-between gap-4 py-4 sm:pr-6"
+                  >
+                    <span>
+                      <span className="block type-label text-ink group-hover:text-action transition-colors">
+                        {src.label}
+                      </span>
+                      <span className="block type-caption text-subtle mt-0.5">{src.name}</span>
                     </span>
-                    <span className="block text-gray-500">{src.name}</span>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+                    <ArrowUpRight
+                      size={16}
+                      aria-hidden="true"
+                      className="shrink-0 mt-0.5 text-subtle transition-[color,transform] duration-200 ease-sands group-hover:text-action group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

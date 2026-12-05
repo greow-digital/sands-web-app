@@ -6,7 +6,7 @@ import {
   type UseFormRegisterReturn,
 } from "react-hook-form";
 import { useId, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { leadSourceFor } from "@/lib/lead-source";
 import { telefonFel } from "@/lib/telefon";
 
@@ -62,6 +62,11 @@ interface LeadFormProps {
    */
   mork?: boolean;
   /**
+   * Lägre fält och knapp. Används av frågeflödet på /lp, där knappen i
+   * kontaktsteget ska synas utan skroll på 375×667. Görs om i fas C.
+   */
+  kompakt?: boolean;
+  /**
    * Telefon och e-post på var sin rad under sm. Två kolumner på en
    * mobilskärm klipper exempeltexten i telefonfältet.
    */
@@ -103,6 +108,7 @@ export default function LeadForm({
   contact = "phone",
   flat = false,
   mork = false,
+  kompakt = false,
   showMessage = false,
   stapla = false,
   extraPayload,
@@ -300,22 +306,25 @@ export default function LeadForm({
 
   if (submitted) {
     return (
-      <div className="bg-white rounded-panel shadow-float border border-line p-8 text-center">
-        <div
-          className="text-4xl mb-3"
-          style={{ color: "var(--color-primary)" }}
+      <div
+        className={`rounded-panel p-8 text-center ${
+          mork
+            ? "border border-white/15 bg-white/[0.07] backdrop-blur-md text-white"
+            : "bg-white shadow-float border border-cream-strong"
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-action text-white"
         >
-          ✓
-        </div>
-        <h3
-          className="text-xl font-bold mb-2"
-          style={{ fontFamily: "var(--font-heading)" }}
-        >
+          <Check size={24} strokeWidth={3} />
+        </span>
+        <h3 className={`type-h4 mb-2 ${mork ? "text-white" : "text-ink"}`}>
           Tack! Vi återkommer inom 24h.
         </h3>
-        <p className="text-gray-600 text-sm">
+        <p className={`type-body-sm ${mork ? "text-white/80" : "text-muted"}`}>
           Du kan även nå oss direkt på{" "}
-          <a href="tel:08283888" className="font-semibold text-[#2B74FC]">
+          <a href="tel:08283888" className={`font-semibold ${mork ? "text-brand-on-inverse" : "text-link"}`}>
             08-28 38 88
           </a>
         </p>
@@ -330,17 +339,17 @@ export default function LeadForm({
             ? "border-[#ff8a7a] bg-[#ff8a7a]/15"
             : "border-white/20 bg-white/10 hover:border-white/45 focus:border-white focus:bg-white/[0.16] focus:ring-2 focus:ring-white/25"
         }`
-      : `w-full h-12 px-4 rounded-field text-[15px] text-ink placeholder:text-subtle outline-none border transition-[border-color,box-shadow,background-color] duration-150 ${
+      : `w-full ${kompakt ? "h-12 rounded-field text-[15px]" : "h-14 rounded-option text-[16px]"} px-4 text-ink placeholder:text-subtle outline-none border transition-[border-color,box-shadow,background-color] duration-150 ${
           hasError
             ? "border-danger bg-danger-soft"
             : "border-line-strong bg-white hover:border-control focus:border-action focus:ring-2 focus:ring-blue-200"
         }`;
   const textCls = mork
     ? "w-full px-4 py-3 rounded-option text-[16px] text-white placeholder:text-white/45 outline-none border border-white/20 bg-white/10 backdrop-blur-md hover:border-white/45 focus:border-white focus:bg-white/[0.16] focus:ring-2 focus:ring-white/25 transition-[border-color,box-shadow,background-color] duration-150 resize-none"
-    : "w-full px-4 py-3 rounded-field text-[15px] text-ink placeholder:text-subtle outline-none border border-line-strong bg-white hover:border-control focus:border-action focus:ring-2 focus:ring-blue-200 transition-[border-color,box-shadow] duration-150 resize-none";
-  const labelCls = mork
-    ? "block text-[14px] leading-5 font-semibold mb-1.5"
-    : "block text-[13px] leading-4 font-semibold mb-1";
+    : "w-full px-4 py-3.5 rounded-option text-[16px] text-ink placeholder:text-subtle outline-none border border-line-strong bg-white hover:border-control focus:border-action focus:ring-2 focus:ring-blue-200 transition-[border-color,box-shadow] duration-150 resize-none";
+  const labelCls = kompakt
+    ? "block text-[13px] leading-4 font-semibold mb-1"
+    : "block text-[14px] leading-5 font-semibold mb-1.5";
   const labelStyle = {
     color: mork ? "#fff" : "var(--color-ink)",
   };
@@ -352,28 +361,27 @@ export default function LeadForm({
       className={
         flat
           ? ""
-          : `bg-white rounded-panel shadow-float border border-line ${
-              variant === "hero" ? "p-7 lg:p-9" : "p-5 sm:p-7 lg:p-8"
-            }`
+          : `rounded-panel ${
+              mork
+                ? "border border-white/15 bg-white/[0.07] backdrop-blur-md"
+                : "bg-white shadow-float border border-cream-strong"
+            } ${variant === "hero" ? "p-7 lg:p-9" : "p-6 sm:p-8 lg:p-10"}`
       }
     >
       {hideHeader !== true && (
         <div className={hideHeader === "mobile" ? "hidden lg:block mb-6" : "mb-6"}>
-          <p
-            className="type-eyebrow text-action mb-2"
-          >
+          <p className={`type-eyebrow flex items-center gap-2.5 mb-3 ${mork ? "text-white/80" : "text-muted"}`}>
+            <span className="h-2 w-2 rounded-full bg-tegel" aria-hidden="true" />
             Kostnadsfri takkontroll
           </p>
-          <h2
-            className="type-h3 text-ink"
-          >
+          <h2 className={`type-h3 ${mork ? "text-white" : "text-ink"}`}>
             Få prisförslag på ditt tak
           </h2>
         </div>
       )}
 
       {confirmation && (
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-surface-muted px-3 py-1.5 text-xs font-medium text-muted">
+        <div className={`mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ${mork ? "bg-white/10 text-white/85" : "bg-cream text-muted"}`}>
           {confirmation}
         </div>
       )}
@@ -649,25 +657,23 @@ export default function LeadForm({
           className={
             mork
               ? "group/knapp w-full sm:w-auto h-14 pl-8 pr-2.5 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center justify-center gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70"
-              : "w-full h-12 rounded-full bg-action text-white font-bold text-base shadow-action transition-colors duration-150 hover:bg-action-hover active:scale-[0.99] disabled:opacity-70"
+              : `group/knapp w-full ${kompakt ? "h-12 pr-1.5 text-base" : "h-14 pr-2.5 text-[17px]"} pl-8 rounded-full bg-action text-white font-bold inline-flex items-center justify-between gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
           }
         >
           {isSubmitting
             ? "Skickar..."
             : ctaText || "Få prisförslag"}
           {/* Samma pilbricka som sajtens övriga huvudknappar. */}
-          {mork && (
-            <span
-              aria-hidden="true"
-              className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-action"
-            >
-              <ArrowRight size={17} className="transition-transform duration-300 ease-sands group-hover/knapp:translate-x-8" />
-              <ArrowRight
-                size={17}
-                className="absolute -translate-x-8 transition-transform duration-300 ease-sands group-hover/knapp:translate-x-0"
-              />
-            </span>
-          )}
+          <span
+            aria-hidden="true"
+            className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-action ${kompakt ? "h-9 w-9" : "h-10 w-10"}`}
+          >
+            <ArrowRight size={17} className="transition-transform duration-300 ease-sands group-hover/knapp:translate-x-8" />
+            <ArrowRight
+              size={17}
+              className="absolute -translate-x-8 transition-transform duration-300 ease-sands group-hover/knapp:translate-x-0"
+            />
+          </span>
         </button>
 
         {notBindingNote && (
