@@ -84,7 +84,7 @@ Betald trafik, 435 sessioner.
 - Frågeflödet behåller sitt läge på sidan (ingen meny, flödet direkt), men får glasrutorna och det mörka formulärsteget.
 - Kravet i `e2e/landningssida.spec.ts` att knappen i kontaktsteget syns utan skroll på 375×667 ska fortsätta gälla.
 
-Glasrutorna är beslutade (beslut 1). Här görs också ändringen av kontaktfälten (beslut 5).
+Glasrutorna är beslutade (beslut 1). Kontaktfälten är desamma som i dag: telefon och e-post krävs båda (beslut 5).
 
 ### Fas D. Tjänstesidorna
 
@@ -135,20 +135,7 @@ Glasrutorna är beslutade (beslut 1). Här görs också ändringen av kontaktfä
 2. **Offertstart i hero på tjänste- och områdessidor**, som på startsidan. Det korta formuläret ligger kvar i sidans avslutning.
 3. **Allt görs klart i förhandsvisningen först.** Ingenting släpps förrän fas A till H är godkända. Sedan går allt till produktion på en gång, i en PR mot `main`.
 4. **Flytten till /offert mäts.** Andelen som går från startsidans hero till /offert och sedan skickar följs de första fyra veckorna efter släpp. Blir den sämre än dagens 3,4 % på startsidan läggs flödet tillbaka i heron.
-5. **Fälten får ändras**, så länge leaden skickas korrekt och arket uppdateras. Fältnamn får bytas fritt.
-
-### Vad punkt 5 gäller i praktiken
-
-Frågeflödet (`LpQuiz`, på /lp och /offert) är det enda formuläret som kräver både telefon och e-post (beslut 27 okt 2026). Alla andra formulär på sajten nöjer sig med ett av dem. I auditen skickade 18 % av dem som såg kontaktsteget på /lp.
-
-Förslaget, som görs i fas C och inte tidigare:
-
-- Namn och telefon krävs, e-post blir valfri. Samma fält, samma payload till `/api/lead`, så arket får samma kolumner med e-post tom ibland. Övriga formulär skickar redan så.
-- Ingen tvåstegslösning där leaden skickas på telefonnumret och kompletteras efteråt. Den skulle kräva att arket kan uppdatera en befintlig rad, och den risken är inte värd det.
-- Flödestesterna får ett fall som skickar utan e-post och kontrollerar payloaden.
-- Efter släpp kontrolleras en riktig testlead i arket innan annonserna pekas dit.
-
-Det ändrar beslutet 27 okt, så Samuel bör känna till det innan fas C.
+5. **Telefon och e-post är obligatoriska i frågeflödet** (`LpQuiz` på /lp och /offert), som i dag. Det ändras inte. Etiketter och fältnamn får bytas, så länge leaden skickas korrekt och arket uppdateras.
 
 ## Det här ingår inte
 
