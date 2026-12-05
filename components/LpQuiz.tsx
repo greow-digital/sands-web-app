@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
-  ArrowRight,
   Calculator,
+  Check,
   CheckCircle,
   ChevronRight,
   ClipboardCheck,
@@ -15,6 +15,7 @@ import {
   Star,
 } from "lucide-react";
 import LeadForm from "@/components/LeadForm";
+import { Button } from "@/components/ui/Button";
 import type { MaterialKey } from "@/lib/material";
 
 /*
@@ -271,7 +272,13 @@ export default function LpQuiz({
   return (
     <div
       ref={ref}
-      className={`${scrollMt} rounded-panel bg-white shadow-overlay ring-1 ring-black/5 p-5 sm:p-7`}
+      className={
+        // Startsidans första steg ligger direkt på herobilden, som glasrutor.
+        // Från steg två är det ett vitt kort, eftersom formuläret behöver det.
+        kompakt && steg === 1
+          ? `${scrollMt} lg:max-w-[800px]`
+          : `${scrollMt} rounded-panel bg-white shadow-overlay ring-1 ring-black/5 p-5 sm:p-7 ${kompakt ? "lg:max-w-[640px]" : ""}`
+      }
     >
       {/* Progress och tillbaka. Startsidans kompakta första steg har
           ingen stapel: där är kortet en inbjudan, inte ett formulär. */}
@@ -301,23 +308,21 @@ export default function LpQuiz({
       </div>
       )}
 
-      {/* Startsidan (dec 2026): första frågan som fyra kompakta val och en
+      {/* Startsidan (dec 2026): första frågan som fyra glasrutor och en
           tydlig knapp, i stället för fyra höga rader utan knapp. Valet
-          markeras och knappen tar besökaren vidare, så kortet har en
-          uttalad handling. "Byta tak" är förvalt eftersom det är det
-          vanligaste ärendet. */}
+          markeras och knappen tar besökaren vidare. "Byta tak" är förvalt
+          och vitt, eftersom det är det vanligaste ärendet. */}
       {steg === 1 && kompakt && (
         <>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <p ref={rubrikRef} tabIndex={-1} className="type-h3 text-ink outline-none">
-              Få din kostnadsfria offert
-            </p>
-            <p className="type-caption text-muted">Tar en minut · svar inom 24 h</p>
-          </div>
-          <p id={`${formId}-fraga`} className="type-label text-ink mt-3 sm:mt-4 mb-2.5">
+          <p
+            ref={rubrikRef}
+            tabIndex={-1}
+            id={`${formId}-fraga`}
+            className="type-label text-white/85 outline-none mb-3"
+          >
             Vad behöver du hjälp med?
           </p>
-          <div role="group" aria-labelledby={`${formId}-fraga`} className="grid grid-cols-2 gap-2">
+          <div role="group" aria-labelledby={`${formId}-fraga`} className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
             {ARENDEN.map((a) => {
               const aktiv = markerat === a.value;
               return (
@@ -326,34 +331,35 @@ export default function LpQuiz({
                   type="button"
                   aria-pressed={aktiv}
                   onClick={() => setMarkerat(a.value)}
-                  className={`relative rounded-option border px-3 sm:px-3.5 py-3 text-left min-h-[52px] transition-[border-color,background-color,box-shadow,transform] duration-150 active:scale-[0.98] ${
+                  className={`relative flex flex-col justify-start rounded-card border px-4 py-3.5 sm:py-4 text-left transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
                     aktiv
-                      ? "border-navy bg-white ring-1 ring-navy shadow-raised"
-                      : "border-line-strong bg-white hover:border-control hover:shadow-raised"
+                      ? "border-white bg-white text-navy shadow-float"
+                      : "border-white/15 bg-white/10 text-white backdrop-blur-md hover:border-white/40 hover:bg-white/15"
                   }`}
                 >
-                  <span className="flex items-center gap-2 sm:gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className={`hidden sm:block h-4 w-4 shrink-0 rounded-full border transition-[border-width,border-color] duration-150 ${
-                        aktiv ? "border-[5px] border-navy" : "border-control"
-                      }`}
-                    />
-                    <span className="block font-bold text-[14px] sm:text-[15px] leading-5 text-ink">{a.label}</span>
+                  {/* Bocken visar vilket val som gäller, även utan färg. */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full transition-[background-color,border-color] duration-200 ${
+                      aktiv ? "bg-action text-white" : "border border-white/35 text-transparent"
+                    }`}
+                  >
+                    <Check size={12} strokeWidth={3.5} />
                   </span>
-                  <span className="hidden sm:block text-[13px] leading-[18px] text-muted mt-1 pl-[26px]">{a.sub}</span>
+                  <span className="block pr-6 font-bold text-[15px] leading-5">{a.label}</span>
+                  <span className={`hidden sm:block text-[13px] leading-[18px] mt-1.5 ${aktiv ? "text-muted" : "text-white/70"}`}>
+                    {a.sub}
+                  </span>
                 </button>
               );
             })}
           </div>
-          <button
-            type="button"
-            onClick={() => valjArende(markerat, 0)}
-            className="group/knapp mt-4 w-full h-14 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center justify-center gap-2.5 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99]"
-          >
-            Få kostnadsfri offert
-            <ArrowRight size={19} aria-hidden="true" className="transition-transform duration-200 ease-sands group-hover/knapp:translate-x-1" />
-          </button>
+          <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
+            <Button size="lg" pil onClick={() => valjArende(markerat, 0)} className="w-full sm:w-auto">
+              Få kostnadsfri offert
+            </Button>
+            <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 24 h</p>
+          </div>
         </>
       )}
 

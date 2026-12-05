@@ -313,7 +313,7 @@ export default async function Home() {
                   steg och en uttalad knapp (dec 2026). Leaden får formId
                   home_hero som tidigare, så källan i Sheets och GA4 är
                   densamma. */}
-              <div id="formular" className="scroll-mt-20 mt-5 lg:mt-8 lg:max-w-[640px]" data-hero-anchor>
+              <div id="formular" className="scroll-mt-20 mt-6 lg:mt-9" data-hero-anchor>
                 <LpQuiz plats="startsida" fortroende={formularFortroende} />
               </div>
 
