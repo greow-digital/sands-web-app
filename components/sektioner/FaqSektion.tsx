@@ -21,6 +21,7 @@ export default function FaqSektion({
   knappHref = "/offert",
   ingress,
   yta = "vit",
+  hopfalld = false,
   id,
 }: {
   fragor: Fraga[];
@@ -31,6 +32,8 @@ export default function FaqSektion({
   knappHref?: string;
   ingress?: ReactNode;
   yta?: "vit" | "kram";
+  /** Svaren fälls ihop. Bara för sidor som är noindex, som /lp. */
+  hopfalld?: boolean;
   id?: string;
 }) {
   return (
@@ -50,7 +53,7 @@ export default function FaqSektion({
             )}
           </div>
           <div className="fram">
-            <Fragor fragor={fragor} oppen />
+            <Fragor fragor={fragor} oppen={!hopfalld} />
             {knapp && (
               <div className="lg:hidden mt-8">
                 <ButtonLink href={knappHref} size="lg" full>

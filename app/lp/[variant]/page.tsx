@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUp, CheckCircle, Clock, ShieldCheck, Star, Wallet } from "lucide-react";
-import { Etikett, Fragor, Garantiband, Omdomen, Rubrik2, Tidslinje } from "@/components/Byggblock";
+import { Bock, Garantiband, Omdomen, Stjarnor } from "@/components/Byggblock";
 import LpQuiz, { type Arende } from "@/components/LpQuiz";
 import LpStickyCta from "@/components/LpStickyCta";
 import ForeEfter from "@/components/ForeEfter";
+import Etikett from "@/components/ui/Etikett";
+import Stegkort from "@/components/sektioner/Stegkort";
+import FaqSektion from "@/components/sektioner/FaqSektion";
+import AvslutCta from "@/components/sektioner/AvslutCta";
 import {
   AVG_RATING,
   PLATFORM_STATS,
@@ -32,6 +35,10 @@ import { company, nap, stats, telefon } from "@/lib/company";
   En enda konverteringspunkt, frågeflödet i heron. Enda länken ut är
   loggan (till startsidan) och integritetspolicyn. Allt längre ner leder
   tillbaka dit, och den fasta knappen på mobil minns var besökaren var.
+
+  Dec 2026: samma uttryck som startsidan och /offert. Skymningsbilden med
+  marinblå toning, frågorna som glasrutor och formuläret mörkt. Sidan har
+  fortfarande ingen meny, och flödet ligger i första skärmen.
 */
 
 type Variant = { sokord: string; h1: string; forval?: Arende };
@@ -67,7 +74,7 @@ export async function generateMetadata({
   };
 }
 
-const TIDSLINJE = [
+const TIDSLINJE: { rubrik: string; text: string }[] = [
   { rubrik: "Gratis offert", text: "Du svarar på tre frågor och lämnar namn och nummer. Vi hör av oss inom 24 timmar." },
   { rubrik: "Kostnadsfri takkontroll", text: "Vi går upp på taket och bedömer skicket tillsammans med dig." },
   { rubrik: "Fast pris i skriftlig offert", text: "ROT-avdraget är inräknat. Säger du nej kostar det ingenting." },
@@ -97,19 +104,12 @@ const FAQ = [
   },
 ];
 
-function TillFlodet({ text, ljus = false }: { text: string; ljus?: boolean }) {
-  return (
-    <a
-      href="#formular"
-      className={`inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-semibold text-[15px] transition-transform active:scale-[0.98] ${
-        ljus ? "bg-white text-gray-900" : "text-white"
-      }`}
-      style={ljus ? undefined : { backgroundColor: "var(--color-primary)" }}
-    >
-      {text} <ArrowUp size={16} />
-    </a>
-  );
-}
+const LOFTEN = [
+  "Upp till 30 års garanti",
+  "ROT-avdrag direkt på fakturan",
+  "Svar inom 24 timmar",
+  `${stats.tak} tak sedan ${company.grundades}`,
+];
 
 export default async function Landningssida({
   params,
@@ -123,101 +123,104 @@ export default async function Landningssida({
     <>
       <main className="bg-white">
         {/* ── HERO ─────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-[#07090D]">
-          <Image
-            src="/images/lp/hero.webp"
-            alt=""
-            fill
-            priority
-            fetchPriority="high"
-            sizes="100vw"
-            className="object-cover opacity-45"
-          />
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white lg:min-h-[min(100svh,860px)]">
+          {/* Samma skymningsbild som startsidan. Bilden laddas direkt med
+              hög prioritet, med en mindre fil på mobil. */}
+          <picture>
+            <source media="(min-width: 1024px)" srcSet="/images/hero-skymning-desktop.webp" width={1920} height={1071} />
+            <img
+              src="/images/hero-skymning.webp"
+              width={960}
+              height={765}
+              alt=""
+              loading="eager"
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover object-[70%_0%] opacity-50 lg:opacity-100 lg:object-[60%_50%]"
+            />
+          </picture>
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 lg:hidden"
             style={{
               background:
-                "radial-gradient(120% 70% at 85% 0%, rgba(43,116,252,0.35) 0%, rgba(7,9,13,0) 55%), linear-gradient(180deg, rgba(7,9,13,0.55) 0%, rgba(7,9,13,0.85) 70%, #07090D 100%)",
+                "linear-gradient(180deg, rgba(6,18,42,0.5) 0%, rgba(6,18,42,0.86) 30%, #06122a 62%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 hidden lg:block"
+            style={{
+              background:
+                "linear-gradient(90deg, #06122a 0%, rgba(6,18,42,0.94) 30%, rgba(6,18,42,0.6) 60%, rgba(6,18,42,0.35) 100%), linear-gradient(180deg, rgba(6,18,42,0.65) 0%, rgba(6,18,42,0) 22%, rgba(6,18,42,0) 70%, rgba(6,18,42,0.75) 100%)",
             }}
           />
 
-          <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 lg:pt-6 lg:pb-20">
+          <div className="relative ram pt-4 pb-10 lg:pt-7 lg:pb-20">
             {/* Ingen meny: logga och betyg. Loggan länkar till startsidan
                 (beslut 19 okt 2026), så att den som vill kontrollera vem
                 som står bakom sidan kan göra det. */}
-            <div className="flex items-center justify-between mb-5 lg:mb-14">
+            <div className="flex items-center justify-between mb-5 lg:mb-16">
               <Link href="/" aria-label="Sands Entreprenad, till startsidan">
                 <Image
                   src="/images/logo-sandsentreprenad-vit.svg"
                   alt="Sands Entreprenad"
-                  width={180}
-                  height={32}
-                  className="h-6 lg:h-7 w-auto"
+                  width={337}
+                  height={44}
+                  className="h-5 sm:h-6 lg:h-7 w-auto"
                 />
               </Link>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs text-white ring-1 ring-white/15">
-                <Star size={12} className="fill-yellow-400 text-yellow-400" />
-                <span className="font-bold">{AVG_RATING}</span>
-                <span className="text-gray-300">· {TOTAL_REVIEWS} omdömen</span>
+              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-white/10 backdrop-blur-md px-2.5 sm:px-3 py-1.5 text-xs text-white">
+                <Stjarnor storlek={10} />
+                <span>
+                  <span className="font-bold">{AVG_RATING}</span>
+                  <span className="text-white/70"> · {TOTAL_REVIEWS} omdömen</span>
+                </span>
               </span>
             </div>
 
-            <div className="grid lg:grid-cols-[1fr_440px] gap-5 lg:gap-16 items-start">
-              <div className="text-white lg:pt-6">
-                <h1
-                  className="text-[33px] sm:text-[46px] lg:text-[60px] font-extrabold leading-[1.03] tracking-[-0.035em]"
-                  style={{ fontFamily: "var(--font-heading)" }}
-                >
-                  {v.h1}{" "}
-                  <span className="bg-gradient-to-r from-[#7AA9FF] to-[#2B74FC] bg-clip-text text-transparent">
-                    med fast pris
-                  </span>
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_500px] gap-5 lg:gap-20 items-start">
+              <div className="lg:pt-8">
+                <h1 className="text-[33px] sm:text-[46px] lg:text-[68px] font-extrabold leading-[1.03] tracking-[-0.035em] text-white">
+                  {v.h1} <span className="text-sand">med fast pris</span>
                 </h1>
-                <p className="text-[15px] sm:text-lg text-gray-300 mt-3 lg:mt-5 leading-relaxed max-w-xl">
+                <p className="text-[15px] leading-[23px] sm:text-lg lg:text-[20px] lg:leading-8 text-white/85 mt-3 lg:mt-6 max-w-xl">
                   Svara på tre frågor och få en gratis offert med fast pris,
                   helt utan förpliktelser.
                 </p>
 
-                <ul className="hidden lg:grid grid-cols-2 gap-x-6 gap-y-3 mt-8 max-w-xl">
-                  {[
-                    { ikon: ShieldCheck, text: "Upp till 30 års garanti" },
-                    { ikon: Wallet, text: "ROT-avdrag direkt på fakturan" },
-                    { ikon: Clock, text: "Svar inom 24 timmar" },
-                    { ikon: CheckCircle, text: `${stats.tak} tak sedan ${company.grundades}` },
-                  ].map(({ ikon: Ikon, text }) => (
-                    <li key={text} className="flex items-center gap-2.5 text-[15px] text-gray-200">
-                      <Ikon size={18} style={{ color: "#7AA9FF" }} />
+                <ul className="hidden lg:grid grid-cols-2 gap-x-8 gap-y-4 mt-10 max-w-xl">
+                  {LOFTEN.map((text) => (
+                    <li key={text} className="flex items-start gap-3 type-body-sm font-semibold text-white">
+                      <Bock ljus />
                       {text}
                     </li>
                   ))}
                 </ul>
 
-                <div className="hidden lg:flex items-center gap-5 mt-10">
+                <div className="hidden lg:flex items-center gap-x-7 mt-10 pt-7 border-t border-white/15 max-w-xl">
                   {PLATFORM_STATS.map((p) => (
-                    <div key={p.source} className="flex items-center gap-2 text-sm text-gray-300">
-                      <span className="h-2 w-2 rounded-full ring-1 ring-white/50" style={{ backgroundColor: SOURCE_META[p.source].color }} />
-                      <span>
-                        <span className="font-bold text-white">{p.snitt}</span> {SOURCE_META[p.source].label}
+                    <p key={p.source} className="type-body-sm text-white/75">
+                      <span className="block text-[26px] leading-none font-extrabold tracking-[-0.03em] text-white tabular-nums mb-1.5">
+                        {p.snitt}
                       </span>
-                    </div>
+                      {SOURCE_META[p.source].label}
+                    </p>
                   ))}
                 </div>
               </div>
 
-              <div id="formular" className="scroll-mt-3">
-                <LpQuiz sokord={v.sokord} forval={v.forval} fortroende={formularFortroende} />
+              {/* Flödet. På desktop i en glaspanel ovanpå bilden, på mobil
+                  direkt på den marinblå ytan så att det ryms i första skärmen. */}
+              <div
+                id="formular"
+                className="scroll-mt-3 lg:rounded-panel lg:border lg:border-white/15 lg:bg-navy-deep/60 lg:backdrop-blur-xl lg:p-9 lg:shadow-overlay"
+              >
+                <LpQuiz sokord={v.sokord} forval={v.forval} fortroende={formularFortroende} tema="mork" />
               </div>
             </div>
 
             {/* Mobil: löftena under flödet, så att flödet hamnar i första skärmen */}
-            <ul className="lg:hidden grid grid-cols-3 gap-2 mt-5 text-center">
-              {[
-                { ikon: Wallet, text: "ROT direkt på fakturan" },
-                { ikon: Clock, text: "Svar inom 24 timmar" },
-                { ikon: ShieldCheck, text: "Upp till 30 års garanti" },
-              ].map(({ ikon: Ikon, text }) => (
-                <li key={text} className="flex flex-col items-center gap-1.5 text-[11px] leading-tight text-gray-300">
-                  <Ikon size={18} style={{ color: "#7AA9FF" }} />
+            <ul className="lg:hidden grid grid-cols-3 gap-3 mt-7">
+              {["ROT direkt på fakturan", "Svar inom 24 timmar", "Upp till 30 års garanti"].map((text) => (
+                <li key={text} className="border-t border-sand/70 pt-2.5 text-[12px] leading-4 font-semibold text-white/85">
                   {text}
                 </li>
               ))}
@@ -226,23 +229,25 @@ export default async function Landningssida({
         </section>
 
         {/* ── FÖRE OCH EFTER ─────────────────────────── */}
-        <section className="py-14 lg:py-24">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_560px] gap-7 lg:gap-16 items-center">
-            <div>
+        <section className="luft bg-cream">
+          <div className="ram grid lg:grid-cols-[minmax(0,1fr)_640px] gap-8 lg:gap-20 items-center">
+            <div className="fram">
               <Etikett>Före och efter</Etikett>
-              <Rubrik2>Från slitet tak till nytt på 1–2 veckor</Rubrik2>
-              <p className="text-gray-600 mt-4 leading-relaxed max-w-md">
+              <h2 className="type-h2 text-ink">Från slitet tak till nytt på 1–2 veckor</h2>
+              <p className="type-body-lg text-body mt-5 max-w-md">
                 Ett takbyte i Bromma, fotograferat med drönare före och efter.
                 Dra i reglaget och jämför.
               </p>
             </div>
-            <ForeEfter
-              fore="/images/lp/bromma-fore.webp"
-              efter="/images/lp/bromma-efter.webp"
-              alt="Takbyte i Bromma sett från ovan"
-              bredd={640}
-              hojd={480}
-            />
+            <div className="fram">
+              <ForeEfter
+                fore="/images/lp/bromma-fore.webp"
+                efter="/images/lp/bromma-efter.webp"
+                alt="Takbyte i Bromma sett från ovan"
+                bredd={640}
+                hojd={480}
+              />
+            </div>
           </div>
         </section>
 
@@ -250,59 +255,46 @@ export default async function Landningssida({
         <Omdomen urval={startsidaTestimonials} />
 
         {/* ── GARANTI ─────────────────────────────────── */}
-        <Garantiband className="pt-14 lg:pt-24" />
+        <Garantiband />
 
         {/* ── SÅ GÅR DET TILL ─────────────────────────── */}
-        <section className="py-14 lg:py-24">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.2fr] gap-8 lg:gap-16">
-            <div>
+        <section className="luft bg-cream">
+          <div className="ram">
+            <div className="fram max-w-2xl">
               <Etikett>Så går det till</Etikett>
-              <Rubrik2>Från offert till nytt tak, utan krångel</Rubrik2>
+              <h2 className="type-h2 text-ink">Från offert till nytt tak, utan krångel</h2>
             </div>
-            <Tidslinje steg={TIDSLINJE} />
+            <Stegkort steg={TIDSLINJE} kolumner={4} className="mt-10 lg:mt-14" />
           </div>
         </section>
 
-        {/* ── FAQ ─────────────────────────────────── */}
-        <section className="pb-14 lg:pb-24">
-          <div className="max-w-[760px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-6">
-              <Rubrik2>Vanliga frågor</Rubrik2>
-            </div>
-            <Fragor fragor={FAQ} />
-          </div>
-        </section>
+        {/* ── FAQ ───────────────────────────────────
+            Svaren är hopfällda: sidan är noindex och ska vara kort på mobil. */}
+        <FaqSektion fragor={FAQ} rubrik="Vanliga frågor" etikett="Frågor och svar" knapp="" hopfalld />
 
         {/* ── SLUT ─────────────────────────────────── */}
-        <section className="px-4 sm:px-6 lg:px-8 pb-14 lg:pb-24">
-          <div
-            className="max-w-[1120px] mx-auto rounded-[32px] p-8 lg:p-14 text-center"
-            style={{ background: "linear-gradient(135deg, #2B74FC 0%, #1A4FCC 100%)" }}
-          >
-            <Rubrik2 ljus>Få din gratis offert</Rubrik2>
-            <p className="text-white/80 mt-3 max-w-md mx-auto">
-              Tre frågor, 30 sekunder. Fast pris efter kostnadsfri
-              takkontroll, helt utan förpliktelser.
-            </p>
-            <div className="mt-7">
-              <TillFlodet text="Starta här" ljus />
-            </div>
-          </div>
-        </section>
+        <AvslutCta
+          bild="/images/hero-skymning-desktop.webp"
+          etikett="Tre frågor, 30 sekunder"
+          rubrik="Få din gratis offert"
+          ingress="Fast pris efter kostnadsfri takkontroll, helt utan förpliktelser."
+          knapp="Starta här"
+          knappHref="#formular"
+        />
       </main>
 
       {/* Avsändare i stället för sajtens footer: tydligt vem som står bakom
           sidan, men inga länkar ut utöver integritetspolicyn. */}
-      <footer className="border-t border-gray-100 py-8 pb-36 md:pb-8">
-        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 text-xs text-gray-500 leading-relaxed text-center">
-          <p className="font-semibold text-gray-700">{company.namn}</p>
-          <p>
+      <footer className="bg-navy-deep border-t border-white/10 py-9 pb-36 md:pb-9">
+        <div className="ram text-xs text-white/60 leading-relaxed text-center">
+          <p className="font-semibold text-white">{company.namn}</p>
+          <p className="mt-1">
             Org.nr {company.orgNr} · {nap.gata}, {nap.postnr} {nap.ort} ·{" "}
-            <a href={telefon.href} className="hover:underline">{telefon.display}</a> ·{" "}
-            <a href={`mailto:${nap.email}`} className="hover:underline">{nap.email}</a>
+            <a href={telefon.href} className="hover:text-white hover:underline">{telefon.display}</a> ·{" "}
+            <a href={`mailto:${nap.email}`} className="hover:text-white hover:underline">{nap.email}</a>
           </p>
           <p className="mt-2">
-            <Link href="/integritetspolicy" className="hover:underline">Integritetspolicy</Link>
+            <Link href="/integritetspolicy" className="hover:text-white hover:underline">Integritetspolicy</Link>
           </p>
         </div>
       </footer>

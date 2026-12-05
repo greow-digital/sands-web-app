@@ -86,6 +86,8 @@ Betald trafik, 435 sessioner.
 
 Glasrutorna är beslutade (beslut 1). Kontaktfälten är desamma som i dag: telefon och e-post krävs båda (beslut 5).
 
+**Byggt 5 dec 2026.** Skymningsbilden i heron, flödet som glasrutor (glaspanel på desktop) med mörkt formulärsteg, och sektionerna i startsidans uttryck. `Priskort` och `Tidslinje` i `Byggblock` användes inte längre och är borttagna: stegen visas med `Stegkort`. Flödet, händelserna och formId `lp_hero` är oförändrade, och flödestesterna går igenom utan ändring.
+
 ### Fas D. Tjänstesidorna
 
 - `app/tjanster/[slug]/page.tsx` (584 rader, mall för 19 tjänster ur `lib/tjanster.ts`).

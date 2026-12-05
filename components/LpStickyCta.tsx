@@ -32,22 +32,26 @@ export default function LpStickyCta({ betyg, antal }: { betyg: string; antal: nu
 
   return (
     <div
-      className={`fixed bottom-0 inset-x-0 z-40 md:hidden px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-6px_24px_rgba(0,0,0,0.08)] transition-transform duration-300 ${
+      className={`pa-morkt fixed bottom-0 inset-x-0 z-40 md:hidden px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-navy-deep/95 backdrop-blur-md border-t border-white/15 shadow-[0_-10px_30px_rgba(6,18,42,0.35)] transition-transform duration-300 ease-sands ${
         forbi ? "translate-y-0" : "translate-y-full"
       }`}
       aria-hidden={!forbi}
     >
-      <p className="flex items-center justify-center gap-1 text-[11px] text-gray-500 mb-1.5">
-        <Star size={11} className="fill-yellow-400 text-yellow-400" />
-        <span className="font-semibold text-gray-700">{betyg}</span> av 5 i {antal} omdömen
+      <p className="flex items-center justify-center gap-1.5 text-[11px] text-white/70 mb-2">
+        <Star size={11} className="fill-star text-star" />
+        <span>
+          <span className="font-bold text-white">{betyg}</span> av 5 i {antal} omdömen
+        </span>
       </p>
       <a
         href="#formular"
         tabIndex={forbi ? 0 : -1}
-        className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full text-[15px] font-semibold text-white"
-        style={{ backgroundColor: "var(--color-primary)" }}
+        className="w-full h-12 pl-7 pr-1.5 inline-flex items-center justify-between gap-3 rounded-full bg-action text-[15px] font-bold text-white shadow-action active:scale-[0.99] transition-transform"
       >
-        {text} <ArrowUp size={16} />
+        {text}
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-action" aria-hidden="true">
+          <ArrowUp size={16} />
+        </span>
       </a>
     </div>
   );
