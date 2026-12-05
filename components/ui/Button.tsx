@@ -17,19 +17,48 @@ type Variant = "primary" | "secondary" | "inverse" | "outline-inverse";
 type Size = "lg" | "md" | "sm";
 
 const BAS =
-  "inline-flex items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-sands active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none";
+  "group/knapp inline-flex items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-sands active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none";
 
 const VARIANT: Record<Variant, string> = {
   primary: "bg-action text-white shadow-action hover:bg-action-hover",
   secondary:
     "bg-white text-ink border border-line-strong hover:border-ink",
-  inverse: "bg-white text-ink hover:bg-blue-50",
+  inverse: "bg-white text-ink hover:bg-cream",
   "outline-inverse":
     "border border-white/45 text-white hover:bg-white hover:text-ink",
 };
 
+// Pilen sitter i en rund bricka som glider åt höger när man pekar på knappen.
+const BRICKA: Record<Variant, string> = {
+  primary: "bg-white text-action",
+  secondary: "bg-ink text-white",
+  inverse: "bg-action text-white",
+  "outline-inverse": "bg-white text-ink",
+};
+
+function Pil({ variant = "primary", size = "md" }: { variant?: Variant; size?: Size }) {
+  if (size === "sm") return <ArrowRight size={15} aria-hidden="true" />;
+  return (
+    <span
+      aria-hidden="true"
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-full ${
+        size === "lg" ? "h-10 w-10 -mr-5" : "h-8 w-8 -mr-4"
+      } ${BRICKA[variant]}`}
+    >
+      <ArrowRight
+        size={17}
+        className="transition-transform duration-300 ease-sands group-hover/knapp:translate-x-8"
+      />
+      <ArrowRight
+        size={17}
+        className="absolute -translate-x-8 transition-transform duration-300 ease-sands group-hover/knapp:translate-x-0"
+      />
+    </span>
+  );
+}
+
 const SIZE: Record<Size, string> = {
-  lg: "h-14 px-7 text-base",
+  lg: "h-14 px-7 gap-3.5 text-base",
   md: "h-12 px-6 text-base",
   sm: "h-10 px-4 text-sm",
 };
@@ -75,7 +104,7 @@ export function ButtonLink({
   return (
     <Link className={knappKlass({ variant, size, full, className })} {...rest}>
       {children}
-      {pil && <ArrowRight size={size === "sm" ? 15 : 17} aria-hidden="true" />}
+      {pil && <Pil variant={variant} size={size} />}
     </Link>
   );
 }
@@ -101,7 +130,7 @@ export function Button({
       {...rest}
     >
       {children}
-      {pil && <ArrowRight size={size === "sm" ? 15 : 17} aria-hidden="true" />}
+      {pil && <Pil variant={variant} size={size} />}
     </button>
   );
 }

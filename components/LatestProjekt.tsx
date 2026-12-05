@@ -30,22 +30,24 @@ export default async function LatestProjekt() {
   ].slice(0, 3);
 
   return (
-    <section className="luft bg-surface-subtle">
+    <section className="luft bg-white">
       <div className="ram">
-        <SectionHeader
-          etikett="Utförda arbeten av våra takläggare"
-          rubrik="Våra senaste projekt"
-          sidan={
-            <span className="hidden sm:block">
-              <ArrowLink href="/projekt">Se alla projekt</ArrowLink>
-            </span>
-          }
-        />
+        <div className="fram">
+          <SectionHeader
+            etikett="Utförda arbeten av våra takläggare"
+            rubrik="Våra senaste projekt"
+            sidan={
+              <span className="hidden sm:block">
+                <ArrowLink href="/projekt">Se alla projekt</ArrowLink>
+              </span>
+            }
+          />
+        </div>
 
-        {/* Svepbar rad på mobil, rutnät från md. */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 gap-4 md:gap-5 lg:gap-6">
-          {valda.map((p) => (
-            <ProjektCard key={p._id} p={p} />
+        {/* Ett stort kort och två mindre på desktop, svepbar rad på mobil. */}
+        <div className="fram flex overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-3 gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:grid-rows-2 md:gap-5 md:h-[620px]">
+          {valda.map((p, i) => (
+            <ProjektCard key={p._id} p={p} stor={i === 0} />
           ))}
         </div>
 
@@ -57,7 +59,7 @@ export default async function LatestProjekt() {
   );
 }
 
-function ProjektCard({ p }: { p: ProjektLatest }) {
+function ProjektCard({ p, stor }: { p: ProjektLatest; stor: boolean }) {
   if (!p.slug) return null;
 
   // Visa en enda utvald efterbild per projekt (foll. huvudbild om efterbild
@@ -73,36 +75,39 @@ function ProjektCard({ p }: { p: ProjektLatest }) {
   return (
     <Link
       href={`/projekt/${p.slug}`}
-      className="group block snap-start shrink-0 w-[84%] sm:w-[46%] md:w-auto rounded-card bg-white border border-line overflow-hidden shadow-hairline transition-shadow duration-200 hover:shadow-float"
+      className={`group relative block snap-start shrink-0 w-[84%] sm:w-[46%] md:w-auto aspect-[4/5] md:aspect-auto rounded-panel overflow-hidden bg-navy ${
+        stor ? "md:col-span-2 md:row-span-2" : ""
+      }`}
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-surface-muted">
-        {bild?.asset && (
-          <Image
-            src={urlFor(bild).width(1200).height(750).fit("crop").url()}
-            alt={bild.alt || p.title || ""}
-            fill
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-500 ease-sands group-hover:scale-[1.04]"
-            placeholder={bild.asset.metadata?.lqip ? "blur" : "empty"}
-            blurDataURL={bild.asset.metadata?.lqip ?? undefined}
-          />
-        )}
-        {video && <ProjektCardVideo src={video} />}
-      </div>
-      <div className="flex items-center justify-between gap-3 px-5 py-4">
-        <div className="min-w-0">
-          <p className="type-h5 text-ink truncate">
-            {[p.typ, p.ort].filter(Boolean).join(", ")}
-          </p>
-          <p className="type-caption text-subtle mt-0.5">
-            {[p.typ, p.ar].filter(Boolean).join(" · ")}
-          </p>
-        </div>
-        <ArrowRight
-          size={18}
-          aria-hidden="true"
-          className="shrink-0 text-control transition-[color,transform] duration-150 group-hover:text-action group-hover:translate-x-0.5"
+      {bild?.asset && (
+        <Image
+          src={urlFor(bild).width(stor ? 1600 : 1200).height(stor ? 1200 : 750).fit("crop").url()}
+          alt={bild.alt || p.title || ""}
+          fill
+          sizes={stor ? "(max-width: 768px) 84vw, 66vw" : "(max-width: 768px) 84vw, 33vw"}
+          className="object-cover transition-transform duration-700 ease-sands group-hover:scale-[1.06]"
+          placeholder={bild.asset.metadata?.lqip ? "blur" : "empty"}
+          blurDataURL={bild.asset.metadata?.lqip ?? undefined}
         />
+      )}
+      {video && <ProjektCardVideo src={video} />}
+      <div
+        className="absolute inset-0 z-[2] bg-gradient-to-t from-navy-deep/90 via-navy-deep/10 to-transparent transition-opacity duration-300 group-hover:opacity-90"
+        aria-hidden="true"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute z-[3] top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink opacity-0 -translate-y-1 transition-[opacity,transform] duration-300 ease-sands group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100"
+      >
+        <ArrowRight size={19} className="-rotate-45" />
+      </span>
+      <div className="absolute z-[3] inset-x-0 bottom-0 p-5 lg:p-7 text-white">
+        <p className="type-caption text-white/80">
+          {[p.typ, p.ar].filter(Boolean).join(" · ")}
+        </p>
+        <p className={`${stor ? "type-h3" : "type-h4"} mt-1`}>
+          {[p.typ, p.ort].filter(Boolean).join(", ")}
+        </p>
       </div>
     </Link>
   );

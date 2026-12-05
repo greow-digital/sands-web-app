@@ -49,13 +49,21 @@ const områden = [
   { href: "/omraden/lidingo", label: "Lidingö" },
 ];
 
-const NAVLANK =
-  "inline-flex items-center gap-1 h-11 px-3 rounded-full text-[15px] font-semibold text-body hover:text-ink hover:bg-surface-muted transition-colors";
+const NAVLANK_BAS =
+  "inline-flex items-center gap-1 h-11 px-3 rounded-full text-[15px] font-semibold transition-colors";
 const MENYRAD =
   "block rounded-field px-3 py-2.5 text-[15px] font-medium text-body hover:bg-surface-muted hover:text-ink transition-colors";
 const MENYETIKETT = "px-3 pb-1.5 type-eyebrow text-subtle";
 
-export default function Header() {
+export default function Header({
+  overHero = false,
+}: {
+  /**
+   * Menyn ligger genomskinlig ovanpå en mörk hero tills sidan skrollas
+   * (startsidan). Övriga sidor har vit meny hela tiden.
+   */
+  overHero?: boolean;
+} = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [tjänsterOpen, setTjänsterOpen] = useState(false);
@@ -67,10 +75,22 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Ljus text så länge menyn ligger över heron.
+  const ljus = overHero && !scrolled && !mobileOpen;
+  const NAVLANK = `${NAVLANK_BAS} ${
+    ljus
+      ? "text-white hover:bg-white/15"
+      : "text-body hover:text-ink hover:bg-surface-muted"
+  }`;
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b transition-[border-color,box-shadow] duration-200 ${
-        scrolled || mobileOpen ? "border-line shadow-hairline" : "border-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+        ljus
+          ? "pa-morkt bg-transparent border-transparent"
+          : `bg-white/95 backdrop-blur-md ${
+              scrolled || mobileOpen ? "border-line shadow-hairline" : "border-transparent"
+            }`
       }`}
     >
       <div className="ram">
@@ -90,7 +110,9 @@ export default function Header() {
               width={337}
               height={44}
               priority
-              className="h-5 sm:h-6 lg:h-7 w-auto"
+              className={`h-5 sm:h-6 lg:h-7 w-auto transition-[filter] duration-300 ${
+                ljus ? "invert brightness-200" : ""
+              }`}
             />
           </Link>
 
@@ -221,9 +243,11 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-2 shrink-0">
             <a
               href="tel:08283888"
-              className="inline-flex items-center gap-2 h-11 px-3 rounded-full text-[15px] font-bold text-ink hover:bg-surface-muted transition-colors tabular-nums"
+              className={`inline-flex items-center gap-2 h-11 px-3 rounded-full text-[15px] font-bold transition-colors tabular-nums ${
+                ljus ? "text-white hover:bg-white/15" : "text-ink hover:bg-surface-muted"
+              }`}
             >
-              <Phone size={16} aria-hidden="true" className="text-action" />
+              <Phone size={16} aria-hidden="true" className={ljus ? "text-white" : "text-action"} />
               08-28 38 88
             </a>
             <Link href="/offert" className={knappKlass({ size: "md" })}>
@@ -239,7 +263,9 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-surface-muted"
+              className={`flex h-11 w-11 items-center justify-center rounded-full ${
+                ljus ? "text-white hover:bg-white/15" : "text-ink hover:bg-surface-muted"
+              }`}
               aria-label={mobileOpen ? "Stäng meny" : "Öppna meny"}
               aria-expanded={mobileOpen}
             >

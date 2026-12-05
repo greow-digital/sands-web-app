@@ -34,10 +34,11 @@ export default function SectionHeader({
       <div className={centrerad ? "" : "max-w-3xl"}>
         {etikett && (
           <p
-            className={`type-eyebrow mb-3 ${
-              ljus ? "text-brand-on-inverse" : "text-action"
-            }`}
+            className={`type-eyebrow flex items-center gap-2.5 mb-4 ${
+              centrerad ? "justify-center" : ""
+            } ${ljus ? "text-white/80" : "text-muted"}`}
           >
+            <span className="h-2 w-2 rounded-full bg-tegel" aria-hidden="true" />
             {etikett}
           </p>
         )}
