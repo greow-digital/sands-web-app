@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle, Star } from "lucide-react";
+import { ArrowRight, Check, Plus, Star } from "lucide-react";
+import { ArrowLink } from "@/components/ui/Button";
 import {
   AVG_RATING,
   PLATFORM_STATS,
@@ -29,31 +30,35 @@ export function Stjarnor({ storlek = 14 }: { storlek?: number }) {
   return (
     <span className="inline-flex gap-0.5" aria-hidden="true">
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} size={storlek} className="fill-yellow-400 text-yellow-400" />
+        <Star key={i} size={storlek} className="fill-star text-star" />
       ))}
     </span>
   );
 }
 
 export function Rubrik2({ children, ljus = false }: { children: ReactNode; ljus?: boolean }) {
-  return (
-    <h2
-      className="text-[30px] lg:text-[44px] font-extrabold tracking-[-0.03em] leading-[1.08]"
-      style={{ fontFamily: "var(--font-heading)", color: ljus ? "#fff" : "var(--color-dark)" }}
-    >
-      {children}
-    </h2>
-  );
+  return <h2 className={`type-h2 ${ljus ? "text-white" : "text-ink"}`}>{children}</h2>;
 }
 
 export function Etikett({ children, ljus = false }: { children: ReactNode; ljus?: boolean }) {
   return (
-    <p
-      className="text-xs font-bold uppercase tracking-[0.16em] mb-2"
-      style={{ color: ljus ? "#5B95FF" : "var(--color-primary)" }}
-    >
+    <p className={`type-eyebrow mb-3 ${ljus ? "text-brand-on-inverse" : "text-action"}`}>
       {children}
     </p>
+  );
+}
+
+/** Bock i en rund bricka, för listor över vad som ingår. */
+export function Bock({ ljus = false }: { ljus?: boolean }) {
+  return (
+    <span
+      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+        ljus ? "bg-white/15 text-white" : "bg-blue-100 text-action"
+      }`}
+      aria-hidden="true"
+    >
+      <Check size={13} strokeWidth={3} />
+    </span>
   );
 }
 
@@ -79,65 +84,67 @@ export function Omdomen({
   const betyg = `${AVG_RATING} av 5 från ${TOTAL_REVIEWS} omdömen`;
 
   return (
-    <section className="py-14 lg:py-24 bg-[#F5F7FA]">
-      <div className={`${maxW} mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-end justify-between gap-4 mb-7`}>
-        <div>
-          <div className="flex items-center gap-2.5">
+    <section className="luft bg-surface-subtle">
+      <div className={`${maxW} mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 mb-8 lg:mb-10`}>
+        <div className="max-w-3xl">
+          <div className="flex items-center gap-2.5 mb-3">
             <Stjarnor storlek={18} />
-            {rubrik && <span className="text-sm font-semibold text-gray-600">{betyg}</span>}
+            {rubrik && <span className="type-label text-muted">{betyg}</span>}
           </div>
-          <div className="mt-3">
-            <Rubrik2>{rubrik ?? betyg}</Rubrik2>
+          <Rubrik2>{rubrik ?? betyg}</Rubrik2>
+        </div>
+        {lank && (
+          <div className="hidden lg:block">
+            <ArrowLink href="/omdomen">Se alla omdömen</ArrowLink>
           </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {PLATFORM_STATS.map((p) => (
-            <span
-              key={p.source}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 ring-1 ring-gray-200"
-            >
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: SOURCE_META[p.source].color }} />
-              {SOURCE_META[p.source].label} {p.snitt} · {p.antal} st
-            </span>
-          ))}
-          {lank && (
-            <Link
-              href="/omdomen"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2B74FC] hover:gap-2.5 transition-all ml-1"
-            >
-              Se alla omdömen <ArrowRight size={15} />
-            </Link>
-          )}
-        </div>
+        )}
       </div>
 
       {/* data-nosnippet: Google ska inte plocka omdömestext som snippet. */}
       <div className={`${maxW} mx-auto lg:px-8`} data-nosnippet>
-        <div className="flex lg:grid lg:grid-cols-3 gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 px-4 sm:px-6 lg:px-0 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex lg:grid lg:grid-cols-3 gap-4 lg:gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-4 px-4 sm:px-6 lg:px-0 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {urval.map((o) => (
             <figure
               key={`${o.name}-${o.datumISO}`}
-              className="snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-auto rounded-3xl bg-white p-6 ring-1 ring-gray-100 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] flex flex-col"
+              className="snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-auto rounded-card bg-white p-6 border border-line shadow-raised flex flex-col"
             >
-              <Stjarnor />
-              <blockquote className="text-[15px] text-gray-700 leading-relaxed mt-3 flex-1">
+              <Stjarnor storlek={16} />
+              <blockquote className="type-body text-body mt-4 flex-1">
                 &ldquo;{o.text}&rdquo;
               </blockquote>
-              <figcaption className="mt-5 flex items-end justify-between gap-3">
+              <figcaption className="mt-5 pt-4 border-t border-line flex items-end justify-between gap-3">
                 <span>
-                  <span className="block font-bold text-sm" style={{ color: "var(--color-dark)" }}>{o.name}</span>
-                  <span className="block text-xs text-gray-500">
+                  <span className="block type-label text-ink">{o.name}</span>
+                  <span className="block type-caption text-subtle mt-0.5">
                     {[o.tjanst, o.ort].filter(Boolean).join(" · ")}
                   </span>
                 </span>
-                <span className="text-[11px] font-semibold" style={{ color: SOURCE_META[o.source].color }}>
+                <span className="inline-flex items-center gap-1.5 type-caption text-muted">
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: SOURCE_META[o.source].color }} />
                   {SOURCE_META[o.source].label}
                 </span>
               </figcaption>
             </figure>
           ))}
         </div>
-        <p className="lg:hidden text-center text-xs text-gray-400 mt-2">Svep för fler omdömen</p>
+        <p className="lg:hidden text-center type-caption text-subtle mt-2">Svep för fler omdömen</p>
+      </div>
+
+      <div className={`${maxW} mx-auto px-4 sm:px-6 lg:px-8 mt-6 lg:mt-8 flex flex-wrap items-center gap-2`}>
+        {PLATFORM_STATS.map((p) => (
+          <span
+            key={p.source}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 type-caption text-body border border-line"
+          >
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: SOURCE_META[p.source].color }} />
+            {SOURCE_META[p.source].label} {p.snitt} · {p.antal} st
+          </span>
+        ))}
+        {lank && (
+          <div className="lg:hidden w-full mt-2">
+            <ArrowLink href="/omdomen">Se alla omdömen</ArrowLink>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -164,32 +171,32 @@ export function Priskort({
   tillagg?: ReactNode;
 }) {
   return (
-    <div className="rounded-[32px] overflow-hidden ring-1 ring-gray-200 grid lg:grid-cols-2">
-      <div className="p-7 lg:p-12">
+    <div className="rounded-panel overflow-hidden border border-line shadow-raised grid lg:grid-cols-2 bg-white">
+      <div className="p-6 sm:p-8 lg:p-12">
         {rubrik}
-        <p className="text-sm text-gray-500 mt-3">Villa {FLAGGSKEPP_KVM} m², betongpannor, efter ROT</p>
-        <p
-          className="text-[44px] lg:text-[56px] font-extrabold tracking-[-0.04em] leading-none mt-1 tabular-nums"
-          style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
-        >
+        <p className="type-body-sm text-muted mt-5">Villa {FLAGGSKEPP_KVM} m², betongpannor, efter ROT</p>
+        <p className="type-stat text-ink mt-1.5">
           från {kr(FLAGGSKEPP_PRIS)} kr
         </p>
-        <div className="flex flex-wrap gap-2 mt-5">
+        <ul className="mt-6 divide-y divide-line border-y border-line">
           {(["betong", "tegel", "plat"] as const).map((m) => (
-            <span key={m} className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-700">
-              {MATERIAL[m].namn} från {kr(MATERIAL[m].prisM2)} kr/m²
-            </span>
+            <li key={m} className="flex items-baseline justify-between gap-4 py-3">
+              <span className="type-label text-ink">{MATERIAL[m].namn}</span>
+              <span className="type-body-sm text-muted tabular-nums">
+                från <span className="font-bold text-ink">{kr(MATERIAL[m].prisM2)}</span> kr/m²
+              </span>
+            </li>
           ))}
-        </div>
-        <p className="text-sm text-gray-600 mt-5 leading-relaxed">{RIKTPRIS_NOT}</p>
+        </ul>
+        <p className="type-body-sm text-muted mt-5">{RIKTPRIS_NOT}</p>
         <div className="mt-7">{cta}</div>
       </div>
-      <div className="p-7 lg:p-12 bg-[#F5F7FA]">
-        <p className="font-bold" style={{ color: "var(--color-dark)" }}>{ingarRubrik}</p>
-        <ul className={`grid grid-cols-1 ${tvaKolumner ? "sm:grid-cols-2" : ""} gap-3 mt-4`}>
+      <div className="p-6 sm:p-8 lg:p-12 bg-surface-subtle border-t lg:border-t-0 lg:border-l border-line">
+        <p className="type-h5 text-ink">{ingarRubrik}</p>
+        <ul className={`grid grid-cols-1 ${tvaKolumner ? "sm:grid-cols-2" : ""} gap-3 mt-5`}>
           {ingar.map((t) => (
-            <li key={t} className="flex items-start gap-2.5 text-[15px] text-gray-700">
-              <CheckCircle size={18} className="shrink-0 mt-0.5" style={{ color: "var(--color-primary)" }} />
+            <li key={t} className="flex items-start gap-3 text-[15px] leading-snug text-body">
+              <Bock />
               {t}
             </li>
           ))}
@@ -214,28 +221,28 @@ export function Garantiband({
   return (
     <section id={id} className={`px-4 sm:px-6 lg:px-8 scroll-mt-24 ${className}`}>
       <div
-        className={`${bred ? "max-w-[1200px]" : "max-w-[1120px]"} mx-auto rounded-[32px] bg-[#07090D] text-white p-7 lg:p-14 relative overflow-hidden`}
+        className={`${bred ? "max-w-[1136px]" : "max-w-[1120px]"} mx-auto rounded-panel bg-inverse text-white p-7 sm:p-10 lg:p-14 relative overflow-hidden`}
       >
         <div
           className="absolute inset-0 pointer-events-none"
           style={{ background: "radial-gradient(60% 80% at 100% 0%, rgba(43,116,252,0.35), transparent 60%)" }}
         />
-        <div className="relative grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-14 items-center">
+        <div className="relative grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-center">
           <div>
             <Etikett ljus>Trygghet</Etikett>
             <Rubrik2 ljus>Garantier som håller lika länge som taket</Rubrik2>
-            <p className="text-gray-400 mt-3 max-w-md">
+            <p className="type-body-lg text-on-inverse-muted mt-4 max-w-md">
               Monier-certifierad takläggare. Garantibeviset registreras
               digitalt och kan alltid tas fram med ditt offertnummer.
             </p>
           </div>
           {/* Bara Moniers garanti. Sands lämnar ingen egen hantverksgaranti,
               så "15 år hantverksgaranti" som stod här är borttaget. */}
-          <div>
-            <p className="text-[52px] lg:text-[72px] font-extrabold leading-none tracking-[-0.04em] text-[#7AA9FF]" style={{ fontFamily: "var(--font-heading)" }}>
+          <div className="lg:border-l lg:border-white/15 lg:pl-16">
+            <p className="text-[56px] lg:text-[80px] font-extrabold leading-none tracking-[-0.04em] text-brand-on-inverse" style={{ fontFamily: "var(--font-heading)" }}>
               30 år
             </p>
-            <p className="text-sm text-gray-400 mt-1">upp till, Monier Tätt tak</p>
+            <p className="type-body-sm text-on-inverse-muted mt-2">upp till, Monier Tätt tak</p>
           </div>
         </div>
       </div>
@@ -250,17 +257,18 @@ export function Tidslinje({ steg }: { steg: { rubrik: string; text: string }[] }
       {steg.map((s, i) => (
         <li key={s.rubrik} className="relative flex gap-5 pb-8 last:pb-0">
           {i < steg.length - 1 && (
-            <span className="absolute left-[19px] top-10 bottom-0 w-0.5 bg-gray-200" aria-hidden="true" />
+            <span className="absolute left-[21px] top-11 bottom-0 w-0.5 bg-line" aria-hidden="true" />
           )}
           <span
-            className="relative h-10 w-10 shrink-0 rounded-full text-white font-bold flex items-center justify-center"
-            style={{ backgroundColor: i === 0 ? "var(--color-primary)" : "var(--color-dark)" }}
+            className={`relative h-11 w-11 shrink-0 rounded-full font-extrabold flex items-center justify-center ${
+              i === 0 ? "bg-action text-white" : "bg-white text-ink border border-line-strong"
+            }`}
           >
             {i + 1}
           </span>
-          <div className="pt-1.5">
-            <h3 className="font-bold text-[17px]" style={{ color: "var(--color-dark)" }}>{s.rubrik}</h3>
-            <p className="text-[15px] text-gray-600 leading-relaxed mt-1">{s.text}</p>
+          <div className="pt-2">
+            <h3 className="type-h5 text-ink">{s.rubrik}</h3>
+            <p className="type-body text-muted mt-1.5">{s.text}</p>
           </div>
         </li>
       ))}
@@ -281,9 +289,9 @@ function FragaLank({ lank }: { lank?: Fraga["lank"] }) {
   return (
     <Link
       href={lank.href}
-      className="inline-flex items-center gap-1 mt-2 text-[15px] font-semibold text-[#2B74FC] hover:underline"
+      className="inline-flex items-center gap-1.5 mt-2 py-1 text-[15px] font-bold text-link hover:underline underline-offset-4"
     >
-      {lank.text} <ArrowRight size={14} />
+      {lank.text} <ArrowRight size={14} aria-hidden="true" />
     </Link>
   );
 }
@@ -291,16 +299,11 @@ function FragaLank({ lank }: { lank?: Fraga["lank"] }) {
 export function Fragor({ fragor, oppen = false }: { fragor: Fraga[]; oppen?: boolean }) {
   if (oppen) {
     return (
-      <div className="space-y-3">
+      <div className="divide-y divide-line border-y border-line">
         {fragor.map((f) => (
-          <div key={f.q} className="rounded-2xl bg-[#F5F7FA] px-5 py-5 lg:px-7 lg:py-6">
-            <h3
-              className="text-[17px] lg:text-lg font-bold"
-              style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
-            >
-              {f.q}
-            </h3>
-            <p className="text-[15px] text-gray-600 leading-relaxed mt-2">{f.a}</p>
+          <div key={f.q} className="py-6 lg:py-7">
+            <h3 className="type-h5 lg:text-[19px] text-ink">{f.q}</h3>
+            <p className="type-body text-muted mt-2.5 max-w-[68ch]">{f.a}</p>
             <FragaLank lank={f.lank} />
           </div>
         ))}
@@ -312,16 +315,13 @@ export function Fragor({ fragor, oppen = false }: { fragor: Fraga[]; oppen?: boo
       {fragor.map((f) => (
         <details
           key={f.q}
-          className="group rounded-2xl bg-[#F5F7FA] px-5 py-4 open:bg-white open:ring-1 open:ring-gray-200"
+          className="group rounded-card bg-surface-subtle border border-transparent px-5 py-1 open:bg-white open:border-line open:pb-4"
         >
-          <summary
-            className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[15px] [&::-webkit-details-marker]:hidden"
-            style={{ color: "var(--color-dark)" }}
-          >
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 type-h5 text-ink [&::-webkit-details-marker]:hidden">
             {f.q}
-            <span className="text-xl leading-none text-gray-400 transition-transform group-open:rotate-45">+</span>
+            <Plus size={20} aria-hidden="true" className="shrink-0 text-subtle transition-transform duration-150 group-open:rotate-45" />
           </summary>
-          <p className="text-[15px] text-gray-600 leading-relaxed mt-3">{f.a}</p>
+          <p className="type-body text-muted mt-1">{f.a}</p>
           <FragaLank lank={f.lank} />
         </details>
       ))}

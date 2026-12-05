@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
+import { knappKlass } from "@/components/ui/Button";
 
 // Speglar kategori-fältet i lib/tjanster.ts, men hålls hårdkodat här.
 // Header är en klientkomponent och lib/tjanster.ts är 40 kB prosa som
@@ -48,6 +49,12 @@ const områden = [
   { href: "/omraden/lidingo", label: "Lidingö" },
 ];
 
+const NAVLANK =
+  "inline-flex items-center gap-1 h-11 px-3 rounded-full text-[15px] font-semibold text-body hover:text-ink hover:bg-surface-muted transition-colors";
+const MENYRAD =
+  "block rounded-field px-3 py-2.5 text-[15px] font-medium text-body hover:bg-surface-muted hover:text-ink transition-colors";
+const MENYETIKETT = "px-3 pb-1.5 type-eyebrow text-subtle";
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -56,18 +63,18 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm transition-all duration-200 ${
-        scrolled ? "shadow-[0_1px_0_rgba(0,0,0,0.05)]" : "border-b border-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b transition-[border-color,box-shadow] duration-200 ${
+        scrolled || mobileOpen ? "border-line shadow-hairline" : "border-transparent"
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+      <div className="ram">
+        <div className="flex items-center justify-between gap-4 h-16 lg:h-20">
           {/* Logo */}
           <Link
             href="/"
@@ -88,14 +95,23 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-5 text-[13px]">
+          <nav className="hidden lg:flex items-center" aria-label="Huvudmeny">
             <div
               className="relative"
               onMouseEnter={() => setTjänsterOpen(true)}
               onMouseLeave={() => setTjänsterOpen(false)}
+              onFocus={() => setTjänsterOpen(true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) setTjänsterOpen(false);
+              }}
             >
-              <button className="flex items-center gap-1 py-2 text-gray-700 hover:text-[#2B74FC] transition-colors font-medium">
-                Tjänster <ChevronDown size={14} />
+              <button type="button" aria-expanded={tjänsterOpen} className={NAVLANK}>
+                Tjänster{" "}
+                <ChevronDown
+                  size={15}
+                  aria-hidden="true"
+                  className={`transition-transform duration-150 ${tjänsterOpen ? "rotate-180" : ""}`}
+                />
               </button>
               {/* Alltid monterad, dold med visibility i stället för
                   villkorsrendering. Googlebot kör JavaScript men hovrar
@@ -106,37 +122,25 @@ export default function Header() {
                   ur tabbordningen och tillgänglighetsträdet när menyn är
                   stängd, vilket `hidden` via opacity inte gör. */}
               <div
-                className={`absolute top-full left-0 w-[440px] bg-white shadow-xl rounded-2xl py-4 border border-gray-100 transition-opacity duration-150 ${
+                className={`absolute top-full -left-3 w-[480px] bg-white shadow-float rounded-card p-3 border border-line transition-opacity duration-150 ${
                   tjänsterOpen
                     ? "visible opacity-100"
                     : "invisible opacity-0 pointer-events-none"
                 }`}
               >
-                  <div className="grid grid-cols-2 gap-x-2 px-2">
+                  <div className="grid grid-cols-2 gap-x-2 pt-2">
                     <div>
-                      <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-gray-400">
-                        Taktyper
-                      </p>
+                      <p className={MENYETIKETT}>Taktyper</p>
                       {taktyper.map((t) => (
-                        <Link
-                          key={t.href}
-                          href={t.href}
-                          className="block px-3 py-2 text-sm text-gray-700 hover:text-[#2B74FC] transition-colors"
-                        >
+                        <Link key={t.href} href={t.href} className={MENYRAD}>
                           {t.label}
                         </Link>
                       ))}
                     </div>
                     <div>
-                      <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-gray-400">
-                        Tjänster
-                      </p>
+                      <p className={MENYETIKETT}>Tjänster</p>
                       {tjänster.map((t) => (
-                        <Link
-                          key={t.href}
-                          href={t.href}
-                          className="block px-3 py-2 text-sm text-gray-700 hover:text-[#2B74FC] transition-colors"
-                        >
+                        <Link key={t.href} href={t.href} className={MENYRAD}>
                           {t.label}
                         </Link>
                       ))}
@@ -144,9 +148,9 @@ export default function Header() {
                   </div>
                   <Link
                     href="/tjanster"
-                    className="block mx-5 mt-2 pt-3 text-sm font-semibold text-[#2B74FC] border-t border-gray-100"
+                    className="mt-2 flex items-center gap-1.5 border-t border-line px-3 pt-4 pb-2 text-[15px] font-bold text-link hover:text-action-hover"
                   >
-                    Se alla tjänster →
+                    Se alla tjänster <ArrowRight size={15} aria-hidden="true" />
                   </Link>
               </div>
             </div>
@@ -155,107 +159,91 @@ export default function Header() {
               className="relative"
               onMouseEnter={() => setOmrådenOpen(true)}
               onMouseLeave={() => setOmrådenOpen(false)}
+              onFocus={() => setOmrådenOpen(true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) setOmrådenOpen(false);
+              }}
             >
-              <button className="flex items-center gap-1 py-2 text-gray-700 hover:text-[#2B74FC] transition-colors font-medium">
-                Områden <ChevronDown size={14} />
+              <button type="button" aria-expanded={områdenOpen} className={NAVLANK}>
+                Områden{" "}
+                <ChevronDown
+                  size={15}
+                  aria-hidden="true"
+                  className={`transition-transform duration-150 ${områdenOpen ? "rotate-180" : ""}`}
+                />
               </button>
               {/* Samma skäl som takmenyn ovan. Vinsten är mindre här,
                   footern länkar redan tio orter, men beteendet ska vara
                   konsekvent mellan de två menyerna. */}
               <div
-                className={`absolute top-full left-0 w-52 bg-white shadow-xl rounded-2xl py-3 border border-gray-100 transition-opacity duration-150 ${
+                className={`absolute top-full -left-3 w-[340px] bg-white shadow-float rounded-card p-3 border border-line transition-opacity duration-150 ${
                   områdenOpen
                     ? "visible opacity-100"
                     : "invisible opacity-0 pointer-events-none"
                 }`}
               >
-                {områden.map((o) => (
-                  <Link
-                    key={o.href}
-                    href={o.href}
-                    className="block px-5 py-2 text-sm text-gray-700 hover:text-[#2B74FC] transition-colors"
-                  >
-                    {o.label}
-                  </Link>
-                ))}
+                <div className="grid grid-cols-2 gap-x-2">
+                  {områden.map((o) => (
+                    <Link key={o.href} href={o.href} className={MENYRAD}>
+                      {o.label}
+                    </Link>
+                  ))}
+                </div>
                 <Link
                   href="/omraden"
-                  className="block px-5 py-2 text-sm font-semibold text-[#2B74FC] border-t border-gray-100 mt-1 pt-3"
+                  className="mt-2 flex items-center gap-1.5 border-t border-line px-3 pt-4 pb-2 text-[15px] font-bold text-link hover:text-action-hover"
                 >
-                  Alla områden →
+                  Alla områden <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <Link
-              href="/priser"
-              className="text-gray-700 hover:text-[#2B74FC] transition-colors font-medium"
-            >
+            <Link href="/priser" className={NAVLANK}>
               Priser
             </Link>
-            <Link
-              href="/projekt"
-              className="text-gray-700 hover:text-[#2B74FC] transition-colors font-medium"
-            >
+            <Link href="/projekt" className={NAVLANK}>
               Projekt
             </Link>
-            <Link
-              href="/om-oss"
-              className="text-gray-700 hover:text-[#2B74FC] transition-colors font-medium"
-            >
+            <Link href="/om-oss" className={NAVLANK}>
               Om oss
             </Link>
-            <Link
-              href="/blogg"
-              className="text-gray-700 hover:text-[#2B74FC] transition-colors font-medium"
-            >
+            <Link href="/blogg" className={NAVLANK}>
               Blogg
             </Link>
-            <Link
-              href="/taktest"
-              className="px-5 py-2.5 rounded-full text-sm font-semibold border-2 transition-all hover:scale-[1.02]"
-              style={{
-                color: "var(--color-primary)",
-                borderColor: "var(--color-primary)",
-              }}
-            >
-              Gör vårt taktest
+            {/* Taktestet är en länk bland de andra (dec 2026). Som knapp
+                bredvid "Få prisförslag" tävlade den om samma blick. */}
+            <Link href="/taktest" className={NAVLANK}>
+              Taktest
             </Link>
           </nav>
 
           {/* Desktop right: phone + CTA */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             <a
               href="tel:08283888"
-              className="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-[#2B74FC] transition-colors"
+              className="inline-flex items-center gap-2 h-11 px-3 rounded-full text-[15px] font-bold text-ink hover:bg-surface-muted transition-colors tabular-nums"
             >
-              <Phone size={14} />
+              <Phone size={16} aria-hidden="true" className="text-action" />
               08-28 38 88
             </a>
-            <Link
-              href="/offert"
-              className="px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:scale-[1.02]"
-              style={{ backgroundColor: "var(--color-primary)" }}
-            >
+            <Link href="/offert" className={knappKlass({ size: "md" })}>
               Få prisförslag
             </Link>
           </div>
 
           {/* Mobile: CTA + hamburger */}
-          <div className="flex lg:hidden items-center gap-2">
-            <Link
-              href="/offert"
-              className="px-3.5 py-2 rounded-full text-xs font-semibold text-white"
-              style={{ backgroundColor: "var(--color-primary)" }}
-            >
+          <div className="flex lg:hidden items-center gap-1">
+            <Link href="/offert" className={knappKlass({ size: "sm", className: "shadow-none" })}>
               Få prisförslag
             </Link>
             <button
+              type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2 text-gray-700"
-              aria-label="Öppna meny"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-surface-muted"
+              aria-label={mobileOpen ? "Stäng meny" : "Öppna meny"}
+              aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
@@ -271,46 +259,41 @@ export default function Header() {
         // vyporten utan adressfältet, vilket ger ett tak som är för högt.
         // `overscroll-contain` hindrar att sidan bakom börjar skrolla när
         // man når slutet av menyn.
-        <div className="lg:hidden border-t border-gray-100 bg-white max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
-          <div className="max-w-[1200px] mx-auto px-4 pb-6 pt-4 space-y-1">
-            <a
-              href="tel:08283888"
-              className="flex items-center gap-2 px-3 py-3 text-sm font-bold text-[#2B74FC]"
-            >
-              <Phone size={14} />
-              08-28 38 88
-            </a>
-
-            <div>
+        <div className="lg:hidden border-t border-line bg-white h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
+          <nav className="ram pb-8 pt-3" aria-label="Huvudmeny">
+            <div className="border-b border-line">
               <button
-                className="flex items-center justify-between w-full px-3 py-3 text-sm font-semibold text-gray-800"
+                type="button"
+                className="flex items-center justify-between w-full h-14 type-h5 text-ink"
+                aria-expanded={tjänsterOpen}
                 onClick={() => setTjänsterOpen(!tjänsterOpen)}
               >
-                Tjänster <ChevronDown size={14} />
+                Tjänster
+                <ChevronDown
+                  size={20}
+                  aria-hidden="true"
+                  className={`text-subtle transition-transform duration-150 ${tjänsterOpen ? "rotate-180" : ""}`}
+                />
               </button>
               {tjänsterOpen && (
-                <div className="pl-4 space-y-1">
-                  <p className="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-gray-400">
-                    Taktyper
-                  </p>
+                <div className="pb-4">
+                  <p className="pt-1 pb-1 type-eyebrow text-subtle">Taktyper</p>
                   {taktyper.map((t) => (
                     <Link
                       key={t.href}
                       href={t.href}
-                      className="block px-3 py-2 text-sm text-gray-600 hover:text-[#2B74FC]"
+                      className="flex items-center h-11 text-base text-body"
                       onClick={() => setMobileOpen(false)}
                     >
                       {t.label}
                     </Link>
                   ))}
-                  <p className="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-gray-400">
-                    Tjänster
-                  </p>
+                  <p className="pt-4 pb-1 type-eyebrow text-subtle">Tjänster</p>
                   {tjänster.map((t) => (
                     <Link
                       key={t.href}
                       href={t.href}
-                      className="block px-3 py-2 text-sm text-gray-600 hover:text-[#2B74FC]"
+                      className="flex items-center h-11 text-base text-body"
                       onClick={() => setMobileOpen(false)}
                     >
                       {t.label}
@@ -318,29 +301,36 @@ export default function Header() {
                   ))}
                   <Link
                     href="/tjanster"
-                    className="block px-3 py-2 text-sm font-semibold text-[#2B74FC]"
+                    className="flex items-center gap-1.5 h-11 text-base font-bold text-link"
                     onClick={() => setMobileOpen(false)}
                   >
-                    Se alla tjänster →
+                    Se alla tjänster <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
               )}
             </div>
 
-            <div>
+            <div className="border-b border-line">
               <button
-                className="flex items-center justify-between w-full px-3 py-3 text-sm font-semibold text-gray-800"
+                type="button"
+                className="flex items-center justify-between w-full h-14 type-h5 text-ink"
+                aria-expanded={områdenOpen}
                 onClick={() => setOmrådenOpen(!områdenOpen)}
               >
-                Områden <ChevronDown size={14} />
+                Områden
+                <ChevronDown
+                  size={20}
+                  aria-hidden="true"
+                  className={`text-subtle transition-transform duration-150 ${områdenOpen ? "rotate-180" : ""}`}
+                />
               </button>
               {områdenOpen && (
-                <div className="pl-4 space-y-1">
+                <div className="pb-4 grid grid-cols-2 gap-x-4">
                   {områden.map((o) => (
                     <Link
                       key={o.href}
                       href={o.href}
-                      className="block px-3 py-2 text-sm text-gray-600 hover:text-[#2B74FC]"
+                      className="flex items-center h-11 text-base text-body"
                       onClick={() => setMobileOpen(false)}
                     >
                       {o.label}
@@ -348,10 +338,10 @@ export default function Header() {
                   ))}
                   <Link
                     href="/omraden"
-                    className="block px-3 py-2 text-sm font-semibold text-[#2B74FC]"
+                    className="flex items-center gap-1.5 h-11 text-base font-bold text-link"
                     onClick={() => setMobileOpen(false)}
                   >
-                    Alla områden →
+                    Alla områden <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
               )}
@@ -366,24 +356,30 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="block px-3 py-3 text-sm font-semibold text-gray-800 hover:text-[#2B74FC]"
+                className="flex items-center h-14 border-b border-line type-h5 text-ink"
                 onClick={() => setMobileOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/taktest"
-              className="block text-center mx-3 mt-3 px-4 py-3 rounded-full text-sm font-semibold border-2"
-              style={{
-                color: "var(--color-primary)",
-                borderColor: "var(--color-primary)",
-              }}
-              onClick={() => setMobileOpen(false)}
-            >
-              Gör vårt taktest
-            </Link>
-          </div>
+
+            <div className="mt-6 grid gap-3">
+              <Link
+                href="/taktest"
+                className={knappKlass({ variant: "secondary", full: true })}
+                onClick={() => setMobileOpen(false)}
+              >
+                Gör vårt taktest
+              </Link>
+              <a
+                href="tel:08283888"
+                className="flex items-center justify-center gap-2 h-12 type-h5 text-ink tabular-nums"
+              >
+                <Phone size={17} aria-hidden="true" className="text-action" />
+                08-28 38 88
+              </a>
+            </div>
+          </nav>
         </div>
       )}
     </header>

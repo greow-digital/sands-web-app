@@ -20,7 +20,7 @@ export default function TrustBadgesRow({
     <div
       className={`flex flex-wrap justify-center gap-2.5 sm:items-center sm:justify-start sm:gap-4 ${className}`}
     >
-      <div className="basis-[calc(50%-5px)] sm:basis-auto flex items-center justify-center gap-2.5 bg-white rounded-full px-4 sm:px-5 py-2.5 shadow-lg">
+      <div className="basis-[calc(50%-5px)] sm:basis-auto flex items-center justify-center gap-2.5 bg-white rounded-full px-4 sm:px-5 py-2.5 shadow-raised">
         <Image
           src="/images/brabyggare-badge.svg"
           alt="BraByggare 4.8 av 5, 54 omdömen"
@@ -29,7 +29,7 @@ export default function TrustBadgesRow({
           className="h-9 w-auto"
         />
       </div>
-      <div className="basis-[calc(50%-5px)] sm:basis-auto flex items-center justify-center gap-2.5 bg-white rounded-full px-3 py-1.5 shadow-lg">
+      <div className="basis-[calc(50%-5px)] sm:basis-auto flex items-center justify-center gap-2.5 bg-white rounded-full px-3 py-1.5 shadow-raised">
         <Image
           src="/images/kundfavorit-2025.png"
           alt="Offerta Kundfavorit 2025"
@@ -38,13 +38,12 @@ export default function TrustBadgesRow({
           className="h-10 w-auto"
         />
         <span
-          className="text-xs font-bold pr-2 leading-tight"
-          style={{ color: "var(--color-dark)" }}
+          className="text-xs font-bold pr-2 leading-tight text-ink"
         >
           Kundfavorit<br />2025
         </span>
       </div>
-      <div className="basis-[calc(50%-5px)] sm:basis-auto flex items-center justify-center sm:justify-start gap-2 bg-white rounded-full px-3 py-1.5 shadow-lg">
+      <div className="basis-[calc(50%-5px)] sm:basis-auto flex items-center justify-center sm:justify-start gap-2 bg-white rounded-full px-3 py-1.5 shadow-raised">
         <Image
           src="/images/monier-tatt-tak.jpg"
           alt="Monier Tätt tak-garanti"
@@ -53,8 +52,7 @@ export default function TrustBadgesRow({
           className="h-10 w-auto rounded-sm"
         />
         <span
-          className="text-xs font-bold pr-2 leading-tight"
-          style={{ color: "var(--color-dark)" }}
+          className="text-xs font-bold pr-2 leading-tight text-ink"
         >
           Upp till 30 års<br />garanti
         </span>

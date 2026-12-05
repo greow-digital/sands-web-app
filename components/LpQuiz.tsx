@@ -251,23 +251,23 @@ export default function LpQuiz({
   };
 
   const ruta = (aktiv: boolean) =>
-    `group w-full flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left transition-all active:scale-[0.99] ${
+    `group w-full flex items-center gap-3 rounded-option border px-4 py-3.5 text-left transition-[border-color,background-color,box-shadow,transform] duration-150 active:scale-[0.99] ${
       aktiv
-        ? "border-[#2B74FC] bg-[rgba(43,116,252,0.06)]"
-        : "border-gray-200 bg-white hover:border-gray-300"
+        ? "border-action bg-brand-soft ring-1 ring-action"
+        : "border-line-strong bg-white hover:border-control hover:shadow-raised"
     }`;
 
   const chip = (aktiv: boolean) =>
-    `rounded-2xl border-2 px-3 py-3.5 text-sm font-semibold transition-all active:scale-[0.98] ${
+    `rounded-option border px-3 py-3.5 text-[15px] font-bold transition-[border-color,background-color,box-shadow,transform] duration-150 active:scale-[0.98] ${
       aktiv
-        ? "border-[#2B74FC] bg-[rgba(43,116,252,0.06)]"
-        : "border-gray-200 bg-white hover:border-gray-300"
+        ? "border-action bg-brand-soft ring-1 ring-action"
+        : "border-line-strong bg-white hover:border-control hover:shadow-raised"
     }`;
 
   return (
     <div
       ref={ref}
-      className={`${scrollMt} rounded-[28px] bg-white shadow-[0_24px_70px_-24px_rgba(0,0,0,0.55)] ring-1 ring-black/5 p-5 sm:p-7`}
+      className={`${scrollMt} rounded-panel bg-white shadow-overlay ring-1 ring-black/5 p-5 sm:p-7`}
     >
       {/* Progress och tillbaka */}
       <div className="flex items-center gap-3 mb-3">
@@ -278,7 +278,7 @@ export default function LpQuiz({
               className="h-1.5 flex-1 rounded-full transition-colors duration-300"
               style={{
                 backgroundColor:
-                  i + 1 < steg ? "var(--color-primary)" : i + 1 === steg ? "rgba(43,116,252,0.45)" : "#E8EBF0",
+                  i + 1 < steg ? "var(--color-blue-600)" : i + 1 === steg ? "var(--color-blue-300)" : "var(--color-line)",
               }}
             />
           ))}
@@ -287,7 +287,7 @@ export default function LpQuiz({
           <button
             type="button"
             onClick={tillbaka}
-            className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-[#2B74FC]"
+            className="shrink-0 inline-flex items-center gap-1 text-[13px] font-semibold text-muted hover:text-action"
           >
             <ArrowLeft size={13} /> Tillbaka
           </button>
@@ -299,12 +299,11 @@ export default function LpQuiz({
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="text-[22px] font-extrabold tracking-[-0.02em] leading-tight outline-none"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+            className="type-h3 text-ink outline-none"
           >
             Vad behöver du hjälp med?
           </p>
-          <p className="text-sm text-gray-500 mt-1 mb-4">Tre snabba frågor, sedan får du en kostnadsfri offert.</p>
+          <p className="type-body-sm text-muted mt-1.5 mb-4">Tre snabba frågor, sedan får du en kostnadsfri offert.</p>
           <div className="space-y-2.5">
             {ARENDEN.map((a) => {
               const Ikon = a.icon;
@@ -312,18 +311,17 @@ export default function LpQuiz({
               return (
                 <button key={a.value} type="button" aria-pressed={aktiv} onClick={() => valjArende(a.value)} className={ruta(aktiv)}>
                   <span
-                    className="h-10 w-10 shrink-0 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: "rgba(43,116,252,0.08)", color: "var(--color-primary)" }}
+                    className="h-10 w-10 shrink-0 rounded-field flex items-center justify-center bg-blue-100 text-action"
                   >
                     <Ikon size={19} />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-bold text-[15px]" style={{ color: "var(--color-dark)" }}>
+                    <span className="block font-bold text-[15px] text-ink">
                       {a.label}
                     </span>
-                    <span className="block text-xs text-gray-500">{a.sub}</span>
+                    <span className="block text-[13px] text-muted">{a.sub}</span>
                   </span>
-                  <ChevronRight size={18} className="text-gray-300 group-hover:text-[#2B74FC]" />
+                  <ChevronRight size={18} className="text-control group-hover:text-action" />
                 </button>
               );
             })}
@@ -334,15 +332,14 @@ export default function LpQuiz({
       {steg === 2 && offertSpar && (
         <>
           {forval && (
-            <p className="text-xs font-semibold mb-1" style={{ color: "var(--color-primary)" }}>
+            <p className="text-xs font-bold mb-1 text-action">
               {arendeLabel}
             </p>
           )}
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="text-[22px] font-extrabold tracking-[-0.02em] leading-tight outline-none mb-4"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+            className="type-h3 text-ink outline-none mb-4"
           >
             Vilket tak har du idag?
           </p>
@@ -353,8 +350,7 @@ export default function LpQuiz({
                 type="button"
                 aria-pressed={taktyp === t.value}
                 onClick={() => valjTaktyp(t.value)}
-                className={chip(taktyp === t.value)}
-                style={{ color: "var(--color-dark)" }}
+                className={`${chip(taktyp === t.value)} text-ink`}
               >
                 {t.label}
               </button>
@@ -364,7 +360,7 @@ export default function LpQuiz({
             <button
               type="button"
               onClick={() => till(1)}
-              className="mt-4 text-xs font-medium text-gray-500 underline underline-offset-2"
+              className="mt-4 text-[13px] font-medium text-muted underline underline-offset-2"
             >
               Gäller det något annat?
             </button>
@@ -377,12 +373,11 @@ export default function LpQuiz({
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="text-[22px] font-extrabold tracking-[-0.02em] leading-tight outline-none"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+            className="type-h3 text-ink outline-none"
           >
             Hur stort är huset?
           </p>
-          <p className="text-sm text-gray-500 mt-1 mb-4">Boytan räcker, vi räknar om till takyta.</p>
+          <p className="type-body-sm text-muted mt-1.5 mb-4">Boytan räcker, vi räknar om till takyta.</p>
           <div className="grid grid-cols-2 gap-2.5">
             {STORLEKAR.map((s) => (
               <button
@@ -390,8 +385,7 @@ export default function LpQuiz({
                 type="button"
                 aria-pressed={storlek === s.value}
                 onClick={() => valjStorlek(s.value)}
-                className={chip(storlek === s.value)}
-                style={{ color: "var(--color-dark)" }}
+                className={`${chip(storlek === s.value)} text-ink`}
               >
                 {s.label}
               </button>
@@ -405,8 +399,7 @@ export default function LpQuiz({
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="text-[22px] font-extrabold tracking-[-0.02em] leading-tight outline-none mb-4"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+            className="type-h3 text-ink outline-none mb-4"
           >
             Hur vill du gå vidare?
           </p>
@@ -417,18 +410,17 @@ export default function LpQuiz({
               return (
                 <button key={u.value} type="button" aria-pressed={aktiv} onClick={() => valjUpplagg(u.value)} className={ruta(aktiv)}>
                   <span
-                    className="h-10 w-10 shrink-0 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: "rgba(43,116,252,0.08)", color: "var(--color-primary)" }}
+                    className="h-10 w-10 shrink-0 rounded-field flex items-center justify-center bg-blue-100 text-action"
                   >
                     <Ikon size={19} />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-bold text-[15px]" style={{ color: "var(--color-dark)" }}>
+                    <span className="block font-bold text-[15px] text-ink">
                       {u.label}
                     </span>
-                    <span className="block text-xs text-gray-500">{u.sub}</span>
+                    <span className="block text-[13px] text-muted">{u.sub}</span>
                   </span>
-                  <ChevronRight size={18} className="text-gray-300 group-hover:text-[#2B74FC]" />
+                  <ChevronRight size={18} className="text-control group-hover:text-action" />
                 </button>
               );
             })}
@@ -441,15 +433,14 @@ export default function LpQuiz({
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="text-[22px] font-extrabold tracking-[-0.02em] leading-tight outline-none"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+            className="type-h3 text-ink outline-none"
           >
             {baraPris ? "Få ditt prisförslag" : offertSpar ? "Få din offert med fast pris" : "Vart når vi dig?"}
           </p>
           {/* 13 av 16 som nådde formuläret 19–25 okt rörde aldrig ett fält.
               Texten säger vad som händer efter knappen, så att ett
               telefonsamtal inte kommer som en överraskning. */}
-          <p className="text-sm text-gray-600 mt-1 mb-3">
+          <p className="text-sm leading-5 text-muted mt-1 mb-3">
             {baraPris
               ? "Vi hör av oss så snart vi har fått din förfrågan."
               : "Vi ringer upp så snart vi har fått din förfrågan och bokar en kostnadsfri takkontroll."}
@@ -466,10 +457,9 @@ export default function LpQuiz({
               {[arendeLabel, taktypLabel, storlekLabel, upplaggLabel].filter(Boolean).map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#F5F8FF] px-2.5 py-1 text-xs font-semibold"
-                  style={{ color: "var(--color-dark)" }}
+                  className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-ink"
                 >
-                  <CheckCircle size={12} style={{ color: "var(--color-primary)" }} />
+                  <CheckCircle size={12} className="text-action" />
                   {t}
                 </span>
               ))}
@@ -494,18 +484,18 @@ export default function LpQuiz({
             adress={medAdress}
             ovanforKnapp={
               fortroende && (
-                <div className="rounded-xl bg-[#F5F8FF] px-4 py-3">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "var(--color-dark)" }}>
+                <div className="rounded-field bg-brand-soft px-4 py-3">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
                     <span className="inline-flex gap-0.5" aria-hidden="true">
                       {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} size={12} className="fill-yellow-400 text-yellow-400" />
+                        <Star key={i} size={12} className="fill-star text-star" />
                       ))}
                     </span>
                     {fortroende.betyg} av 5 · {fortroende.antal} omdömen
                   </p>
-                  <p className="text-[13px] text-gray-700 leading-snug mt-1.5">
+                  <p className="text-[13px] text-body leading-snug mt-1.5">
                     &rdquo;{fortroende.citat.text}&rdquo;{" "}
-                    <span className="text-gray-500">
+                    <span className="text-muted">
                       {fortroende.citat.namn}
                       {fortroende.citat.ort ? `, ${fortroende.citat.ort}` : ""}
                     </span>
@@ -531,27 +521,27 @@ export default function LpQuiz({
               })
             }
           />
-          <p className="text-[11px] text-gray-500 text-center mt-3">
+          <p className="text-xs text-muted text-center mt-3">
             Kostnadsfritt · Utan förpliktelser · Svar inom 24 timmar
           </p>
 
           {/* Listan beskriver offerten efter takkontrollen, så den visas
               inte för den som valt endast prisförslag. */}
           {offertSpar && !baraPris && (
-            <div className="mt-5 pt-4 border-t border-gray-100">
-              <p className="text-xs font-bold mb-2" style={{ color: "var(--color-dark)" }}>
+            <div className="mt-5 pt-4 border-t border-line">
+              <p className="text-xs font-bold mb-2 text-ink">
                 Det här ingår i offerten
               </p>
               <ul className="space-y-1.5">
                 {I_OFFERTEN.map((t) => (
-                  <li key={t} className="flex items-start gap-2 text-[13px] text-gray-700">
-                    <CheckCircle size={15} className="shrink-0 mt-0.5" style={{ color: "var(--color-primary)" }} />
+                  <li key={t} className="flex items-start gap-2 text-[13px] text-body">
+                    <CheckCircle size={15} className="shrink-0 mt-0.5 text-action" />
                     {t}
                   </li>
                 ))}
               </ul>
               {taktyp === "eternit" && (
-                <p className="text-xs text-gray-500 leading-relaxed mt-3">
+                <p className="text-xs text-muted leading-relaxed mt-3">
                   Eternit saneras innan det nya taket läggs. Du får ett fast pris
                   för båda delarna efter takkontrollen.
                 </p>
