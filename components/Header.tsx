@@ -104,16 +104,29 @@ export default function Header({
             {/* Hela loggan även på mobil (beslut 19 okt 2026), i stället för
                 bara ikonen. Något lägre där, så att den ryms bredvid
                 knappen och menyn på en 375 px skärm. */}
-            <Image
-              src="/images/logo-sandsentreprenad.svg"
-              alt="Sands Entreprenad"
-              width={337}
-              height={44}
-              priority
-              className={`h-5 sm:h-6 lg:h-7 w-auto transition-[filter] duration-300 ${
-                ljus ? "invert brightness-200" : ""
-              }`}
-            />
+            <span className="relative block">
+              <Image
+                src="/images/logo-sandsentreprenad.svg"
+                alt="Sands Entreprenad"
+                width={337}
+                height={44}
+                priority
+                className={`h-5 sm:h-6 lg:h-7 w-auto transition-opacity duration-300 ${ljus ? "opacity-0" : ""}`}
+              />
+              {/* Egen vit fil över mörk hero (dec 2026). Tidigare vändes
+                  den mörka loggan med ett filter, vilket gav en gråaktig
+                  och suddig logga. */}
+              {overHero && (
+                <Image
+                  src="/images/logo-sandsentreprenad-vit.svg"
+                  alt=""
+                  width={337}
+                  height={44}
+                  priority
+                  className={`absolute inset-0 h-full w-auto transition-opacity duration-300 ${ljus ? "" : "opacity-0"}`}
+                />
+              )}
+            </span>
           </Link>
 
           {/* Desktop nav */}

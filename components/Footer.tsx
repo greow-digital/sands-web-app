@@ -60,11 +60,11 @@ export default function Footer() {
             <div className="flex flex-col justify-center">
               <Link href="/" className="inline-block mb-8 self-start" aria-label="Sands Entreprenad, startsida">
                 <Image
-                  src="/images/logo-sandsentreprenad.svg"
+                  src="/images/logo-sandsentreprenad-vit.svg"
                   alt="Sands Entreprenad"
                   width={337}
                   height={44}
-                  className="h-7 w-auto invert brightness-200"
+                  className="h-7 w-auto"
                 />
               </Link>
               <h2 className="type-h2 text-white mb-8">Hitta till oss</h2>

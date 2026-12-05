@@ -148,11 +148,11 @@ export default async function Landningssida({
             <div className="flex items-center justify-between mb-5 lg:mb-14">
               <Link href="/" aria-label="Sands Entreprenad, till startsidan">
                 <Image
-                  src="/images/logo-sandsentreprenad.svg"
+                  src="/images/logo-sandsentreprenad-vit.svg"
                   alt="Sands Entreprenad"
                   width={180}
                   height={32}
-                  className="h-6 lg:h-7 w-auto brightness-0 invert"
+                  className="h-6 lg:h-7 w-auto"
                 />
               </Link>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs text-white ring-1 ring-white/15">
