@@ -115,6 +115,8 @@ Glasrutorna är beslutade (beslut 1). Kontaktfälten är desamma som i dag: tele
 - `basta-taklaggare-stockholm` (884 rader, köpguiden).
 - `integritetspolicy`, `not-found`.
 
+**Byggt 5 dec 2026.** Om oss, Vår process, Kontakt, köpguiden och blogginläggen har mörk hero med bild och genomskinlig meny. FAQ, bloggens översikt och integritetspolicyn har den krämvita. Nyckeltalen ligger som glasrutor i heron (`sektioner/Nyckeltal`). Blogginlägget har text i läsbredd, uppmaning efter andra stycket (om artikeln inte redan har en egen) och formuläret i högerkanten, sist på mobil. Tabeller i inlägg använder `Tabell`. Kontaktformuläret är glasfält, med samma fält, samma händelse (`form_start`, `kontakt`) och samma anrop som förut. Innehåll, JSON-LD och metadata är oförändrade.
+
 ### Fas H. Städning och kontroll
 
 - Gamla färgvariabler (`--color-primary`, `--color-dark` med flera) och gamla klasser tas bort. `npm run regelkoll -- --alla` ska vara rent.

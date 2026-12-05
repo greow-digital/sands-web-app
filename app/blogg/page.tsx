@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Calendar } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import Pilbricka from "@/components/ui/Pilbricka";
 import { artiklar } from "@/lib/blogg";
 import { pageMeta } from "@/lib/seo";
 
@@ -15,10 +15,26 @@ export const metadata: Metadata = pageMeta({
     "Guider och artiklar om takbyte, materialval, ROT-avdrag och underhåll. Läs vad det kostar, hur länge tak håller och vilket material som passar din villa.",
 });
 
+const datum = (d: string) =>
+  new Date(d).toLocaleDateString("sv-SE", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
 export default function BloggPage() {
+  // Nyast först. Listan följde tidigare arrayordningen, vilket begravde
+  // nypublicerade artiklar längst ned under flera år gamla inlägg.
+  const [forst, ...ovriga] = [...artiklar].sort((a, b) => b.datum.localeCompare(a.datum));
+
   return (
     <>
       <Header />
+      {/*
+        /blogg, omgjord dec 2026 (fas G). Den senaste artikeln är en stor
+        bildpanel med texten ovanpå. Övriga är bildkort som lyfter vid
+        hover. Samma artiklar, samma ordning (nyast först).
+      */}
       <main className="pt-16 lg:pt-20 bg-white">
         <PageHero
           eyebrow="Kunskapsbank"
@@ -28,72 +44,76 @@ export default function BloggPage() {
           breadcrumbs={[{ label: "Hem", href: "/" }, { label: "Blogg" }]}
         />
 
-        <section className="py-20 lg:py-28">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {/* Nyast först. Listan följde tidigare arrayordningen, vilket
-                  begravde nypublicerade artiklar längst ned under flera år
-                  gamla inlägg. */}
-              {[...artiklar]
-                .sort((a, b) => b.datum.localeCompare(a.datum))
-                .map((a) => (
+        <section className="py-[72px] lg:py-28 bg-cream border-t border-cream-strong">
+          <div className="ram">
+            {forst && (
+              <Link
+                href={`/blogg/${forst.slug}`}
+                className="fram pa-morkt group relative flex min-h-[460px] lg:min-h-[560px] items-end overflow-hidden rounded-panel bg-navy text-white mb-5 lg:mb-8"
+              >
+                {forst.image && (
+                  <Image
+                    src={forst.image}
+                    alt={forst.imageAlt ?? forst.titel}
+                    fill
+                    loading="eager"
+                    fetchPriority="high"
+                    sizes="(max-width: 1320px) 100vw, 1320px"
+                    className="object-cover transition-transform duration-700 ease-sands group-hover:scale-[1.04]"
+                  />
+                )}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(0deg, rgba(6,18,42,0.96) 0%, rgba(6,18,42,0.72) 38%, rgba(6,18,42,0.12) 72%)",
+                  }}
+                  aria-hidden="true"
+                />
+                <Pilbricka className="absolute top-5 right-5 lg:top-7 lg:right-7" />
+                <div className="relative p-6 sm:p-9 lg:p-14 max-w-4xl">
+                  <p className="type-eyebrow flex flex-wrap items-center gap-x-2.5 gap-y-1 text-white/85 mb-4">
+                    <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
+                    {forst.kategori}
+                    <span className="text-white/45" aria-hidden="true">/</span>
+                    <span className="text-white/70">{forst.lästid}</span>
+                  </p>
+                  <h2 className="type-h2 text-white">{forst.titel}</h2>
+                  <p className="type-body-lg text-white/85 mt-4 max-w-2xl line-clamp-3">{forst.ingress}</p>
+                  <p className="type-caption text-white/60 mt-5">{datum(forst.datum)}</p>
+                </div>
+              </Link>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-8">
+              {ovriga.map((a) => (
                 <Link
                   key={a.slug}
                   href={`/blogg/${a.slug}`}
-                  className="block rounded-2xl border border-gray-100 hover:border-[#2B74FC] transition-colors group overflow-hidden"
+                  className="fram group flex flex-col overflow-hidden rounded-panel bg-white border border-cream-strong transition-[transform,box-shadow] duration-300 ease-sands hover:-translate-y-1.5 hover:shadow-float"
                 >
                   {a.image && (
-                    <div className="relative aspect-[16/9] bg-gray-100">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-navy">
                       <Image
                         src={a.image}
                         alt={a.imageAlt ?? a.titel}
                         fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 420px"
+                        className="object-cover transition-transform duration-700 ease-sands group-hover:scale-105"
                       />
+                      <Pilbricka className="absolute top-4 right-4" />
                     </div>
                   )}
-                  <div className="p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <span
-                      className="text-xs font-semibold px-2.5 py-1 rounded-full"
-                      style={{
-                        backgroundColor: "rgba(43,116,252,0.08)",
-                        color: "var(--color-primary)",
-                      }}
-                    >
+                  <div className="flex flex-1 flex-col p-6 lg:p-8">
+                    <p className="type-eyebrow flex flex-wrap items-center gap-x-2.5 gap-y-1 text-muted mb-4">
+                      <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
                       {a.kategori}
-                    </span>
-                    <span className="text-xs text-gray-400">{a.lästid}</span>
-                  </div>
-                  <h2
-                    className="text-lg font-bold mb-3 group-hover:text-[#2B74FC] transition-colors"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
-                    {a.titel}
-                  </h2>
-                  <p className="text-[15px] text-gray-500 leading-relaxed mb-5 line-clamp-3">
-                    {a.ingress}
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1 text-xs text-gray-400">
-                      <Calendar size={11} />
-                      {new Date(a.datum).toLocaleDateString("sv-SE", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
-                    </span>
-                    <span
-                      className="inline-flex items-center gap-1 text-xs font-semibold"
-                      style={{ color: "var(--color-primary)" }}
-                    >
-                      Läs mer <ArrowRight size={11} />
-                    </span>
-                  </div>
+                      <span className="text-line-strong" aria-hidden="true">/</span>
+                      <span className="text-subtle">{a.lästid}</span>
+                    </p>
+                    <h2 className="type-h3 text-ink">{a.titel}</h2>
+                    <p className="type-body text-muted mt-3 line-clamp-3">{a.ingress}</p>
+                    <p className="type-caption text-subtle mt-auto pt-6">{datum(a.datum)}</p>
                   </div>
                 </Link>
               ))}

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import AvslutCta from "@/components/sektioner/AvslutCta";
+import Etikett from "@/components/ui/Etikett";
+import { Bock } from "@/components/Byggblock";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -82,13 +83,19 @@ const howToLd = {
 export default function VarProcessPage() {
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20 bg-white">
+      <Header overHero />
+      {/*
+        /var-process, omgjord dec 2026 (fas G). Stegen är desamma. De står
+        som en numrerad följd med stora sandfärgade siffror, och bilden
+        följer med i vänsterkanten medan man läser.
+      */}
+      <main className="bg-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(howToLd) }}
         />
         <PageHero
+          underMeny
           eyebrow="Hur vi jobbar"
           title="Vår"
           titleAccent="process"
@@ -97,104 +104,66 @@ export default function VarProcessPage() {
             { label: "Hem", href: "/" },
             { label: "Vår process" },
           ]}
+          backgroundImage="/images/process-takomlaggning-bromma.jpg"
+          imageAlt="Villa i Bromma med ställning runt huset under en takomläggning, sedd uppifrån"
         />
 
-        <section className="py-20 lg:py-28">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-16 items-start">
-              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-gray-100 lg:sticky lg:top-28">
-                <Image
-                  src="/images/hero-sands-construction.jpg"
-                  alt="Sands Entreprenad takläggare i arbete"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
+        <section className="luft bg-white">
+          <div className="ram">
+            <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-24 items-start">
+              <div className="fram relative lg:sticky lg:top-28">
+                <span
+                  className="absolute -bottom-4 -left-4 lg:-bottom-6 lg:-left-6 h-2/3 w-2/3 rounded-panel bg-sand"
+                  aria-hidden="true"
                 />
+                <div className="group relative aspect-[4/3] lg:aspect-[4/5] rounded-panel overflow-hidden bg-navy">
+                  <Image
+                    src="/images/hero-sands-construction.jpg"
+                    alt="Sands Entreprenad takläggare i arbete"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover transition-transform duration-700 ease-sands group-hover:scale-[1.04]"
+                  />
+                </div>
               </div>
 
-              <div className="space-y-12">
+              <ol>
                 {steg.map((s) => (
-                  <div
+                  <li
                     key={s.num}
-                    className="pb-12 border-b border-gray-100 last:border-b-0 last:pb-0"
+                    className="fram lg:grid lg:grid-cols-[150px_1fr] lg:gap-x-6 py-10 lg:py-16 border-t border-line first:border-t-0 first:pt-0 last:pb-0"
                   >
-                    <div className="flex items-baseline gap-4 mb-3">
-                      <div
-                        className="text-3xl font-extrabold"
-                        style={{
-                          fontFamily: "var(--font-heading)",
-                          color: "var(--color-primary)",
-                        }}
-                      >
-                        {s.num}
-                      </div>
-                      <div>
-                        <h2
-                          className="text-2xl font-bold"
-                          style={{
-                            fontFamily: "var(--font-heading)",
-                            color: "var(--color-dark)",
-                          }}
-                        >
-                          {s.title}
-                        </h2>
-                        <p
-                          className="text-sm font-semibold"
-                          style={{ color: "var(--color-primary)" }}
-                        >
-                          {s.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 leading-relaxed mb-5">
-                      {s.text}
+                    <p
+                      className="text-[64px] lg:text-[104px] leading-[0.8] font-extrabold tracking-[-0.05em] tabular-nums text-sand mb-6 lg:mb-0"
+                      aria-hidden="true"
+                    >
+                      {s.num}
                     </p>
-                    <ul className="grid sm:grid-cols-2 gap-2.5">
-                      {s.bullets.map((b) => (
-                        <li
-                          key={b}
-                          className="flex items-start gap-3 text-sm text-gray-700"
-                        >
-                          <CheckCircle
-                            size={15}
-                            className="shrink-0 mt-0.5"
-                            style={{ color: "var(--color-primary)" }}
-                          />
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                    <div>
+                      <h2 className="type-h2 text-ink">{s.title}</h2>
+                      <Etikett className="mt-4 mb-5">{s.subtitle}</Etikett>
+                      <p className="type-body-lg text-muted max-w-[60ch]">{s.text}</p>
+                      <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3 mt-7">
+                        {s.bullets.map((b) => (
+                          <li key={b} className="flex items-start gap-3 type-body-sm text-body">
+                            <Bock />
+                            {b}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section className="py-16 border-t border-gray-100 text-center">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2
-              className="text-[26px] lg:text-[36px] font-extrabold tracking-[-0.02em] mb-4"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Redo att starta steg 1?
-            </h2>
-            <p className="text-gray-600 mb-8">
-              Boka ett kostnadsfritt hembesök, vi inspekterar ditt tak och ger
-              dig ett fast pris utan förbindelser.
-            </p>
-            <Link
-              href="/offert"
-              className="inline-flex items-center gap-2 px-9 py-[18px] rounded-full text-white font-semibold text-base transition-all hover:scale-[1.02]"
-              style={{ backgroundColor: "var(--color-primary)" }}
-            >
-              Boka kostnadsfri takkontroll <ArrowRight size={14} />
-            </Link>
-          </div>
-        </section>
+        <AvslutCta
+          etikett="Kostnadsfritt, utan förbindelser"
+          rubrik="Redo att starta steg 1?"
+          ingress="Boka ett kostnadsfritt hembesök, vi inspekterar ditt tak och ger dig ett fast pris utan förbindelser."
+        />
       </main>
       <Footer />
     </>
