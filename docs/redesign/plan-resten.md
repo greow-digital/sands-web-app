@@ -1,0 +1,145 @@
+# Redesign av sandsab.se: plan för det som återstår
+
+Skriven 5 dec 2026. Ersätter avsnitt 5 till 7 i `audit-och-plan.md`. Auditen och siffrorna där (avsnitt 1 till 4) gäller fortfarande.
+
+## Läget
+
+Allt ligger på grenen `claude/awesome-cerf-hijnpl`. Ingen PR är öppnad och inget är släppt.
+
+**Klart i det nya uttrycket**
+
+| Del | Filer |
+| --- | --- |
+| Grunden: färger, radier, skuggor, textstilar, Manrope överallt | `app/globals.css`, `app/layout.tsx` |
+| Knappar, sektionsrubrik, svepbar rad | `components/ui/` |
+| Meny (med genomskinligt läge över mörk hero) och sidfot | `Header`, `Footer` |
+| Fast mobilknapp | `MobileCTA` |
+| Startsidan, alla sektioner | `app/page.tsx`, `LatestProjekt`, `TaktestCta`, `OffertStart` |
+| Offertflödet och /offert | `app/offert/page.tsx`, `LpQuiz` (mörkt tema), `LeadForm` (mörkt läge) |
+| Flödestester för startsidan och /offert | `e2e/startsida.spec.ts`, `e2e/offert.spec.ts` |
+
+**Halvvägs.** `LeadForm` (ljust läge), `LpQuiz` (ljust tema på /lp), `Byggblock` och `TrustBadgesRow` har nya färger och radier men gammal form. De syns på sidor som i övrigt är orörda.
+
+**Orört.** 21 sidmallar och ett tjugotal komponenter, se faserna nedan. De har vit meny, grå ytor, gamla rubrikstorlekar och ramen på 1200 px.
+
+## Uttrycket som gäller
+
+Det här är vad startsidan och /offert slog fast. Resten av sajten ska följa det.
+
+- **Ytor:** marinblått (`navy`, `navy-deep`), krämvitt (`cream`) och vitt bär sektionerna. Inga ljusgrå ytor.
+- **Accent:** tegelrött för det som ska sticka ut i text (nyckelord i rubrik, numrering, "kr", förloppslinje). Sands-blått (`action`) bara på knappar.
+- **Bilder:** stora, i full bredd eller som höga kort med text ovanpå. Hero är en skymningsbild med marinblå toning från vänster och genomskinlig meny.
+- **Glas på mörkt:** val, fält och faktarutor på mörk yta är genomskinliga rutor med tunn ljus kant. Det valda blir helt vitt med blå bock.
+- **Knappar:** pill med pilen i en rund bricka som glider igenom vid hover.
+- **Etikett över rubrik:** tegelröd punkt eller linje och versaler.
+- **Rörelse:** sektioner tonar in vid skroll, kort lyfter eller fylls vid hover, bilder zoomar långsamt. Allt stängs av för den som bett om mindre rörelse.
+- **Inga generiska ikoner** som dekoration. Numrering, bilder och loggor gör jobbet.
+- **Loggor:** plattformarnas och Moniers egna märken där de nämns.
+- **Ram:** 1320 px (`ram`), sektionsluft via `luft`.
+
+## Regler som inte ändras
+
+- Innehållet flyttas, det skrivs inte om. Texter, priser, FAQ, JSON-LD, URL:er och metadata följer med oförändrade. Varje ny rad text och varje struken dubblett redovisas.
+- `/tack` och gtag-koden rörs inte. Händelsenamn och formId behålls.
+- `SEO.md` läses före varje sida. H1, synonymer, öppna FAQ-svar och priser ur `lib/material.ts` gäller.
+- Hero-bilden är LCP: laddas direkt med hög prioritet.
+- Ändras ett flöde uppdateras flödestestet i samma commit.
+- Efter varje fas: typkontroll, lint, `npm run regelkoll`, flödestester, och skärmbilder på 375 px och 1440 px.
+
+## Faserna
+
+Ordningen följer var trafiken och pengarna finns (auditen, avsnitt 1). Varje fas avslutas med en förhandsvisning som du godkänner innan nästa börjar.
+
+### Fas A. Gemensamma byggstenar
+
+Görs först, eftersom varje sida efteråt mest blir montering.
+
+- `PageHero` i två lägen: mörk med bild (som startsidan) och krämvit utan bild för textsidor. Används av 16 sidor i dag.
+- Offertstart för undersidor: samma glasrutor som i startsidans hero, med förvalt ärende per sida och egen källa i spårningen.
+- `LeadForm` i ljust läge: samma fält, ny form (större fält, pillknapp med bricka).
+- `OmdomenInline` och `ReviewCarousel`: omdömeskorten från startsidan med plattformarnas loggor.
+- `OmradenInline`: områdena som marinblå sektion med etiketter, som på startsidan.
+- `RelateradeProjekt`: bildkort med text ovanpå.
+- `FormPromise`, `TakkontrollInlineCta`, `TaktestInlineCta`, `SeasonBanner`, `SourcesFooter`, `PartnerLink`.
+- Nya delade delar: tabell som fungerar på 375 px (pris- och livslängdstabeller), numrerade stegkort, bild med text bredvid, FAQ-sektion, avslutande CTA på bild.
+
+Klart när: en intern översiktssida (noindex, utanför sitemap) visar alla byggstenar, och inga sidor har gått sönder.
+
+### Fas B. /priser och /taktest
+
+Största ingångssidan (1 089 sessioner på 90 dagar) och sämst konvertering på mobil (0,3 %).
+
+- `app/priser/page.tsx` (546 rader): hero, prisinnehåll, tabeller, FAQ.
+- `components/Offertflode.tsx` (715 rader): takräknaren i det nya uttrycket. Knappen "Få gratis offert" behålls.
+- `app/taktest/page.tsx` och `TaktestWidget` (866 rader).
+- Fyndet K1 ur auditen rättas här: pris och kontakt ska synas i samma skärm på mobil när resultatet visas.
+
+Klart när: `e2e/priser.spec.ts` är grönt och resultatsteget ryms på 375×667.
+
+### Fas C. Landningssidan /lp
+
+Betald trafik, 435 sessioner.
+
+- `app/lp/[variant]/page.tsx`, `LpStickyCta`, `ForeEfter`, och resterna i `Byggblock` (`Omdomen`, `Priskort`, `Garantiband`, `Tidslinje`).
+- Frågeflödet behåller sitt läge på sidan (ingen meny, flödet direkt), men får glasrutorna och det mörka formulärsteget.
+- Kravet i `e2e/landningssida.spec.ts` att knappen i kontaktsteget syns utan skroll på 375×667 ska fortsätta gälla.
+
+Kräver beslut 1 nedan.
+
+### Fas D. Tjänstesidorna
+
+- `app/tjanster/[slug]/page.tsx` (584 rader, mall för 19 tjänster ur `lib/tjanster.ts`).
+- `app/tjanster/taklaggning/page.tsx` (1 232 rader, sajtens tyngsta sida). Tre formulär blir två: offertstart i hero och formulär i avslutningen.
+- `app/tjanster/takbesiktning/page.tsx` (596 rader).
+- `app/tjanster/page.tsx` (276 rader): tjänsterna som bildkort, som taktyperna på startsidan.
+- JSON-LD (RoofingContractor och FAQPage) och synonymerna kontrolleras per sida.
+
+### Fas E. Områden
+
+- `app/omraden/[slug]/page.tsx` (510 rader, mall för alla orter), `app/omraden/norrtalje/page.tsx` (573 rader), `app/omraden/page.tsx`.
+- Norrtälje konverterar bäst på sajten (16,7 %). Den byggs om sist i fasen och med samma ordning på innehållet som i dag.
+
+### Fas F. Projekt och omdömen
+
+- `app/projekt/page.tsx`, `app/projekt/[slug]/page.tsx` (567 rader), `ProjektKarta`, `ProjektCardVideo`.
+- `app/omdomen/page.tsx`.
+- Projektlistan får filter per taktyp och laddar fler i stället för att visa allt. Omdömen får filter per plattform.
+- Sanity nås inte från molnmiljön, så de här sidorna granskas mot påhittade testdata lokalt och måste ses i förhandsvisningen innan de godkänns.
+
+### Fas G. Övriga sidor
+
+- `om-oss`, `var-process`, `faq`, `kontakt`.
+- `blogg` och `blogg/[slug]` (439 rader): läsbar artikelmall, CTA efter andra stycket och i slutet.
+- `basta-taklaggare-stockholm` (884 rader, köpguiden).
+- `integritetspolicy`, `not-found`.
+
+### Fas H. Städning och kontroll
+
+- Gamla färgvariabler (`--color-primary`, `--color-dark` med flera) och gamla klasser tas bort. `npm run regelkoll -- --alla` ska vara rent.
+- Komponenter som inte används tas bort efter kontroll: `HeroVideo`, `InstagramFeed`, `Referensprojekt`, `StatsRow`, `TrustPillars`.
+- Tillgänglighet: rubriknivåer, fokus, tangentbord, kontrast på mörka ytor.
+- PageSpeed på mobil för startsidan, /priser, /lp/taklaggare, /offert och en tjänstesida, jämfört med före.
+- Designsystem-artefakten uppdateras så att den visar det som faktiskt byggdes.
+- `SEO.md` och `CLAUDE.md` uppdateras där besluten ändrat reglerna.
+
+## Kvar på det som redan är byggt
+
+- Startsidan är ungefär 15 900 px på mobil. Målet i auditen var 12 000. Sidfoten och de öppna FAQ-svaren är störst.
+- BraByggares och Offertas rena logotyper saknas (vi har bara märkena), och Moniers märke är 170 px brett. Bättre filer behövs.
+- Autofyll i de mörka fälten är inte provat i en riktig webbläsare.
+- Allt är granskat lokalt. Förhandsvisningen bör ses på en riktig telefon innan något släpps.
+
+## Beslut som behövs
+
+1. **Ska /lp få glasrutorna?** Rekommendation: ja, i fas C, så att annonstrafiken möter samma uttryck som resten.
+2. **Offertstart i hero på undersidor, eller formulär som i dag?** Tjänste- och områdessidor har ett kort formulär i hero. Rekommendation: offertstart som på startsidan, och det korta formuläret kvar i avslutningen.
+3. **Hur släpps det?** Sajten är i ett mellanläge tills fas D är klar. Rekommendation: en PR mot `main` när A till D är godkända, sedan E till H som egna PR:er.
+4. **Mätning av flytten till /offert.** Andelen som går från startsidans hero till /offert och sedan skickar bör följas de första fyra veckorna efter släpp. Blir den sämre än dagens 3,4 % på startsidan läggs flödet tillbaka i heron.
+5. **Får fälten ändras?** Auditens största möjliga vinst är ett kortare kontaktsteg (bara telefon först). Det går emot beslutet 27 okt om telefon och e-post. Inget ändras utan ditt besked.
+
+## Det här ingår inte
+
+- `/tack` och konverteringskoden.
+- Ny copy utöver korta etiketter, nya sidor, ändrade URL:er.
+- Sanity-schemat och studion.
+- Annonskonton och sökord.
