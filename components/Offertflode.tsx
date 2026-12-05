@@ -129,10 +129,10 @@ function ValLista({
             type="button"
             aria-pressed={aktiv}
             onClick={() => onVal(v.value)}
-            className={`${knappCls(aktiv)} min-h-[60px] !justify-start pl-4 pr-9 text-left`}
+            className={`${knappCls(aktiv)} min-h-[60px] !justify-start pl-3.5 sm:pl-4 pr-8 sm:pr-9 text-left`}
           >
             <Valbock aktiv={aktiv} />
-            <span className="text-[15px] font-bold leading-tight">{v.label}</span>
+            <span className="text-[14px] sm:text-[15px] font-bold leading-tight">{v.label}</span>
           </button>
         );
       })}
