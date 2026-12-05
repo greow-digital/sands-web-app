@@ -8,7 +8,7 @@ import OmdomenInline from "@/components/OmdomenInline";
 import TrustBadgesRow from "@/components/TrustBadgesRow";
 import { Bock, Stjarnor } from "@/components/Byggblock";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { AVG_RATING, TOTAL_REVIEWS, formularFortroende, takTestimonials } from "@/lib/testimonials";
+import { AVG_RATING, TOTAL_REVIEWS, takTestimonials } from "@/lib/testimonials";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -113,7 +113,7 @@ export default async function OffertPage({
             <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-10 lg:gap-20 items-start">
               <div className="min-w-0">
                 <div id="formular">
-                  <LpQuiz plats={plats} tema="mork" forval={forval} fortroende={formularFortroende} />
+                  <LpQuiz plats={plats} tema="mork" forval={forval} />
                 </div>
               </div>
 

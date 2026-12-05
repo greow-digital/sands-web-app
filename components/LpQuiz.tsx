@@ -634,13 +634,14 @@ export default function LpQuiz({
             // många leads vill skriva något själva, och svaren från flödet
             // slås ihop med texten i LeadForm.
             showMessage
-            // Fritexten ligger bakom en länk under knappen.
-            meddelandeSomLank
+            // Fritexten ligger bakom en länk under knappen. På /offert är
+            // fältet öppet direkt och omdömet borta (dec 2026).
+            meddelandeSomLank={!mork}
             adress={medAdress}
             ovanforKnapp={
-              fortroende && (
-                <div className={mork ? "rounded-option border border-white/15 bg-white/[0.07] px-4 py-3.5" : "rounded-field bg-brand-soft px-4 py-3"}>
-                  <p className={`flex items-center gap-1.5 text-xs font-semibold ${mork ? "text-white" : "text-ink"}`}>
+              fortroende && !mork && (
+                <div className="rounded-field bg-brand-soft px-4 py-3">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
                     <span className="inline-flex gap-0.5" aria-hidden="true">
                       {Array.from({ length: 5 }).map((_, i) => (
                         <Star key={i} size={12} className="fill-star text-star" />
@@ -648,9 +649,9 @@ export default function LpQuiz({
                     </span>
                     {fortroende.betyg} av 5 · {fortroende.antal} omdömen
                   </p>
-                  <p className={`leading-snug mt-1.5 ${mork ? "text-[14px] text-white/85" : "text-[13px] text-body"}`}>
+                  <p className="text-[13px] text-body leading-snug mt-1.5">
                     &rdquo;{fortroende.citat.text}&rdquo;{" "}
-                    <span className={mork ? "text-white/60" : "text-muted"}>
+                    <span className="text-muted">
                       {fortroende.citat.namn}
                       {fortroende.citat.ort ? `, ${fortroende.citat.ort}` : ""}
                     </span>
