@@ -9,23 +9,28 @@ import { ArrowRight } from "lucide-react";
   - secondary: handling bredvid en primär, eller ensam på ljus yta.
   - inverse: vit knapp på mörk eller blå yta.
   - outline-inverse: sekundär handling på mörk eller blå yta.
+  - glas: sekundär handling bredvid en primär på mörk yta eller bild.
+
+  knapp-primar och knapp-glas är märken som app/globals.css hänger
+  toningen, glöden och glasets ljuskant på (dec 2026).
 
   Texten sätts av sidan och följer CTA-reglerna i CLAUDE.md.
 */
 
-type Variant = "primary" | "secondary" | "inverse" | "outline-inverse";
+type Variant = "primary" | "secondary" | "inverse" | "outline-inverse" | "glas";
 type Size = "lg" | "md" | "sm";
 
 const BAS =
   "group/knapp inline-flex items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-sands active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none";
 
 const VARIANT: Record<Variant, string> = {
-  primary: "bg-action text-white shadow-action hover:bg-action-hover",
+  primary: "knapp-primar bg-action text-white shadow-action hover:bg-action-hover",
   secondary:
     "bg-white text-ink border border-line-strong hover:border-ink",
   inverse: "bg-white text-ink hover:bg-cream",
   "outline-inverse":
     "border border-white/45 text-white hover:bg-white hover:text-ink",
+  glas: "knapp-glas border border-white/30 bg-white/10 text-white backdrop-blur-md hover:border-white/55 hover:bg-white/[0.18]",
 };
 
 // Pilen sitter i en rund bricka som glider åt höger när man pekar på knappen.
@@ -34,6 +39,7 @@ const BRICKA: Record<Variant, string> = {
   secondary: "bg-ink text-white",
   inverse: "bg-action text-white",
   "outline-inverse": "bg-white text-ink",
+  glas: "bg-white/15 text-white",
 };
 
 function Pil({ variant = "primary", size = "md" }: { variant?: Variant; size?: Size }) {

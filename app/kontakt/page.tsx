@@ -160,7 +160,7 @@ function KontaktForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="group/knapp w-full h-14 pl-8 pr-2.5 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center justify-between gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70"
+        className="group/knapp knapp-primar w-full h-14 pl-8 pr-2.5 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center justify-between gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70"
       >
         {isSubmitting ? "Skickar..." : "Skicka meddelande"}
         <span

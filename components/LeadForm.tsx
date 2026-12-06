@@ -665,8 +665,8 @@ export default function LeadForm({
           disabled={isSubmitting}
           className={
             mork
-              ? `group/knapp w-full ${kompakt ? "h-12 pr-1.5 justify-between" : "sm:w-auto h-14 pr-2.5 justify-center"} pl-8 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
-              : `group/knapp w-full ${kompakt ? "h-12 pr-1.5 text-base" : "h-14 pr-2.5 text-[17px]"} pl-8 rounded-full bg-action text-white font-bold inline-flex items-center justify-between gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
+              ? `group/knapp knapp-primar w-full ${kompakt ? "h-12 pr-1.5 justify-between" : "sm:w-auto h-14 pr-2.5 justify-center"} pl-8 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
+              : `group/knapp knapp-primar w-full ${kompakt ? "h-12 pr-1.5 text-base" : "h-14 pr-2.5 text-[17px]"} pl-8 rounded-full bg-action text-white font-bold inline-flex items-center justify-between gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
           }
         >
           {isSubmitting

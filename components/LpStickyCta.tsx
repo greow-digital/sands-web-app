@@ -46,7 +46,7 @@ export default function LpStickyCta({ betyg, antal }: { betyg: string; antal: nu
       <a
         href="#formular"
         tabIndex={forbi ? 0 : -1}
-        className="w-full h-12 pl-7 pr-1.5 inline-flex items-center justify-between gap-3 rounded-full bg-action text-[15px] font-bold text-white shadow-action active:scale-[0.99] transition-transform"
+        className="knapp-primar w-full h-12 pl-7 pr-1.5 inline-flex items-center justify-between gap-3 rounded-full bg-action text-[15px] font-bold text-white shadow-action active:scale-[0.99] transition-transform"
       >
         {text}
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-action" aria-hidden="true">

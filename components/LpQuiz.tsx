@@ -330,7 +330,7 @@ export default function LpQuiz({
       } ${
         aktiv
           ? "border-white bg-white text-navy shadow-float"
-          : "border-white/15 bg-white/10 text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.16] hover:-translate-y-0.5"
+          : "glasruta border-white/15 bg-white/10 text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.16] hover:-translate-y-0.5"
       }`}
     >
       <span className="flex-1 min-w-0">
@@ -472,8 +472,8 @@ export default function LpQuiz({
                     aktiv
                       ? "border-white bg-white text-navy shadow-float"
                       : stor
-                        ? "border-white/20 bg-white/[0.13] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.18]"
-                        : "border-white/12 bg-white/[0.06] text-white/90 backdrop-blur-md hover:border-white/35 hover:bg-white/[0.12]"
+                        ? "glasruta border-white/20 bg-white/[0.13] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.18]"
+                        : "glasruta border-white/12 bg-white/[0.06] text-white/90 backdrop-blur-md hover:border-white/35 hover:bg-white/[0.12]"
                   }`}
                 >
                   <span

@@ -12,7 +12,7 @@ export default function Nyckeltal({ tal, className = "" }: { tal: Tal[]; classNa
       {tal.map((t) => (
         <div
           key={t.etikett}
-          className="flex flex-col-reverse justify-end rounded-card border border-white/15 bg-white/10 backdrop-blur-md px-4 py-4 lg:px-5 lg:py-5 transition-colors duration-200 hover:bg-white/[0.16] hover:border-white/30"
+          className="flex flex-col-reverse justify-end glasruta rounded-card border border-white/15 bg-white/10 backdrop-blur-md px-4 py-4 lg:px-5 lg:py-5 transition-colors duration-200 hover:bg-white/[0.16] hover:border-white/30"
         >
           <dt className="type-caption text-white/70 mt-1.5">{t.etikett}</dt>
           <dd className="text-[28px] lg:text-[36px] leading-none font-extrabold tracking-[-0.035em] tabular-nums text-white">

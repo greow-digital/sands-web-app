@@ -466,3 +466,47 @@ h1, h2, h3, h4, h5, h6 {
 .karta-mork .leaflet-tile-pane {
   filter: invert(1) hue-rotate(200deg) saturate(0.5) brightness(0.8) contrast(0.9);
 }
+
+/* ── Glöd och glas (dec 2026, godkänt av Erik 6 dec) ──────
+   Huvudknappen får en svag toning från ljusare Sands-blått till djupare,
+   en ljus kant överst och en blå glöd under, så att den ser tänd ut.
+   Glasknappar och glasrutor får samma ljuskant. Klasserna är märken som
+   sätts av Button, LeadForm och de valbara glasrutorna. */
+.knapp-primar {
+  background-image: linear-gradient(
+    165deg,
+    color-mix(in oklab, var(--color-action) 80%, white) 0%,
+    var(--color-action) 48%,
+    color-mix(in oklab, var(--color-action) 55%, var(--color-action-hover)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(6, 18, 42, 0.22),
+    0 0 0 1px rgba(122, 169, 255, 0.28),
+    0 14px 32px -10px rgba(29, 95, 217, 0.8),
+    0 0 30px -6px rgba(122, 169, 255, 0.5);
+}
+.knapp-primar:hover {
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(6, 18, 42, 0.22),
+    0 0 0 1px rgba(122, 169, 255, 0.4),
+    0 18px 40px -10px rgba(29, 95, 217, 0.9),
+    0 0 44px -4px rgba(122, 169, 255, 0.7);
+}
+/* Den lilla knappen i mobilmenyn har toningen men ingen glöd. */
+.knapp-primar.shadow-none {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+.knapp-glas,
+.glasruta {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 30px -18px rgba(6, 18, 42, 0.8);
+}
