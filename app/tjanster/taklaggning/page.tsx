@@ -783,8 +783,7 @@ export default async function TaklaggningPage() {
         {/* ── TAKTEST (samma block som startsidan) ─── */}
         <TaktestCta />
 
-        {/* ── FAQ ─────────────────────────────────
-            Öppna svar: SEO.md kräver att de syns utan klick. */}
+        {/* ── FAQ ───────────────────────────────── */}
         <FaqSektion id="faq" yta="kram" rubrik="Svar på det som hindrar dig" fragor={faq} />
 
         {/* ── RELATERADE PROJEKT ────────────────── */}

@@ -117,9 +117,9 @@ export function Omdomen({
 }
 
 /**
- * Frågor som kort. `oppen` visar alla svar direkt, vilket SEO.md kräver på
- * indexerade sidor. Landningssidorna är noindex och fäller ihop svaren för
- * att hålla sidan kort på mobil.
+ * Frågor som kort. Hopfällda som standard (beslut 6 dec 2026): svaren
+ * ligger i <details> och finns i sidans HTML från start, så sökmotorer
+ * och AI-crawlers läser dem utan klick. `oppen` visar alla svar direkt.
  */
 export type Fraga = { q: string; a: string; lank?: { href: string; text: string } };
 

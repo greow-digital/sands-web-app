@@ -274,7 +274,7 @@ export default async function Byggstenar() {
 
           {/* ── FAQ ───────────────────────────────── */}
           <FaqSektion rubrik="Vanliga frågor om takbyte" fragor={[...FAQ_ROT.slice(0, 2), ...FAQ_MATERIAL.slice(0, 2)]} />
-          <Namn namn="FaqSektion" om="Öppna svar, rubrik och knapp står kvar till vänster på desktop. Schemat läggs av sidan." />
+          <Namn namn="FaqSektion" om="Hopfällda svar, rubrik och knapp står kvar till vänster på desktop. Schemat läggs av sidan." />
 
           {/* ── AVSLUTNING ────────────────────────── */}
           <AvslutCta

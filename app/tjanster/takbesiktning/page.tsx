@@ -395,8 +395,7 @@ export default function TakbesiktningPage() {
           </div>
         </section>
 
-        {/* ── FAQ ─────────────────────────────────
-            Öppna svar: SEO.md kräver att de syns utan klick. */}
+        {/* ── FAQ ───────────────────────────────── */}
         <FaqSektion rubrik="Det här undrar de flesta" fragor={faq} />
 
         {/* ── OBEROENDE BESIKTNING ───────────── */}

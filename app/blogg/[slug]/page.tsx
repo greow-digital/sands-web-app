@@ -307,7 +307,7 @@ export default async function ArtikelPage({
                     <h2 className="type-h3 lg:text-[30px] lg:leading-[1.15] lg:tracking-[-0.02em] text-ink mb-6">
                       Vanliga frågor
                     </h2>
-                    <Fragor fragor={a.faq} oppen />
+                    <Fragor fragor={a.faq} />
                   </section>
                 ) : null}
                 {slug === "nar-byta-tak" && (

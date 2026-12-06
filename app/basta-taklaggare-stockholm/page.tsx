@@ -616,7 +616,6 @@ export default async function BastaTaklaggareStockholm() {
               </div>
               <div className="fram">
                 <Fragor
-                  oppen
                   fragor={fragor.map((f) => ({
                     q: f.q,
                     a: f.a,

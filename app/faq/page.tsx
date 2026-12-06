@@ -175,7 +175,7 @@ export default function FaqPage() {
                   <h2 className="type-h2 text-ink">{kat.titel}</h2>
                 </div>
                 <div className="fram">
-                  <Fragor fragor={kat.faq} oppen />
+                  <Fragor fragor={kat.faq} />
                 </div>
               </div>
             </div>

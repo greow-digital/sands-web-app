@@ -787,10 +787,10 @@ export default async function Home() {
                   konkurrerar om samma rich result. LocalBusiness-schemat i
                   layouten är orört. */}
 
-              {/* Öppna svar: SEO.md kräver att svaren syns utan klick på
-                  indexerade sidor. */}
+              {/* Hopfällda svar i <details>: de finns i HTML från start
+                  (beslut 6 dec 2026). */}
               <div className="fram">
-                <Fragor fragor={startsidaFaq} oppen />
+                <Fragor fragor={startsidaFaq} />
                 <div className="lg:hidden mt-8">
                   <ButtonLink href="/offert" size="lg" full>
                     Boka kostnadsfri takkontroll

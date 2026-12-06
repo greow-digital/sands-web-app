@@ -105,7 +105,7 @@ Varje service-sida (takbyte, plåttak, tegeltak, papptak, eternittak, skada/läc
 6. **Material-/tjänst-sektion(er)** med H2/H3 som innehåller pris eller kostnad
 7. **Skada/läckage-sektion** om sidan passar (för akut-intention)
 8. **Social proof**: projektbilder + recensioner
-9. **FAQ** (visad öppen, inte accordion: SEO- och CRO-fördel)
+9. **FAQ** (hopfälld accordion med `<details>`, beslut 6 dec 2026. Svaren ska ligga i sidans HTML från start, aldrig laddas med JavaScript, så att sökmotorer och AI-crawlers läser dem. FAQPage-schemat behålls.)
 10. **Avslutande CTA**
 11. **JSON-LD**: `RoofingContractor` (page-level) + `FAQPage` (om FAQ finns)
 

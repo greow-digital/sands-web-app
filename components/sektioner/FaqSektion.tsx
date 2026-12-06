@@ -6,7 +6,9 @@ import { Fragor, type Fraga } from "@/components/Byggblock";
 /*
   FAQ-sektion (dec 2026), som på startsidan. Rubriken och knappen står
   kvar till vänster medan frågorna skrollar förbi på desktop. Svaren är
-  öppna: SEO.md kräver att de syns utan klick på indexerade sidor.
+  hopfällda (beslut 6 dec 2026, Erik): de ligger i <details>, alltså i
+  sidans HTML utan JavaScript, så sökmotorer och AI-crawlers läser dem
+  ändå. `hopfalld={false}` visar dem öppna.
 
   Ingen FAQPage-JSON-LD här. Sidan lägger schemat själv, så att det speglar
   exakt de frågor sidan visar och inte dubbleras.
@@ -21,7 +23,7 @@ export default function FaqSektion({
   knappHref = "/offert",
   ingress,
   yta = "vit",
-  hopfalld = false,
+  hopfalld = true,
   id,
 }: {
   fragor: Fraga[];
@@ -32,7 +34,7 @@ export default function FaqSektion({
   knappHref?: string;
   ingress?: ReactNode;
   yta?: "vit" | "kram";
-  /** Svaren fälls ihop. Bara för sidor som är noindex, som /lp. */
+  /** Svaren fälls ihop. Standard på hela sajten sedan 6 dec 2026. */
   hopfalld?: boolean;
   id?: string;
 }) {
