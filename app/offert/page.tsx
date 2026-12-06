@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import LeadForm from "@/components/LeadForm";
+import LpQuiz, { type Arende, type Plats } from "@/components/LpQuiz";
 import OmdomenInline from "@/components/OmdomenInline";
-import { takTestimonials } from "@/lib/testimonials";
 import TrustBadgesRow from "@/components/TrustBadgesRow";
-import { CheckCircle, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { Bock, Stjarnor } from "@/components/Byggblock";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { AVG_RATING, TOTAL_REVIEWS, takTestimonials } from "@/lib/testimonials";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -43,119 +45,136 @@ const STEPS = [
   },
 ];
 
-export default function OffertPage() {
+const ARENDEN: Arende[] = ["byta", "lagga-om", "lackage", "annat"];
+
+/*
+  Offertsidan, omgjord dec 2026.
+
+  Sidan hade ett kort formulär. Nu ligger hela offertflödet här, i samma
+  uttryck som startsidan: frågorna som glasrutor på marinblått, formuläret
+  som sista steg. Startsidans hero ställer första frågan och skickar hit
+  med ?arende=…&fran=startsida, så att flödet börjar på steg två och
+  leaden behåller formId home_hero. Tjänste- och områdessidornas
+  offertstart skickar fran=tjanst eller fran=omrade och sida=<adress>,
+  som ger tjanst_hero och omrade_hero. Den som kommer direkt (menyn,
+  annonser, länkar) börjar på steg ett och får formId offert, samma som
+  sidans tidigare formulär.
+
+  searchParams gör sidan dynamisk. Alternativet, att läsa adressen i
+  webbläsaren, hade visat steg ett en kort stund innan rätt steg kom fram.
+*/
+export default async function OffertPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const sp = await searchParams;
+  const forval = ARENDEN.find((a) => a === sp.arende);
+  const plats: Plats =
+    sp.fran === "startsida" || sp.fran === "tjanst" || sp.fran === "taklaggning" || sp.fran === "omrade"
+      ? sp.fran
+      : "offert";
+  // Sidan offertstarten låg på (tjänste- och områdessidor). Bara en adress
+  // av rätt form följer med i meddelandet.
+  const sida =
+    (plats === "tjanst" || plats === "taklaggning" || plats === "omrade") &&
+    typeof sp.sida === "string" &&
+    /^\/(tjanster|omraden)\/[a-z0-9-]+$/.test(sp.sida)
+      ? sp.sida
+      : undefined;
+
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20 bg-white">
-        {/* ── HERO + FORM (2-kol) ─────────────── */}
-        <section className="pt-6 lg:pt-12 pb-12 lg:pb-16 border-b border-gray-100">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-xs text-gray-400 mb-4 lg:mb-6">
-              <Link href="/" className="hover:text-gray-600">
+      <Header overHero />
+      <main className="bg-white">
+        {/* ── FLÖDET ───────────────────────────── */}
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white lg:min-h-[min(100svh,900px)] lg:flex lg:items-center">
+          {/* Bilden är dekor bakom flödet och syns bara på desktop, där den
+              har plats. Rubriken är sidans LCP-element. */}
+          <Image
+            src="/images/hero-offert.jpg"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 60vw, 0px"
+            className="hidden lg:block object-cover object-[70%_50%] opacity-45 lg:left-auto lg:w-[62%]"
+          />
+          <div
+            className="absolute inset-0 hidden lg:block"
+            style={{
+              background:
+                "linear-gradient(90deg, #06122a 0%, #06122a 38%, rgba(6,18,42,0.82) 58%, rgba(6,18,42,0.55) 100%), linear-gradient(180deg, rgba(6,18,42,0.7) 0%, rgba(6,18,42,0) 30%, rgba(6,18,42,0) 70%, rgba(6,18,42,0.8) 100%)",
+            }}
+          />
+
+          <div className="relative ram w-full pt-20 pb-12 lg:pt-32 lg:pb-20">
+            <nav aria-label="Brödsmulor" className="hidden lg:flex items-center gap-2 type-caption text-white/60 mb-6">
+              <Link href="/" className="hover:text-white">
                 Hem
               </Link>
-              <ChevronRight size={12} />
+              <span aria-hidden="true">/</span>
               <span>Boka offert</span>
             </nav>
 
-            <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-14 items-start">
-              {/* Text: visas under formuläret på mobil, vänster på desktop */}
-              <div className="order-2 lg:order-1">
-                <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                  Kostnadsfri takkontroll
-                </p>
-                <h1
-                  className="text-[26px] lg:text-[46px] font-extrabold tracking-[-0.03em] leading-[1.1] lg:leading-[1.05] mb-4 lg:mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Boka din kostnadsfria{" "}
-                  <span style={{ color: "var(--color-primary)" }}>
-                    takkontroll
-                  </span>
-                </h1>
-                <p className="text-base text-gray-600 leading-relaxed mb-7 max-w-lg">
+            {/* Rubriken är liten: frågan under den är det besökaren ska
+                läsa. Den står ovanför båda spalterna, så att flödet och
+                sidopanelen börjar på samma linje. */}
+            <h1 className="flex items-center gap-2.5 type-eyebrow text-sand mb-5 lg:mb-8">
+              <span className="h-px w-8 bg-sand" aria-hidden="true" />
+              Boka din kostnadsfria takkontroll
+            </h1>
+
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-10 lg:gap-20 items-start">
+              <div className="min-w-0">
+                <div id="formular">
+                  <LpQuiz plats={plats} sida={sida} tema="mork" forval={forval} />
+                </div>
+              </div>
+
+              {/* Sidospalt: varför, i glas. Under flödet på mobil. */}
+              <aside className="rounded-panel border border-white/15 bg-white/[0.07] backdrop-blur-md p-6 lg:p-8">
+                <p className="type-eyebrow text-white/70 mb-3">Kostnadsfri takkontroll</p>
+                <p className="type-body text-white/85">
                   Vi kommer hem till dig, inspekterar taket och lämnar ett
                   fast prisförslag med ROT-avdrag. Inga förpliktelser.
                 </p>
-
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-gray-700">
+                <ul className="mt-6 space-y-3">
                   {TRUST_BULLETS.map((b) => (
-                    <li key={b} className="inline-flex items-center gap-2">
-                      <CheckCircle
-                        size={15}
-                        className="shrink-0"
-                        style={{ color: "var(--color-primary)" }}
-                      />
-                      <span className="font-medium">{b}</span>
+                    <li key={b} className="flex items-start gap-3 type-body-sm font-semibold text-white">
+                      <Bock ljus />
+                      {b}
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              {/* Form: först på mobil (över fold), höger på desktop */}
-              <div className="order-1 lg:order-2">
-                <LeadForm
-                  variant="section"
-                  formId="offert"
-                  notBindingNote
-                />
-              </div>
+                <p className="mt-6 pt-5 border-t border-white/15 flex items-center gap-2.5 type-body-sm text-white/85">
+                  <Stjarnor storlek={15} />
+                  <span>
+                    <span className="font-bold text-white">{AVG_RATING} av 5</span> från {TOTAL_REVIEWS} omdömen
+                  </span>
+                </p>
+              </aside>
             </div>
           </div>
         </section>
 
         {/* ── VAD HÄNDER HÄRNÄST ──────────────── */}
-        <section className="py-14 lg:py-20 bg-[#F8F9FB]">
-          <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                Efter du skickat in
-              </p>
-              <h2
-                className="text-[26px] lg:text-[32px] font-extrabold tracking-[-0.02em]"
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  color: "var(--color-dark)",
-                }}
-              >
-                Vad händer härnäst?
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-6">
+        <section className="luft bg-cream">
+          <div className="ram">
+            <SectionHeader etikett="Efter du skickat in" rubrik="Vad händer härnäst?" className="fram" />
+            <ol className="grid sm:grid-cols-3 gap-4 lg:gap-6 mt-10 lg:mt-14">
               {STEPS.map((s) => (
-                <div
+                <li
                   key={s.num}
-                  className="p-5 lg:p-6 rounded-2xl bg-white border border-gray-100"
+                  className="group relative overflow-hidden rounded-panel bg-white border border-cream-strong p-7 lg:p-9 transition-[transform,box-shadow] duration-300 ease-sands hover:-translate-y-1.5 hover:shadow-float"
                 >
-                  <div
-                    className="text-2xl font-extrabold mb-3 tabular-nums"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-primary)",
-                    }}
-                  >
+                  <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-sand transition-transform duration-500 ease-sands group-hover:scale-x-100" aria-hidden="true" />
+                  <p className="text-[56px] leading-none font-extrabold tracking-[-0.04em] text-navy/15 transition-colors duration-300 group-hover:text-sand tabular-nums" aria-hidden="true">
                     {s.num}
-                  </div>
-                  <h3
-                    className="text-base font-bold mb-2"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
-                    {s.title}
-                  </h3>
-                  <p className="text-base text-gray-600 leading-relaxed">
-                    {s.text}
                   </p>
-                </div>
+                  <h3 className="type-h4 text-ink mt-6">{s.title}</h3>
+                  <p className="type-body text-body mt-2">{s.text}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -175,11 +194,9 @@ export default function OffertPage() {
         />
 
         {/* ── TRUST BADGES ────────────────────── */}
-        <section className="py-12 lg:py-16 border-t border-gray-100 bg-[#F8F9FB]">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-center">
-              <TrustBadgesRow />
-            </div>
+        <section className="py-10 border-t border-line bg-white">
+          <div className="ram flex justify-center">
+            <TrustBadgesRow className="sm:!justify-center lg:gap-6" />
           </div>
         </section>
       </main>

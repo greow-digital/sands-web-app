@@ -60,42 +60,41 @@ export default function IntegritetspolicyPage() {
   return (
     <>
       <Header />
+      {/*
+        /integritetspolicy, omgjord dec 2026 (fas G). Samma text. Avsnitten
+        är numrerade, med rubriken till vänster och texten i läsbredd.
+      */}
       <main className="pt-16 lg:pt-20 bg-white">
         <PageHero
           title="Integritetspolicy"
+          description="Din integritet är viktig för oss. Här beskriver vi hur Sands Entreprenad Stockholm AB hanterar dina personuppgifter när du använder sandsab.se och våra tjänster."
           breadcrumbs={[
             { label: "Hem", href: "/" },
             { label: "Integritetspolicy" },
           ]}
         />
-        <section className="py-14 lg:py-20">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-[15px] text-gray-600 leading-[1.75] mb-10">
-              Din integritet är viktig för oss. Här beskriver vi hur Sands
-              Entreprenad Stockholm AB hanterar dina personuppgifter när du
-              använder sandsab.se och våra tjänster.
-            </p>
-            {SEKTIONER.map((s) => (
-              <div key={s.rubrik} className="mb-8">
-                <h2
-                  className="text-[20px] lg:text-[24px] font-bold tracking-[-0.01em] mb-3"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
+        <section className="py-[72px] lg:py-28">
+          <div className="ram">
+            <div>
+              {SEKTIONER.map((s, i) => (
+                <div
+                  key={s.rubrik}
+                  className="fram grid lg:grid-cols-[96px_minmax(0,0.75fr)_minmax(0,1.25fr)] gap-x-10 gap-y-3 py-9 lg:py-12 border-t border-line first:border-t-0 first:pt-0"
                 >
-                  {s.rubrik}
-                </h2>
-                {s.text.map((p, i) => (
-                  <p
-                    key={i}
-                    className="text-[15px] text-gray-600 leading-[1.75] mb-3"
-                  >
-                    {p}
+                  <p className="type-h3 tabular-nums text-sand" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
                   </p>
-                ))}
-              </div>
-            ))}
+                  <h2 className="type-h3 text-ink">{s.rubrik}</h2>
+                  <div className="space-y-4">
+                    {s.text.map((p, j) => (
+                      <p key={j} className="type-body-lg text-body max-w-[62ch]">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       </main>

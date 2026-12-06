@@ -1,9 +1,4 @@
-import {
-  FLAGGSKEPP_KVM,
-  FLAGGSKEPP_PRIS,
-  MATERIAL,
-  prisEfterRot,
-} from "./material";
+import { FLAGGSKEPP_KVM, FLAGGSKEPP_PRIS, MATERIAL, prisEfterRot, KR_M2 } from "./material";
 
 /* Nya artiklar hämtar pris och livslängd ur lib/material.ts i stället för
    att skriva in siffrorna, så att de följer med vid nästa prisjustering
@@ -88,7 +83,7 @@ Snön i sig är sällan ett problem för ett tak i gott skick. Det är när den 
 
 - **Snöras.** När det blir töväder, eller när solen värmer taket, kan snö och is släppa och glida ner i ett stycke. Släta tak som plåttak släpper snön lättast, men det händer på alla takmaterial.
 - **Istappar.** Värme från huset smälter snön på taket, och vattnet fryser igen vid den kalla takfoten. Istapparna växer ut över hängrännan och kan falla utan förvarning.
-- **Is i takfoten.** Samma smältvatten kan frysa till en vall av is längst ner på taket. Vattnet bakom vallen kan då tränga in under pannorna, och det är en vanlig förklaring när <a href="/blogg/taket-lacker" class="text-[#2B74FC] font-semibold">taket läcker</a> mitt i vintern.
+- **Is i takfoten.** Samma smältvatten kan frysa till en vall av is längst ner på taket. Vattnet bakom vallen kan då tränga in under pannorna, och det är en vanlig förklaring när <a href="/blogg/taket-lacker" class="text-link font-semibold">taket läcker</a> mitt i vintern.
 
 ## Vad säger reglerna om snörasskydd?
 
@@ -96,7 +91,7 @@ Taksäkerhet regleras i Boverkets byggregler, BBR 8:24. Där finns kraven på fa
 
 **Snörasskydd är obligatoriskt över entréer, gångbanor, uteplatser och allmän mark där människor rör sig.** För en villa är det i första hand ytterdörren och gången fram till den som räknas, men även en uteplats under takfoten eller en trottoar längs huset.
 
-Boverket beskriver reglerna på sin sida om <a href="https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/boverkets-byggregler/sakerhet-vid-anvandning/taksakerhet/" class="text-[#2B74FC] font-semibold" target="_blank" rel="noopener">taksäkerhet</a>.
+Boverket beskriver reglerna på sin sida om <a href="https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/boverkets-byggregler/sakerhet-vid-anvandning/taksakerhet/" class="text-link font-semibold" target="_blank" rel="noopener">taksäkerhet</a>.
 
 ## Vem ansvarar om snön rasar?
 
@@ -132,9 +127,9 @@ Gå inte upp på taket själv. Ett snötäckt tak är halt, och utan fallskydd �
 
 ## Osäker på vad ditt tak behöver?
 
-Vi monterar snörasskydd både på befintliga tak och i samband med takbyte, och tar även uppdrag på enbart komplettering, till exempel efter en anmärkning från sotaren, en besiktning inför husköp eller ett krav från försäkringsbolaget. Läs mer om hur vi arbetar med <a href="/tjanster/taksakerhet" class="text-[#2B74FC] font-semibold">snörasskydd och övrig taksäkerhet</a>.
+Vi monterar snörasskydd både på befintliga tak och i samband med takbyte, och tar även uppdrag på enbart komplettering, till exempel efter en anmärkning från sotaren, en besiktning inför husköp eller ett krav från försäkringsbolaget. Läs mer om hur vi arbetar med <a href="/tjanster/taksakerhet" class="text-link font-semibold">snörasskydd och övrig taksäkerhet</a>.
 
-Vid en <a href="/tjanster/takbesiktning" class="text-[#2B74FC] font-semibold">kostnadsfri takkontroll</a> går vi igenom taket, befintligt snörasskydd och taksäkerheten i övrigt. Du får veta vad som behövs och ett fast pris på åtgärden.`,
+Vid en <a href="/tjanster/takbesiktning" class="text-link font-semibold">kostnadsfri takkontroll</a> går vi igenom taket, befintligt snörasskydd och taksäkerheten i övrigt. Du får veta vad som behövs och ett fast pris på åtgärden.`,
   },
   /* GSC 9 jul till 6 okt 2026: 614 visningar på 35 läckagesökningar,
      snittposition 37, noll klick och ingen sida om ämnet. Riktar sig mot
@@ -214,7 +209,7 @@ De flesta läckor uppstår i övergångarna, inte mitt på takytan.
 - **Ränndalar,** där två takfall möts och mycket vatten samlas.
 - **Trasiga eller förskjutna pannor** efter storm, snölast eller tidigare arbeten.
 - **Igensatta hängrännor** som svämmar över mot takfoten.
-- **Uttjänt underlagspapp.** Pappen under pannorna är det som gör taket tätt, och när den har spruckit hjälper det inte att pannorna är hela. Läs mer om <a href="/blogg/under-takpannorna-underlagspapp-strolakt" class="text-[#2B74FC] font-semibold">vad som finns under takpannorna</a>.
+- **Uttjänt underlagspapp.** Pappen under pannorna är det som gör taket tätt, och när den har spruckit hjälper det inte att pannorna är hela. Läs mer om <a href="/blogg/under-takpannorna-underlagspapp-strolakt" class="text-link font-semibold">vad som finns under takpannorna</a>.
 
 ## Lagning, omläggning eller nytt tak?
 
@@ -224,15 +219,15 @@ Här ligger det verkliga beslutet, och svaret beror mer på takets ålder och sk
 - **Takomläggning** passar när pannorna är hela men underlagspappen är 25 år eller äldre. Pannorna lyfts av, nytt undertak läggs och pannorna läggs tillbaka.
 - **Komplett takbyte** är det hållbara valet när taket är över 35 år, läcker på flera ställen eller när pannorna har vittrat.
 
-Ett tydligt tecken på att lagning inte räcker är att det läcker igen på ett nytt ställe kort efter förra lagningen. Hur du bedömer takets skick i övrigt går vi igenom i guiden <a href="/blogg/nar-byta-tak" class="text-[#2B74FC] font-semibold">hur vet du om det är dags att byta tak</a>.
+Ett tydligt tecken på att lagning inte räcker är att det läcker igen på ett nytt ställe kort efter förra lagningen. Hur du bedömer takets skick i övrigt går vi igenom i guiden <a href="/blogg/nar-byta-tak" class="text-link font-semibold">hur vet du om det är dags att byta tak</a>.
 
-Blir det ett takbyte kostar det från ${kr(MATERIAL.betong.prisM2)} kr/m² efter ROT-avdrag med betongpannor, och en villa på ${FLAGGSKEPP_KVM} m² från ${kr(FLAGGSKEPP_PRIS)} kr. Fler räkneexempel finns på vår <a href="/priser" class="text-[#2B74FC] font-semibold">prissida för takbyte</a>.
+Blir det ett takbyte kostar det från ${kr(MATERIAL.betong.prisM2)} kr/m² efter ROT-avdrag med betongpannor, och en villa på ${FLAGGSKEPP_KVM} m² från ${kr(FLAGGSKEPP_PRIS)} kr. Fler räkneexempel finns på vår <a href="/priser" class="text-link font-semibold">prissida för takbyte</a>.
 
 ## Så går det till när du hör av dig
 
-Vi svarar inom 24 timmar och bokar in en <a href="/tjanster/takbesiktning" class="text-[#2B74FC] font-semibold">kostnadsfri takkontroll</a>. Vid besöket hittar vi orsaken till läckaget och bedömer skicket på resten av taket.
+Vi svarar inom 24 timmar och bokar in en <a href="/tjanster/takbesiktning" class="text-link font-semibold">kostnadsfri takkontroll</a>. Vid besöket hittar vi orsaken till läckaget och bedömer skicket på resten av taket.
 
-Du får sedan ett fast pris på den åtgärd som faktiskt löser problemet, oavsett om det är en riktad reparation, en <a href="/tjanster/taklaggning" class="text-[#2B74FC] font-semibold">omläggning eller ett nytt tak</a>. Själva åtgärden är ett separat uppdrag, och du bestämmer själv om du vill gå vidare.`,
+Du får sedan ett fast pris på den åtgärd som faktiskt löser problemet, oavsett om det är en riktad reparation, en <a href="/tjanster/taklaggning" class="text-link font-semibold">omläggning eller ett nytt tak</a>. Själva åtgärden är ett separat uppdrag, och du bestämmer själv om du vill gå vidare.`,
   },
   /* GSC 9 jul till 6 okt 2026: noll visningar på jämförelsen betong mot
      tegel, och 42 visningar på snittposition 44 för livslängdsfrågor.
@@ -285,13 +280,13 @@ Betongpannor är det mest prisvärda valet och det vanligaste i Sverige. Tegelpa
 
 Betongpannor kostar från ${kr(MATERIAL.betong.prisM2)} kr/m² och tegelpannor från ${kr(MATERIAL.tegel.prisM2)} kr/m², båda efter 30 procents ROT-avdrag. På en villa med ${FLAGGSKEPP_KVM} m² tak blir skillnaden omkring ${kr(tegel140 - FLAGGSKEPP_PRIS)} kr.
 
-Priserna gäller ett komplett takbyte, inklusive rivning, nytt underlag, plåt och taksäkerhet. Vad just ditt tak landar på beror på lutning, form och underlagets skick. Räkna på din egen takyta på vår <a href="/priser" class="text-[#2B74FC] font-semibold">prissida för takbyte</a>.
+Priserna gäller ett komplett takbyte, inklusive rivning, nytt underlag, plåt och taksäkerhet. Vad just ditt tak landar på beror på lutning, form och underlagets skick. Räkna på din egen takyta på vår <a href="/priser" class="text-link font-semibold">prissida för takbyte</a>.
 
 ## Livslängd: tegel håller längst
 
 Tegelpannor håller normalt ${MATERIAL.tegel.livslangd} och betongpannor ${MATERIAL.betong.livslangd}. Siffrorna gäller pannorna. Underlagspappen under dem behöver normalt göras om tidigare, ofta när den är 25 år eller äldre, och det är när pappen är uttjänt som taket börjar läcka.
 
-Det är därför många tegeltak läggs om med samma pannor: pannorna lyfts av, nytt undertak läggs och pannorna läggs tillbaka. Det sänker kostnaden jämfört med ett komplett byte. Läs mer om <a href="/tjanster/taklaggning" class="text-[#2B74FC] font-semibold">takbyte och takomläggning</a>, eller om <a href="/blogg/under-takpannorna-underlagspapp-strolakt" class="text-[#2B74FC] font-semibold">vad som finns under takpannorna</a>.
+Det är därför många tegeltak läggs om med samma pannor: pannorna lyfts av, nytt undertak läggs och pannorna läggs tillbaka. Det sänker kostnaden jämfört med ett komplett byte. Läs mer om <a href="/tjanster/taklaggning" class="text-link font-semibold">takbyte och takomläggning</a>, eller om <a href="/blogg/under-takpannorna-underlagspapp-strolakt" class="text-link font-semibold">vad som finns under takpannorna</a>.
 
 ## Utseende och kulör
 
@@ -301,15 +296,15 @@ Tegel är ett klassiskt naturmaterial som behåller sin kulör livet ut. Betongp
 
 Både betong- och tegelpannor är tunga jämfört med plåt och papp. Byter du från ett lättare material, till exempel plåt, papp eller eternit, behöver takstolarnas bärförmåga kontrolleras. Vikten skiljer också mellan olika pannmodeller, så vi kontrollerar bärförmågan även när du byter mellan betong och tegel.
 
-Båda sorterna kräver en viss minsta taklutning, och den varierar mellan modeller. Har du ett flackt tak kan <a href="/tjanster/plattak" class="text-[#2B74FC] font-semibold">plåttak</a> vara ett bättre val. Hur plåt står sig mot tegel jämför vi i guiden <a href="/blogg/platttak-eller-tegeltag" class="text-[#2B74FC] font-semibold">plåttak eller tegeltak</a>.
+Båda sorterna kräver en viss minsta taklutning, och den varierar mellan modeller. Har du ett flackt tak kan <a href="/tjanster/plattak" class="text-link font-semibold">plåttak</a> vara ett bättre val. Hur plåt står sig mot tegel jämför vi i guiden <a href="/blogg/platttak-eller-tegeltag" class="text-link font-semibold">plåttak eller tegeltak</a>.
 
 ## Vilken passar ditt hus?
 
-- **Välj betongpannor** om priset väger tyngst och du vill ha ett robust tak med brett val av kulörer. Läs mer om <a href="/tjanster/betongtak" class="text-[#2B74FC] font-semibold">betongtak</a>.
-- **Välj tegelpannor** om du vill ha längsta möjliga livslängd, ett naturmaterial och en kulör som håller. Läs mer om <a href="/tjanster/tegeltak" class="text-[#2B74FC] font-semibold">tegeltak</a>.
+- **Välj betongpannor** om priset väger tyngst och du vill ha ett robust tak med brett val av kulörer. Läs mer om <a href="/tjanster/betongtak" class="text-link font-semibold">betongtak</a>.
+- **Välj tegelpannor** om du vill ha längsta möjliga livslängd, ett naturmaterial och en kulör som håller. Läs mer om <a href="/tjanster/tegeltak" class="text-link font-semibold">tegeltak</a>.
 - **Är taket flackt,** jämför med plåt innan du bestämmer dig.
 
-Med ett komplett Monier-taksystem gäller Moniers Tätt tak-garanti i upp till 30 år. Vad den omfattar går vi igenom i guiden om <a href="/blogg/monier-garanti" class="text-[#2B74FC] font-semibold">Moniers garanti</a>.
+Med ett komplett Monier-taksystem gäller Moniers Tätt tak-garanti i upp till 30 år. Vad den omfattar går vi igenom i guiden om <a href="/blogg/monier-garanti" class="text-link font-semibold">Moniers garanti</a>.
 
 ## Osäker på vilket du ska välja?
 
@@ -350,7 +345,7 @@ Vid en kostnadsfri takkontroll går vi igenom takets lutning, bärförmåga och 
 
 De flesta som söker på vad ett takbyte kostar hittar snabbt ett kvadratmeterpris. Det är användbart, men det förklarar inte varför offerten du får hem landar där den gör, eller varför grannen betalade 80 000 kr mindre för ett till synes likadant tak.
 
-Den här artikeln bryter ner kostnaden i sina beståndsdelar. Vill du bara ha siffrorna finns de samlade på vår <a href="/priser" class="text-[#2B74FC] font-semibold">prissida för takbyte</a>.
+Den här artikeln bryter ner kostnaden i sina beståndsdelar. Vill du bara ha siffrorna finns de samlade på vår <a href="/priser" class="text-link font-semibold">prissida för takbyte</a>.
 
 ## De fyra delarna i ett takbyte
 
@@ -378,7 +373,7 @@ Priserna nedan är efter 30 % ROT-avdrag och förutsätter sadeltak utan större
 
 Lägg märke till att priset per kvadratmeter sjunker något på större tak, eftersom etableringen slås ut på fler kvadratmeter. Ett tak på 200 m² kostar alltså inte exakt dubbelt så mycket som ett på 100 m².
 
-Vill du ha en siffra för just din takyta och ditt material finns <a href="/priser#takraknare" class="text-[#2B74FC] font-semibold">Takräknaren på vår prissida</a>. Den räknar på samma underlag som vi använder när vi lämnar offert, inklusive ROT-avdrag och takbeloppet på 50 000 kr per person och år.
+Vill du ha en siffra för just din takyta och ditt material finns <a href="/priser#takraknare" class="text-link font-semibold">Takräknaren på vår prissida</a>. Den räknar på samma underlag som vi använder när vi lämnar offert, inklusive ROT-avdrag och takbeloppet på 50 000 kr per person och år.
 
 ## Bara arbetskostnaden är ROT-berättigad
 
@@ -395,7 +390,7 @@ Under beläggningen ligger underlagspapp, läkt och råspont. Deras skick går i
 - **Undermåliga genomföringar** från tidigare arbeten som behöver göras om.
 - **Vindskivor och vattbrädor** som ruttnat bakom plåten.
 
-En seriös entreprenör prissätter dessa poster **i offerten**, som ett kvadratmeterpris för råspontsbyte, så att du vet vad ett tillägg skulle kosta innan arbetet börjar. Saknas det ska du fråga efter det. Vi har gått igenom hela konstruktionen i artikeln om <a href="/blogg/under-takpannorna-underlagspapp-strolakt" class="text-[#2B74FC] font-semibold">vad som finns under takpannorna</a>.
+En seriös entreprenör prissätter dessa poster **i offerten**, som ett kvadratmeterpris för råspontsbyte, så att du vet vad ett tillägg skulle kosta innan arbetet börjar. Saknas det ska du fråga efter det. Vi har gått igenom hela konstruktionen i artikeln om <a href="/blogg/under-takpannorna-underlagspapp-strolakt" class="text-link font-semibold">vad som finns under takpannorna</a>.
 
 ## Därför skiljer sig två offerter åt
 
@@ -410,17 +405,17 @@ Kontrollera att båda offerterna innehåller:
 - Ställning, container och bortforsling
 - Hantering av tillkommande arbeten, med pris angivet i förväg
 
-Faller en post bort försvinner ofta 20 000 till 60 000 kr ur summan, men arbetet behöver ändå göras, antingen nu eller om några år. En genomgång av vad du bör kontrollera hos firman finns i guiden om att anlita en <a href="/blogg/certifierad-taklaggare" class="text-[#2B74FC] font-semibold">certifierad takläggare</a>.
+Faller en post bort försvinner ofta 20 000 till 60 000 kr ur summan, men arbetet behöver ändå göras, antingen nu eller om några år. En genomgång av vad du bör kontrollera hos firman finns i guiden om att anlita en <a href="/blogg/certifierad-taklaggare" class="text-link font-semibold">certifierad takläggare</a>.
 
 ## Omläggning kostar mindre än byte
 
 Är pannorna hela och frostbeständiga behöver du inte alltid ett komplett byte. Vid en omläggning återanvänds befintlig beläggning medan papp och läkt byts, vilket sänker kostnaden med ungefär 25 till 35 procent eftersom den nya beläggningen inte behöver köpas in.
 
-Vilket alternativ som gäller för ditt tak avgörs av pannornas skick, och det syns vid en genomgång på plats. Vi jämför alternativen på sidan om <a href="/tjanster/taklaggning" class="text-[#2B74FC] font-semibold">takbyte och omläggning av tak</a>.
+Vilket alternativ som gäller för ditt tak avgörs av pannornas skick, och det syns vid en genomgång på plats. Vi jämför alternativen på sidan om <a href="/tjanster/taklaggning" class="text-link font-semibold">takbyte och omläggning av tak</a>.
 
 ## Så får du ett exakt pris
 
-Räkna först själv i <a href="/priser#takraknare" class="text-[#2B74FC] font-semibold">Takräknaren</a> för att få en realistisk ram. Boka sedan en kostnadsfri takkontroll, så går vi upp på taket, bedömer underlaget och lämnar ett fast pris som håller. Har du eternittak tillkommer asbestsanering, och den räknar vi på separat i guiden om att <a href="/blogg/byta-eternittak-kostnad" class="text-[#2B74FC] font-semibold">byta eternittak</a>.`,
+Räkna först själv i <a href="/priser#takraknare" class="text-link font-semibold">Takräknaren</a> för att få en realistisk ram. Boka sedan en kostnadsfri takkontroll, så går vi upp på taket, bedömer underlaget och lämnar ett fast pris som håller. Har du eternittak tillkommer asbestsanering, och den räknar vi på separat i guiden om att <a href="/blogg/byta-eternittak-kostnad" class="text-link font-semibold">byta eternittak</a>.`,
   },
   {
     slug: "nar-byta-tak",
@@ -436,13 +431,13 @@ Räkna först själv i <a href="/priser#takraknare" class="text-[#2B74FC] font-s
 Det är inte alltid uppenbart att taket är på väg att ge upp. Här är de vanligaste varningssignalerna:
 
 **Synliga skador på takpannorna**
-Spruckna, förskjutna eller saknade pannor är tydliga tecken på att taket närmar sig slutet av sin livslängd. Enstaka pannor kan bytas, men om skadorna är utbredda bör <a href="/tjanster/taklaggning" class="text-[#2B74FC] font-semibold">hela taket läggas om</a>.
+Spruckna, förskjutna eller saknade pannor är tydliga tecken på att taket närmar sig slutet av sin livslängd. Enstaka pannor kan bytas, men om skadorna är utbredda bör <a href="/tjanster/taklaggning" class="text-link font-semibold">hela taket läggas om</a>.
 
 **Läckage och fuktfläckar**
 Vattenfläckar i taket eller på vindsvåningen är allvarliga varningssignaler. Läckage kan orsaka mögel, röta och skador på isoleringen som blir dyra att åtgärda.
 
 **Fukt eller kondens på vinden**
-Gå upp på vinden en kall dag. Om du ser fukt, kondens eller mögel kan det bero på att tätskiktet (underlagspappen) är skadat och inte längre håller tätt. Underlagspappen håller normalt 30 till 40 år, alltså kortare än pannorna ovanpå. Vi förklarar hela konstruktionen i artikeln om <a href="/blogg/under-takpannorna-underlagspapp-strolakt" class="text-[#2B74FC] font-semibold">underlagspapp, ströläkt och råspont</a>.
+Gå upp på vinden en kall dag. Om du ser fukt, kondens eller mögel kan det bero på att tätskiktet (underlagspappen) är skadat och inte längre håller tätt. Underlagspappen håller normalt 30 till 40 år, alltså kortare än pannorna ovanpå. Vi förklarar hela konstruktionen i artikeln om <a href="/blogg/under-takpannorna-underlagspapp-strolakt" class="text-link font-semibold">underlagspapp, ströläkt och råspont</a>.
 
 **Rost på plåtdetaljer**
 Rost på hängrännor, stuprör, nockplåtar och fotplåtar tyder på att plåtdetaljerna behöver bytas, ofta i samband med en takomläggning.
@@ -467,7 +462,7 @@ Att skjuta upp ett takbyte kan leda till:
 
 ## Boka en kostnadsfri takkontroll
 
-Det bästa sättet att veta säkert är att låta en fackman inspektera taket. Vi erbjuder kostnadsfri takkontroll i hela Stockholms län, vi inspekterar taket och ger dig en ärlig bedömning utan förbindelser. Ska du byta tak är det också värt att läsa hur du <a href="/basta-taklaggare-stockholm" class="text-[#2B74FC] font-semibold">väljer rätt takläggare i Stockholm</a> innan du skriver kontrakt, och vilka kontroller du kan göra själv för att veta att du anlitar en <a href="/blogg/certifierad-taklaggare" class="text-[#2B74FC] font-semibold">certifierad takläggare</a>.`,
+Det bästa sättet att veta säkert är att låta en fackman inspektera taket. Vi erbjuder kostnadsfri takkontroll i hela Stockholms län, vi inspekterar taket och ger dig en ärlig bedömning utan förbindelser. Ska du byta tak är det också värt att läsa hur du <a href="/basta-taklaggare-stockholm" class="text-link font-semibold">väljer rätt takläggare i Stockholm</a> innan du skriver kontrakt, och vilka kontroller du kan göra själv för att veta att du anlitar en <a href="/blogg/certifierad-taklaggare" class="text-link font-semibold">certifierad takläggare</a>.`,
   },
   {
     slug: "monier-garanti",
@@ -482,7 +477,7 @@ Det bästa sättet att veta säkert är att låta en fackman inspektera taket. V
 
 Moniers Tätt tak-garanti är en systemgaranti som täcker hela taksystemets funktion och täthet, inte bara enskilda material. Det innebär att om ditt tak läcker under garantitiden åtgärdar Monier problemet utan kostnad för dig.
 
-Garantin gäller i upp till 30 år vid <a href="/tjanster/taklaggning" class="text-[#2B74FC] font-semibold">komplett takomläggning</a> med Moniers taksystem.
+Garantin gäller i upp till 30 år vid <a href="/tjanster/taklaggning" class="text-link font-semibold">komplett takomläggning</a> med Moniers taksystem.
 
 ## Vad täcker garantin?
 
@@ -505,7 +500,7 @@ För att garantin ska gälla krävs:
 
 ## Varför är det viktigt?
 
-De flesta takläggare erbjuder garanti på eget utförande (vanligtvis 5–10 år). Moniers systemgaranti ger dig upp till 30 år, det är en av marknadens starkaste garantier för takläggning. Garantin är en av de viktigaste punkterna att jämföra när du <a href="/basta-taklaggare-stockholm" class="text-[#2B74FC] font-semibold">letar efter en bra takläggare</a>.
+De flesta takläggare erbjuder garanti på eget utförande (vanligtvis 5–10 år). Moniers systemgaranti ger dig upp till 30 år, det är en av marknadens starkaste garantier för takläggning. Garantin är en av de viktigaste punkterna att jämföra när du <a href="/basta-taklaggare-stockholm" class="text-link font-semibold">letar efter en bra takläggare</a>.
 
 Du får ett garantibevis vid takkontrollen som specificerar exakta villkor och garantitid för ditt specifika tak.
 
@@ -515,7 +510,7 @@ Monier har tillverkat takprodukter i över 100 år. Deras pannor är utvecklade 
 
 Som certifierad Monier Takpartner har vi genomgått utbildning och certifiering som säkerställer att varje tak vi lägger uppfyller Moniers kvalitetskrav.
 
-Tillverkarcertifiering är dock bara en av flera saker som är värda att kontrollera innan du anlitar någon. Vi har samlat resten i vår guide om hur du kontrollerar att du anlitar en <a href="/blogg/certifierad-taklaggare" class="text-[#2B74FC] font-semibold">certifierad takläggare</a>.`,
+Tillverkarcertifiering är dock bara en av flera saker som är värda att kontrollera innan du anlitar någon. Vi har samlat resten i vår guide om hur du kontrollerar att du anlitar en <a href="/blogg/certifierad-taklaggare" class="text-link font-semibold">certifierad takläggare</a>.`,
   },
   {
     slug: "eternittak-asbest",
@@ -565,9 +560,9 @@ Eternitbyte kostar mer än ett vanligt takbyte eftersom saneringskostnaden tillk
 - Tillgänglighet och ställningsbehov
 - Val av nytt takmaterial
 
-Vi ger alltid fast pris efter takkontroll, inga överraskningar. Vi har gått igenom prisbilden i detalj i en separat guide om vad det kostar att <a href="/blogg/byta-eternittak-kostnad" class="text-[#2B74FC] font-semibold">byta eternittak och sanera asbesten</a>. Se även hela vår tjänst för <a href="/tjanster/eternittak" class="text-[#2B74FC] font-semibold">eternitsanering och takbyte</a>.
+Vi ger alltid fast pris efter takkontroll, inga överraskningar. Vi har gått igenom prisbilden i detalj i en separat guide om vad det kostar att <a href="/blogg/byta-eternittak-kostnad" class="text-link font-semibold">byta eternittak och sanera asbesten</a>. Se även hela vår tjänst för <a href="/tjanster/eternittak" class="text-link font-semibold">eternitsanering och takbyte</a>.
 
-Eternittak är fortfarande vanliga på äldre hus och gårdar i Roslagen. Är du i området hjälper vår <a href="/omraden/norrtalje" class="text-[#2B74FC] font-semibold">takläggare i Norrtälje</a> dig med både säker asbestsanering och nytt tak.
+Eternittak är fortfarande vanliga på äldre hus och gårdar i Roslagen. Är du i området hjälper vår <a href="/omraden/norrtalje" class="text-link font-semibold">takläggare i Norrtälje</a> dig med både säker asbestsanering och nytt tak.
 
 ## Vilka regler gäller?
 
@@ -602,7 +597,7 @@ Om två personer äger bostaden tillsammans kan ni alltså dra av upp till 100 0
 
 ## Vad kan man dra av vid takbyte?
 
-Vid ett <a href="/tjanster/taklaggning" class="text-[#2B74FC] font-semibold">takbyte</a> är en stor del av kostnaden arbetskostnad, vilket gör ROT-avdraget särskilt fördelaktigt. Du kan dra av arbetskostnaden för:
+Vid ett <a href="/tjanster/taklaggning" class="text-link font-semibold">takbyte</a> är en stor del av kostnaden arbetskostnad, vilket gör ROT-avdraget särskilt fördelaktigt. Du kan dra av arbetskostnaden för:
 
 - Rivning av gammalt tak
 - Montering av nytt underlag, läkt och pannor
@@ -629,7 +624,7 @@ Takbyte 140 m² med betongpannor, som riktpris:
 - ROT-avdrag (30%): **−37 000 kr**
 - **Du betalar: ca 169 000 kr**
 
-Med två ägare som delar avdraget kan besparingen bli ännu större. Fler räkneexempel för olika taktyper hittar du på vår <a href="/priser" class="text-[#2B74FC] font-semibold">sida med aktuella takpriser</a>.
+Med två ägare som delar avdraget kan besparingen bli ännu större. Fler räkneexempel för olika taktyper hittar du på vår <a href="/priser" class="text-link font-semibold">sida med aktuella takpriser</a>.
 
 ## Villkor att tänka på
 
@@ -667,9 +662,9 @@ Plåttak och tegeltak är två av de mest hållbara takmaterialen du kan välja.
 - Dyrare per m² än betong
 - Begränsad färgpalett (naturliga toner)
 
-**Pris:** Från ca 1 500 kr/m² efter ROT
+**Pris:** Från ca ${KR_M2.tegel} efter ROT
 
-**Passar bäst för:** Äldre villor, 20–50-talshus, tegelhus, lantliga miljöer. Läs mer om <a href="/tjanster/tegeltak" class="text-[#2B74FC] font-semibold">tegeltak som takmaterial</a>.
+**Passar bäst för:** Äldre villor, 20–50-talshus, tegelhus, lantliga miljöer. Läs mer om <a href="/tjanster/tegeltak" class="text-link font-semibold">tegeltak som takmaterial</a>.
 
 ## Plåttak, det moderna valet
 
@@ -685,9 +680,9 @@ Plåttak och tegeltak är två av de mest hållbara takmaterialen du kan välja.
 - Dyrare per m² än tegel
 - Kan upplevas som mindre "klassiskt"
 
-**Pris:** Från ca 1 800 kr/m² efter ROT
+**Pris:** Från ca ${KR_M2.plat} efter ROT
 
-**Passar bäst för:** Moderna villor, hus med flack taklutning, tillbyggnader, moderna arkitektritade hus. Läs mer om <a href="/tjanster/plattak" class="text-[#2B74FC] font-semibold">plåttak och dess fördelar</a>.
+**Passar bäst för:** Moderna villor, hus med flack taklutning, tillbyggnader, moderna arkitektritade hus. Läs mer om <a href="/tjanster/plattak" class="text-link font-semibold">plåttak och dess fördelar</a>.
 
 ## Jämförelse
 
@@ -696,7 +691,7 @@ Plåttak och tegeltak är två av de mest hållbara takmaterialen du kan välja.
 | Livslängd | 50–80 år | 40–80 år |
 | Vikt | Tungt | Lätt |
 | Underhåll | Minimalt | Minimalt |
-| Pris (efter ROT) | Från 1 500 kr/m² | Från 1 800 kr/m² |
+| Pris (efter ROT) | Från ${KR_M2.tegel} | Från ${KR_M2.plat} |
 | Garanti (Monier) | Upp till 30 år | Varierar |
 | Utseende | Klassiskt | Modernt |
 | Ljudnivå | Tyst | Tyst (med rätt underlag) |
@@ -719,7 +714,7 @@ Oavsett val erbjuder vi totalentreprenad med fast pris och upp till 30 års Moni
     faq: [
       {
         q: "Vad kostar det att byta eternittak?",
-        a: "Priset består av två delar: asbestsaneringen och det nya taket. Själva takdelen ligger på samma nivå som ett vanligt takbyte, från 1 200 kr/m² efter ROT-avdrag för betongpannor. Saneringen tillkommer och beror på takets storlek, materialets skick och åtkomsten. Du får ett fast totalpris efter kostnadsfri takkontroll.",
+        a: `Priset består av två delar: asbestsaneringen och det nya taket. Själva takdelen ligger på samma nivå som ett vanligt takbyte, från ${KR_M2.betong} efter ROT-avdrag för betongpannor. Saneringen tillkommer och beror på takets storlek, materialets skick och åtkomsten. Du får ett fast totalpris efter kostnadsfri takkontroll.`,
       },
       {
         q: "Får jag riva eternittaket själv?",
@@ -746,7 +741,7 @@ Att byta eternittak skiljer sig från ett vanligt takbyte på en avgörande punk
 
 **Del 2, det nya taket.** Från och med att taket är sanerat är det ett helt vanligt takbyte, med underlagspapp, läkt, ny beläggning och nytt regnvattensystem.
 
-Den andra delen kan vi prisindikera direkt. Väljer du betongpannor ligger det från 1 200 kr/m² efter ROT-avdrag, tegel från 1 500 kr/m² och plåt från 1 800 kr/m². Saneringsdelen varierar för mycket mellan olika tak för att sättas på förhand, den prissätts efter kostnadsfri takkontroll och läggs sedan in i ett fast totalpris.
+Den andra delen kan vi prisindikera direkt. Väljer du betongpannor ligger det från ${KR_M2.betong} efter ROT-avdrag, tegel från ${KR_M2.tegel} och plåt från ${KR_M2.plat}. Saneringsdelen varierar för mycket mellan olika tak för att sättas på förhand, den prissätts efter kostnadsfri takkontroll och läggs sedan in i ett fast totalpris.
 
 ## Vad som styr saneringskostnaden
 
@@ -772,21 +767,21 @@ Fem faktorer avgör vad saneringen landar på:
 
 Eftersom hela konstruktionen ändå friläggs är eternitbytet ett bra tillfälle att välja material med omsorg. Eternitplattor är lätta, så bärverket är sällan dimensionerat för tunga pannor utan att kontrolleras först. Det är en av sakerna vi tittar på vid takkontrollen.
 
-- <a href="/tjanster/plattak" class="text-[#2B74FC] font-semibold">Plåttak</a> är det vanligaste valet efter eternit. Vikten ligger nära det gamla taket, vilket ofta gör att bärverket kan behållas som det är.
-- <a href="/tjanster/betongtak" class="text-[#2B74FC] font-semibold">Betongtak</a> är det mest prisvärda alternativet, men tyngre. Konstruktionen behöver verifieras.
-- <a href="/tjanster/tegeltak" class="text-[#2B74FC] font-semibold">Tegeltak</a> ger längst livslängd och behåller sin kulör, men ställer samma krav på bärighet.
+- <a href="/tjanster/plattak" class="text-link font-semibold">Plåttak</a> är det vanligaste valet efter eternit. Vikten ligger nära det gamla taket, vilket ofta gör att bärverket kan behållas som det är.
+- <a href="/tjanster/betongtak" class="text-link font-semibold">Betongtak</a> är det mest prisvärda alternativet, men tyngre. Konstruktionen behöver verifieras.
+- <a href="/tjanster/tegeltak" class="text-link font-semibold">Tegeltak</a> ger längst livslängd och behåller sin kulör, men ställer samma krav på bärighet.
 
 ## Regler du inte kan runda
 
 Asbesthantering styrs av Arbetsmiljöverkets föreskrifter. I korthet gäller att arbetet ska utföras av företag med tillstånd för asbestsanering, att anmälan ska göras innan arbetet påbörjas, att personalen ska ha utbildning och skyddsutrustning, och att avfallet ska lämnas till godkänd deponi.
 
-Det här är inte formaliteter som går att hoppa över. En entreprenör som erbjuder sig att "bara riva av plattorna" utan sanering bryter mot reglerna och lämnar dig med både en hälsorisk och ett avfallsproblem. Vill du veta mer om varför materialet hanteras så här har vi en separat guide om <a href="/blogg/eternittak-asbest" class="text-[#2B74FC] font-semibold">eternittak och asbest</a>.
+Det här är inte formaliteter som går att hoppa över. En entreprenör som erbjuder sig att "bara riva av plattorna" utan sanering bryter mot reglerna och lämnar dig med både en hälsorisk och ett avfallsproblem. Vill du veta mer om varför materialet hanteras så här har vi en separat guide om <a href="/blogg/eternittak-asbest" class="text-link font-semibold">eternittak och asbest</a>.
 
 ## Så får du ett fast pris
 
 Ett eternitbyte går inte att prissätta på telefon, eftersom både mängden material och underlagets skick måste bedömas på plats. Vi börjar därför alltid med en kostnadsfri takkontroll. Du får ett fast pris som täcker sanering, nytt tak, ställning och bortforsling, utan förbindelse att gå vidare.
 
-Vill du jämföra kostnader för olika takmaterial hittar du räkneexempel på vår <a href="/priser" class="text-[#2B74FC] font-semibold">prissida för takbyten</a>, och hela vårt erbjudande för <a href="/tjanster/eternittak" class="text-[#2B74FC] font-semibold">eternitsanering och takbyte</a> beskriver vad som ingår.`,
+Vill du jämföra kostnader för olika takmaterial hittar du räkneexempel på vår <a href="/priser" class="text-link font-semibold">prissida för takbyten</a>, och hela vårt erbjudande för <a href="/tjanster/eternittak" class="text-link font-semibold">eternitsanering och takbyte</a> beskriver vad som ingår.`,
   },
   {
     slug: "certifierad-taklaggare",
@@ -841,9 +836,9 @@ Det betyder inte att alla är likvärdiga. Det betyder att ansvaret för kontrol
 
 **5. Både material- och utförandegaranti.** De flesta takproblem beror på montaget, inte på materialet. En garanti som bara täcker produkten är halva skyddet.
 
-**6. Referenser du kan kontrollera.** Riktiga projekt, gärna i ditt närområde, med bilder på faktiskt utförda arbeten. Se våra <a href="/projekt" class="text-[#2B74FC] font-semibold">genomförda takprojekt</a> som exempel på hur det kan se ut.
+**6. Referenser du kan kontrollera.** Riktiga projekt, gärna i ditt närområde, med bilder på faktiskt utförda arbeten. Se våra <a href="/projekt" class="text-link font-semibold">genomförda takprojekt</a> som exempel på hur det kan se ut.
 
-**7. Omdömen från oberoende källa.** Omdömen som publiceras av firman själv är svårare att verifiera än omdömen på en oberoende plattform. Våra <a href="/omdomen" class="text-[#2B74FC] font-semibold">kundomdömen</a> finns samlade separat.
+**7. Omdömen från oberoende källa.** Omdömen som publiceras av firman själv är svårare att verifiera än omdömen på en oberoende plattform. Våra <a href="/omdomen" class="text-link font-semibold">kundomdömen</a> finns samlade separat.
 
 ## Varningstecken
 
@@ -858,7 +853,7 @@ Det betyder inte att alla är likvärdiga. Det betyder att ansvaret för kontrol
 
 Tillverkarcertifieringar är det närmaste en formell kvalitetsstämpel branschen kommer. Som certifierad Monier Takpartner har vi genomgått tillverkarens utbildning, och det är en förutsättning för att kunna lämna Moniers Tätt tak-garanti på upp till 30 år. Garantin täcker hela taksystemets funktion, inte bara enskilda pannor.
 
-Poängen är inte certifikatet i sig, utan att det kopplar entreprenörens arbete till en garanti som någon annan än entreprenören står bakom. Läs mer om vad det innebär i vår guide om <a href="/blogg/monier-garanti" class="text-[#2B74FC] font-semibold">Monier-garantin</a>.
+Poängen är inte certifikatet i sig, utan att det kopplar entreprenörens arbete till en garanti som någon annan än entreprenören står bakom. Läs mer om vad det innebär i vår guide om <a href="/blogg/monier-garanti" class="text-link font-semibold">Monier-garantin</a>.
 
 ## Frågor att ställa innan du skriver på
 
@@ -869,13 +864,13 @@ Poängen är inte certifikatet i sig, utan att det kopplar entreprenörens arbet
 - Vad händer om ni hittar rötskador i råsponten?
 - Hur lång är garantitiden, och vad täcker den?
 
-Den sista frågan är särskilt viktig vid ett takbyte, eftersom skador i underlaget sällan syns förrän det gamla taket är rivet. Vi går igenom hur vi hanterar det i vår artikel om <a href="/blogg/under-takpannorna-underlagspapp-strolakt" class="text-[#2B74FC] font-semibold">vad som finns under takpannorna</a>.
+Den sista frågan är särskilt viktig vid ett takbyte, eftersom skador i underlaget sällan syns förrän det gamla taket är rivet. Vi går igenom hur vi hanterar det i vår artikel om <a href="/blogg/under-takpannorna-underlagspapp-strolakt" class="text-link font-semibold">vad som finns under takpannorna</a>.
 
 ## Nästa steg
 
 Ska du byta tak, lägga om tak eller bara veta hur länge det befintliga taket håller till? Börja med en kostnadsfri takkontroll. Vi går upp på taket, dokumenterar skicket och lämnar ett fast pris om åtgärd behövs, utan förbindelse.
 
-Letar du efter en jämförelse av takfirmor i Stockholmsområdet har vi samlat vad som skiljer dem åt på sidan om <a href="/basta-taklaggare-stockholm" class="text-[#2B74FC] font-semibold">bästa takläggare i Stockholm</a>.`,
+Letar du efter en jämförelse av takfirmor i Stockholmsområdet har vi samlat vad som skiljer dem åt på sidan om <a href="/basta-taklaggare-stockholm" class="text-link font-semibold">bästa takläggare i Stockholm</a>.`,
   },
   {
     slug: "under-takpannorna-underlagspapp-strolakt",
@@ -957,7 +952,7 @@ Gå upp på vinden, gärna under eller strax efter ett kraftigt regn, och leta e
 - **Mögellukt** eller synlig påväxt på trävirket.
 - **Vittrade pannor** utifrån, kanter som flagar eller ytan som blivit porös.
 
-Ser du något av detta är taket värt en ordentlig genomgång. En <a href="/tjanster/takbesiktning" class="text-[#2B74FC] font-semibold">kostnadsfri takkontroll</a> ger besked utan att du binder upp dig.
+Ser du något av detta är taket värt en ordentlig genomgång. En <a href="/tjanster/takbesiktning" class="text-link font-semibold">kostnadsfri takkontroll</a> ger besked utan att du binder upp dig.
 
 ## Därför räcker det sällan att byta pannor
 
@@ -967,11 +962,11 @@ Ett vanligt förslag från kunder är att bara byta ut de trasiga pannorna. Det 
 
 ## Vad kostar det?
 
-Ett komplett takbyte i Stockholm ligger från 1 200 kr/m² efter ROT-avdrag för betongpannor, från 1 500 kr/m² för tegel och från 1 800 kr/m² för plåt. I det ingår alltid ny underlagspapp, ny ströläkt och bärläkt, nytt regnvattensystem, taksäkerhet, ställning och bortforsling.
+Ett komplett takbyte i Stockholm ligger från ${KR_M2.betong} efter ROT-avdrag för betongpannor, från ${KR_M2.tegel} för tegel och från ${KR_M2.plat} för plåt. I det ingår alltid ny underlagspapp, ny ströläkt och bärläkt, nytt regnvattensystem, taksäkerhet, ställning och bortforsling.
 
-Behöver delar av råsponten bytas tillkommer det, och den posten går inte att sätta i förväg eftersom skadan syns först när det gamla taket är rivet. Vi går alltid igenom omfattningen med dig innan arbetet fortsätter. Fler räkneexempel finns på vår <a href="/priser" class="text-[#2B74FC] font-semibold">prissida</a>, och en genomgång av hela processen på sidan om <a href="/tjanster/taklaggning" class="text-[#2B74FC] font-semibold">takbyte och omläggning av tak</a>.
+Behöver delar av råsponten bytas tillkommer det, och den posten går inte att sätta i förväg eftersom skadan syns först när det gamla taket är rivet. Vi går alltid igenom omfattningen med dig innan arbetet fortsätter. Fler räkneexempel finns på vår <a href="/priser" class="text-link font-semibold">prissida</a>, och en genomgång av hela processen på sidan om <a href="/tjanster/taklaggning" class="text-link font-semibold">takbyte och omläggning av tak</a>.
 
-Funderar du på om det är dags? Vår artikel om <a href="/blogg/nar-byta-tak" class="text-[#2B74FC] font-semibold">när du bör byta tak</a> går igenom tecknen, och vill du ha ett fast pris börjar vi alltid med en kostnadsfri takkontroll.`,
+Funderar du på om det är dags? Vår artikel om <a href="/blogg/nar-byta-tak" class="text-link font-semibold">när du bör byta tak</a> går igenom tecknen, och vill du ha ett fast pris börjar vi alltid med en kostnadsfri takkontroll.`,
   },
 ];
 

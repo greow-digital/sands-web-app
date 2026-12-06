@@ -157,7 +157,7 @@ async function konkurrent(k) {
 
 // ── Rapport ──────────────────────────────────────────────
 
-const tvatta = (s) => String(s ?? "").replace(/—/g, "-").replace(/–/g, "-").replace(/\|/g, "/");
+const tvatta = (s) => String(s ?? "").replace(/\u2014/g, "-").replace(/\u2013/g, "-").replace(/\|/g, "/");
 
 export function rapport(resultat) {
   const rad = [`# Konkurrenterna, ${new Date().toISOString().slice(0, 10)}`, ""];

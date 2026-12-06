@@ -6,6 +6,7 @@ import {
   type UseFormRegisterReturn,
 } from "react-hook-form";
 import { useId, useRef, useState } from "react";
+import { ArrowRight, Check } from "lucide-react";
 import { leadSourceFor } from "@/lib/lead-source";
 import { telefonFel } from "@/lib/telefon";
 
@@ -56,6 +57,17 @@ interface LeadFormProps {
    */
   flat?: boolean;
   /**
+   * Fält, etiketter och knapp för mörk yta: glasfält med vit text och
+   * pillknapp med pilbricka. Används i offertflödet på /offert.
+   */
+  mork?: boolean;
+  /**
+   * Lägre fält och knapp, där knappen ska synas utan skroll på 375×667:
+   * frågeflödet på /lp och resultatsteget i offertflödet (/priser,
+   * /taktest).
+   */
+  kompakt?: boolean;
+  /**
    * Telefon och e-post på var sin rad under sm. Två kolumner på en
    * mobilskärm klipper exempeltexten i telefonfältet.
    */
@@ -88,6 +100,11 @@ interface LeadFormProps {
    * eftersom arkets kolumner sätts av Apps Script.
    */
   adress?: boolean;
+  /** Egen rubrik och etikett i huvudet, för sidor som inte handlar om tak. */
+  rubrik?: string;
+  etikett?: string;
+  /** Egen exempeltext i fritextfältet. */
+  meddelandeExempel?: string;
 }
 
 export default function LeadForm({
@@ -96,6 +113,8 @@ export default function LeadForm({
   fields = "full",
   contact = "phone",
   flat = false,
+  mork = false,
+  kompakt = false,
   showMessage = false,
   stapla = false,
   extraPayload,
@@ -107,6 +126,9 @@ export default function LeadForm({
   meddelandeSomLank = false,
   ovanforKnapp,
   adress = false,
+  rubrik = "Få prisförslag på ditt tak",
+  etikett = "Kostnadsfri takkontroll",
+  meddelandeExempel = "Kupor, läckage, eternit eller annat",
 }: LeadFormProps) {
   const {
     register,
@@ -168,7 +190,7 @@ export default function LeadForm({
 
   // Field-by-field tracking: fire form_field_complete för varje fält
   // när det förlorar fokus med ett ifyllt värde. completedFields-ref
-  // ser till att samma fält bara räknas en gång per session — om
+  // ser till att samma fält bara räknas en gång per session: om
   // användaren redigerar och blurrar igen registreras det inte två
   // gånger. Identifierar var användare droppar av i formuläret.
   const completedFields = useRef(new Set<string>());
@@ -293,22 +315,25 @@ export default function LeadForm({
 
   if (submitted) {
     return (
-      <div className="bg-white rounded-[10px] shadow-lg p-8 text-center">
-        <div
-          className="text-4xl mb-3"
-          style={{ color: "var(--color-primary)" }}
+      <div
+        className={`rounded-panel p-8 text-center ${
+          mork
+            ? "border border-white/15 bg-white/[0.07] backdrop-blur-md text-white"
+            : "bg-white shadow-float border border-cream-strong"
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-action text-white"
         >
-          ✓
-        </div>
-        <h3
-          className="text-xl font-bold mb-2"
-          style={{ fontFamily: "var(--font-heading)" }}
-        >
+          <Check size={24} strokeWidth={3} />
+        </span>
+        <h3 className={`type-h4 mb-2 ${mork ? "text-white" : "text-ink"}`}>
           Tack! Vi återkommer inom 24h.
         </h3>
-        <p className="text-gray-600 text-sm">
+        <p className={`type-body-sm ${mork ? "text-white/80" : "text-muted"}`}>
           Du kan även nå oss direkt på{" "}
-          <a href="tel:08283888" className="font-semibold text-[#2B74FC]">
+          <a href="tel:08283888" className={`font-semibold ${mork ? "text-brand-on-inverse" : "text-link"}`}>
             08-28 38 88
           </a>
         </p>
@@ -317,49 +342,55 @@ export default function LeadForm({
   }
 
   const inputCls = (hasError: boolean) =>
-    `w-full px-4 py-3 rounded-[5px] text-sm outline-none border transition-colors ${
-      hasError
-        ? "border-red-400 bg-red-50"
-        : "border-transparent bg-[#F1F4F7] focus:border-[#2B74FC]"
-    }`;
-  const labelCls = "block text-xs font-semibold mb-1";
+    mork
+      ? `w-full ${kompakt ? "h-12" : "h-14"} px-4 rounded-option text-[16px] text-white placeholder:text-white/45 outline-none border backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-150 ${
+          hasError
+            ? "border-danger-inverse-line bg-danger-inverse-line/15"
+            : "border-white/20 bg-white/10 hover:border-white/45 focus:border-white focus:bg-white/[0.16] focus:ring-2 focus:ring-white/25"
+        }`
+      : `w-full ${kompakt ? "h-12 rounded-field text-[15px]" : "h-14 rounded-option text-[16px]"} px-4 text-ink placeholder:text-subtle outline-none border transition-[border-color,box-shadow,background-color] duration-150 ${
+          hasError
+            ? "border-danger bg-danger-soft"
+            : "border-line-strong bg-white hover:border-control focus:border-action focus:ring-2 focus:ring-blue-200"
+        }`;
+  const textCls = mork
+    ? "w-full px-4 py-3 rounded-option text-[16px] text-white placeholder:text-white/45 outline-none border border-white/20 bg-white/10 backdrop-blur-md hover:border-white/45 focus:border-white focus:bg-white/[0.16] focus:ring-2 focus:ring-white/25 transition-[border-color,box-shadow,background-color] duration-150 resize-none"
+    : "w-full px-4 py-3.5 rounded-option text-[16px] text-ink placeholder:text-subtle outline-none border border-line-strong bg-white hover:border-control focus:border-action focus:ring-2 focus:ring-blue-200 transition-[border-color,box-shadow] duration-150 resize-none";
+  const labelCls = kompakt
+    ? "block text-[13px] leading-4 font-semibold mb-1"
+    : "block text-[14px] leading-5 font-semibold mb-1.5";
   const labelStyle = {
-    color: "var(--color-primary)",
-    fontFamily: "var(--font-body)",
+    color: mork ? "#fff" : "var(--color-ink)",
   };
+  const felCls = mork ? "text-xs font-medium text-danger-inverse mt-1.5" : "text-xs font-medium text-danger mt-1";
+  const valfrittCls = mork ? "text-white/55 font-normal" : "text-subtle font-normal";
 
   return (
     <div
       className={
         flat
           ? ""
-          : `bg-white rounded-3xl shadow-[0_20px_60px_-20px_rgba(0,0,0,0.15)] border border-gray-100 ${
-              variant === "hero" ? "p-7 lg:p-9" : "p-5 sm:p-7 lg:p-8"
-            }`
+          : `rounded-panel ${
+              mork
+                ? "border border-white/15 bg-navy-deep/55 backdrop-blur-xl"
+                : "bg-white shadow-float border border-cream-strong"
+            } ${variant === "hero" ? "p-7 lg:p-9" : "p-6 sm:p-8 lg:p-10"}`
       }
     >
       {hideHeader !== true && (
         <div className={hideHeader === "mobile" ? "hidden lg:block mb-6" : "mb-6"}>
-          <p
-            className="text-xs font-semibold uppercase tracking-[0.15em] mb-2"
-            style={{ color: "var(--color-primary)" }}
-          >
-            Kostnadsfri takkontroll
+          <p className={`type-eyebrow flex items-center gap-2.5 mb-3 ${mork ? "text-white/80" : "text-muted"}`}>
+            <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
+            {etikett}
           </p>
-          <h2
-            className="text-2xl lg:text-[28px] font-extrabold leading-tight tracking-[-0.02em]"
-            style={{
-              fontFamily: "var(--font-heading)",
-              color: "var(--color-dark)",
-            }}
-          >
-            Få prisförslag på ditt tak
+          <h2 className={`type-h3 ${mork ? "text-white" : "text-ink"}`}>
+            {rubrik}
           </h2>
         </div>
       )}
 
       {confirmation && (
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#F1F4F7] px-3 py-1.5 text-xs font-medium text-gray-600">
+        <div className={`mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ${mork ? "bg-white/10 text-white/85" : "bg-cream text-muted"}`}>
           {confirmation}
         </div>
       )}
@@ -387,7 +418,7 @@ export default function LeadForm({
             )}
           />
           {errors.name && (
-            <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
+            <p className={felCls}>{errors.name.message}</p>
           )}
         </div>
 
@@ -428,7 +459,7 @@ export default function LeadForm({
                 )}
               />
               {errors.phone && (
-                <p className="text-xs text-red-500 mt-1">
+                <p className={felCls}>
                   {errors.phone.message}
                 </p>
               )}
@@ -470,7 +501,7 @@ export default function LeadForm({
                 {/* Kravet på minst en kontaktväg visas bara en gång, under
                     telefonfältet, annars står samma mening två gånger. */}
                 {errors.email && errors.email.type !== "kontakt" && (
-                  <p className="text-xs text-red-500 mt-1">
+                  <p className={felCls}>
                     {errors.email.message}
                   </p>
                 )}
@@ -512,7 +543,7 @@ export default function LeadForm({
                   )}
                 />
                 {errors.phone && (
-                  <p className="text-xs text-red-500 mt-1">
+                  <p className={felCls}>
                     {errors.phone.message}
                   </p>
                 )}
@@ -524,7 +555,7 @@ export default function LeadForm({
                   style={labelStyle}
                 >
                   E-post{" "}
-                  <span className="text-gray-400 font-normal">(valfritt)</span>
+                  <span className={valfrittCls}>(valfritt)</span>
                 </label>
                 <input
                   id={fid("email")}
@@ -545,7 +576,7 @@ export default function LeadForm({
                   )}
                 />
                 {errors.email && (
-                  <p className="text-xs text-red-500 mt-1">
+                  <p className={felCls}>
                     {errors.email.message}
                   </p>
                 )}
@@ -560,13 +591,13 @@ export default function LeadForm({
                 style={labelStyle}
               >
                 Detaljer{" "}
-                <span className="text-gray-400 font-normal">(valfritt)</span>
+                <span className={valfrittCls}>(valfritt)</span>
               </label>
               <textarea
                 id={fid("message")}
                 rows={2}
                 placeholder="Ange taktyp, kvm eller annat"
-                className="w-full px-4 py-3 rounded-[5px] text-sm outline-none border border-transparent bg-[#F1F4F7] focus:border-[#2B74FC] transition-colors resize-none"
+                className={textCls}
                 {...trackField("message", register("message"))}
               />
             </div>
@@ -577,7 +608,7 @@ export default function LeadForm({
           <div>
             <label htmlFor={fid("address")} className={labelCls} style={labelStyle}>
               Adress för takkontrollen{" "}
-              <span className="text-gray-400 font-normal">(valfritt)</span>
+              <span className={valfrittCls}>(valfritt)</span>
             </label>
             <input
               id={fid("address")}
@@ -598,13 +629,13 @@ export default function LeadForm({
               style={labelStyle}
             >
               Något vi bör veta{" "}
-              <span className="text-gray-400 font-normal">(valfritt)</span>
+              <span className={valfrittCls}>(valfritt)</span>
             </label>
             <textarea
               id={fid("message")}
               rows={2}
-              placeholder="Kupor, läckage, eternit eller annat"
-              className="w-full px-4 py-3 rounded-[5px] text-sm outline-none border border-transparent bg-[#F1F4F7] focus:border-[#2B74FC] transition-colors resize-none"
+              placeholder={meddelandeExempel}
+              className={textCls}
               {...trackField("message", register("message"))}
             />
           </div>
@@ -616,7 +647,7 @@ export default function LeadForm({
         {showMessage && !visaMeddelande && (
           <button
             type="button"
-            className="block -mt-3 text-xs font-semibold text-[#2B74FC] hover:underline"
+            className={`block -mt-3 font-bold hover:underline underline-offset-4 ${mork ? "text-[13px] text-brand-on-inverse" : "text-xs text-link"}`}
             onClick={() => {
               setVisaMeddelande(true);
               setTimeout(() => document.getElementById(fid("message"))?.focus(), 0);
@@ -632,24 +663,30 @@ export default function LeadForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3.5 rounded-[5px] text-white font-semibold text-sm transition-colors disabled:opacity-70"
-          style={{ backgroundColor: "var(--color-primary)" }}
-          onMouseOver={(e) =>
-            !isSubmitting &&
-            (e.currentTarget.style.backgroundColor =
-              "var(--color-primary-hover)")
-          }
-          onMouseOut={(e) =>
-            (e.currentTarget.style.backgroundColor = "var(--color-primary)")
+          className={
+            mork
+              ? `group/knapp w-full ${kompakt ? "h-12 pr-1.5 justify-between" : "sm:w-auto h-14 pr-2.5 justify-center"} pl-8 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
+              : `group/knapp w-full ${kompakt ? "h-12 pr-1.5 text-base" : "h-14 pr-2.5 text-[17px]"} pl-8 rounded-full bg-action text-white font-bold inline-flex items-center justify-between gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
           }
         >
           {isSubmitting
             ? "Skickar..."
             : ctaText || "Få prisförslag"}
+          {/* Samma pilbricka som sajtens övriga huvudknappar. */}
+          <span
+            aria-hidden="true"
+            className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-action ${kompakt ? "h-9 w-9" : "h-10 w-10"}`}
+          >
+            <ArrowRight size={17} className="transition-transform duration-300 ease-sands group-hover/knapp:translate-x-8" />
+            <ArrowRight
+              size={17}
+              className="absolute -translate-x-8 transition-transform duration-300 ease-sands group-hover/knapp:translate-x-0"
+            />
+          </span>
         </button>
 
         {notBindingNote && (
-          <p className="text-xs text-gray-500 text-center">
+          <p className={`type-caption text-center ${mork ? "text-white/60" : "text-subtle"}`}>
             Prisförslaget är kostnadsfritt och inte bindande.
           </p>
         )}

@@ -1,5 +1,7 @@
 import Image from "@/components/SanityImage";
 import Link from "next/link";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { ArrowLink } from "@/components/ui/Button";
 import { ArrowRight } from "lucide-react";
 import { client } from "@/sanity/lib/client";
 import { LATEST_PROJEKT_QUERY } from "@/sanity/lib/queries";
@@ -28,45 +30,36 @@ export default async function LatestProjekt() {
   ].slice(0, 3);
 
   return (
-    <section
-      className="py-20 lg:py-28"
-      style={{ backgroundColor: "#F8F9FB" }}
-    >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between mb-10">
-          <div>
-            <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-2">
-              Utförda arbeten av våra takläggare
-            </p>
-            <h2
-              className="text-[34px] lg:text-[48px] font-extrabold tracking-[-0.03em]"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Våra senaste projekt
-            </h2>
-          </div>
-          <Link
-            href="/projekt"
-            className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-gray-500 hover:text-[#2B74FC] transition-colors"
-          >
-            Se alla projekt <ArrowRight size={14} />
-          </Link>
+    <section className="luft bg-white">
+      <div className="ram">
+        <div className="fram">
+          <SectionHeader
+            etikett="Utförda arbeten av våra takläggare"
+            rubrik="Våra senaste projekt"
+            sidan={
+              <span className="hidden sm:block">
+                <ArrowLink href="/projekt">Se alla projekt</ArrowLink>
+              </span>
+            }
+          />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-          {valda.map((p) => (
-            <ProjektCard key={p._id} p={p} />
+        {/* Ett stort kort och två mindre på desktop, svepbar rad på mobil. */}
+        <div className="fram flex overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-3 gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:grid-rows-2 md:gap-5 md:h-[620px]">
+          {valda.map((p, i) => (
+            <ProjektCard key={p._id} p={p} stor={i === 0} />
           ))}
+        </div>
+
+        <div className="sm:hidden mt-4">
+          <ArrowLink href="/projekt">Se alla projekt</ArrowLink>
         </div>
       </div>
     </section>
   );
 }
 
-function ProjektCard({ p }: { p: ProjektLatest }) {
+function ProjektCard({ p, stor }: { p: ProjektLatest; stor: boolean }) {
   if (!p.slug) return null;
 
   // Visa en enda utvald efterbild per projekt (foll. huvudbild om efterbild
@@ -80,30 +73,42 @@ function ProjektCard({ p }: { p: ProjektLatest }) {
   const video = PROJEKT_VIDEOS[p.slug]?.[0];
 
   return (
-    <Link href={`/projekt/${p.slug}`} className="group block">
-      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-200 mb-3">
-        {bild?.asset && (
-          <Image
-            src={urlFor(bild).width(1200).height(750).fit("crop").url()}
-            alt={bild.alt || p.title || ""}
-            fill
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            placeholder={bild.asset.metadata?.lqip ? "blur" : "empty"}
-            blurDataURL={bild.asset.metadata?.lqip ?? undefined}
-          />
-        )}
-        {video && <ProjektCardVideo src={video} />}
-      </div>
-      <p
-        className="text-sm font-semibold group-hover:text-[#2B74FC] transition-colors"
-        style={{ color: "var(--color-dark)" }}
+    <Link
+      href={`/projekt/${p.slug}`}
+      className={`group relative block snap-start shrink-0 w-[84%] sm:w-[46%] md:w-auto aspect-[4/5] md:aspect-auto rounded-panel overflow-hidden bg-navy ${
+        stor ? "md:col-span-2 md:row-span-2" : ""
+      }`}
+    >
+      {bild?.asset && (
+        <Image
+          src={urlFor(bild).width(stor ? 1600 : 1200).height(stor ? 1200 : 750).fit("crop").url()}
+          alt={bild.alt || p.title || ""}
+          fill
+          sizes={stor ? "(max-width: 768px) 84vw, 66vw" : "(max-width: 768px) 84vw, 33vw"}
+          className="object-cover transition-transform duration-700 ease-sands group-hover:scale-[1.06]"
+          placeholder={bild.asset.metadata?.lqip ? "blur" : "empty"}
+          blurDataURL={bild.asset.metadata?.lqip ?? undefined}
+        />
+      )}
+      {video && <ProjektCardVideo src={video} />}
+      <div
+        className="absolute inset-0 z-[2] bg-gradient-to-t from-navy-deep/90 via-navy-deep/10 to-transparent transition-opacity duration-300 group-hover:opacity-90"
+        aria-hidden="true"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute z-[3] top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink opacity-0 -translate-y-1 transition-[opacity,transform] duration-300 ease-sands group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100"
       >
-        {[p.typ, p.ort].filter(Boolean).join(", ")}
-      </p>
-      <p className="text-xs text-gray-500 mt-0.5">
-        {[p.typ, p.ar].filter(Boolean).join(" · ")}
-      </p>
+        <ArrowRight size={19} className="-rotate-45" />
+      </span>
+      <div className="absolute z-[3] inset-x-0 bottom-0 p-5 lg:p-7 text-white">
+        <p className="type-caption text-white/80">
+          {[p.typ, p.ar].filter(Boolean).join(" · ")}
+        </p>
+        <p className={`${stor ? "type-h3" : "type-h4"} mt-1`}>
+          {[p.typ, p.ort].filter(Boolean).join(", ")}
+        </p>
+      </div>
     </Link>
   );
 }

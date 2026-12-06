@@ -26,18 +26,18 @@ export default function ForeEfter({
 
   return (
     <div
-      className="relative overflow-hidden rounded-3xl bg-gray-100 select-none"
+      className="relative overflow-hidden rounded-panel bg-navy-deep select-none shadow-float"
       style={{ aspectRatio: `${bredd} / ${hojd}` }}
     >
-      <Image src={efter} alt={`${alt}, efter`} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover" />
+      <Image src={efter} alt={`${alt}, efter`} fill sizes="(max-width: 1024px) 100vw, 640px" className="object-cover" />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - lage}% 0 0)` }}>
-        <Image src={fore} alt={`${alt}, före`} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover" />
+        <Image src={fore} alt={`${alt}, före`} fill sizes="(max-width: 1024px) 100vw, 640px" className="object-cover" />
       </div>
 
-      <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">
+      <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-navy-deep/70 backdrop-blur-md px-3.5 py-1.5 type-eyebrow text-white">
         Före
       </span>
-      <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-gray-900">
+      <span className="absolute right-4 top-4 rounded-full bg-white px-3.5 py-1.5 type-eyebrow text-navy">
         Efter
       </span>
 
@@ -45,7 +45,7 @@ export default function ForeEfter({
         className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.4)]"
         style={{ left: `${lage}%` }}
       >
-        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-11 w-11 rounded-full bg-white shadow-lg flex items-center justify-center text-gray-800">
+        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-white shadow-float flex items-center justify-center text-navy">
           <ChevronsLeftRight size={20} />
         </span>
       </div>

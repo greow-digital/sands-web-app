@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLink } from "@/components/ui/Button";
+import Etikett from "@/components/ui/Etikett";
 import { omraden } from "@/lib/omraden";
 
 // Inline "Vi servar även:" link rail. Renders on high-traffic pages
@@ -39,33 +40,36 @@ export default function OmradenInline({
 
   if (display.length === 0) return null;
 
+  // Marinblå sektion med orterna som etiketter, som på startsidan (dec 2026).
   return (
-    <section className="py-12 lg:py-16 border-t border-gray-100 bg-white">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <h2
-          className="text-sm font-bold uppercase tracking-[0.15em] text-gray-500 mb-5"
-          style={{ fontFamily: "var(--font-heading)" }}
-        >
-          {heading}
-        </h2>
-        <div className="flex flex-wrap gap-2.5">
-          {display.map((o) => (
-            <Link
-              key={o.slug}
-              href={`/omraden/${o.slug}`}
-              className="inline-flex items-center px-4 py-2 rounded-full border border-gray-200 text-sm font-medium hover:border-[#2B74FC] hover:text-[#2B74FC] transition-colors"
-              style={{ color: "var(--color-dark)" }}
-            >
-              {o.name}
-            </Link>
-          ))}
-          <Link
-            href="/omraden"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-colors hover:underline"
-            style={{ color: "var(--color-primary)" }}
-          >
-            Alla områden <ArrowRight size={13} />
-          </Link>
+    <section className="pa-morkt relative overflow-hidden luft bg-navy text-white">
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: "radial-gradient(50% 70% at 100% 0%, rgba(43,116,252,0.3), transparent 65%)" }}
+        aria-hidden="true"
+      />
+      <div className="relative ram">
+        <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-8 lg:gap-16 items-start">
+          <div className="fram">
+            <Etikett ljus>Stockholms län</Etikett>
+            <h2 className="type-h2 text-white">{heading}</h2>
+            <div className="mt-6">
+              <ArrowLink href="/omraden" ljus>
+                Alla områden
+              </ArrowLink>
+            </div>
+          </div>
+          <div className="fram flex flex-wrap gap-2 sm:gap-2.5">
+            {display.map((o) => (
+              <Link
+                key={o.slug}
+                href={`/omraden/${o.slug}`}
+                className="inline-flex items-center h-11 lg:h-12 px-4 sm:px-5 rounded-full border border-white/20 bg-white/[0.06] text-[15px] font-semibold text-white transition-[background-color,color,border-color,transform] duration-200 ease-sands hover:bg-white hover:text-ink hover:border-white hover:-translate-y-0.5"
+              >
+                {o.name}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

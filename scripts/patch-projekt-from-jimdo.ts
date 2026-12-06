@@ -5,7 +5,7 @@
  *
  * Beskrivningar är transkriberade ordagrant från Jimdo-skärmdump.
  * Om Jimdo har faktafel (t.ex. "Takomläggning i Tumba" under
- * Huddinge-projekt) kopieras det 1:1 — felet ligger hos källan.
+ * Huddinge-projekt) kopieras det 1:1, felet ligger hos källan.
  *
  * Användning:
  *   npx tsx scripts/patch-projekt-from-jimdo.ts
@@ -119,7 +119,7 @@ const PATCHES: Patch[] = [
     slug: "alstromervagen-skarholmen",
     beskrivning:
       "Takomläggning av shingeltak ifrån Icopal. Arbetet påbörjas med rivning av gammal eternit. Asbestsaneringen samt rivningsarbetet utför Stockholm Riv & Asbestsanering. Här kommer vi även montera nytt vattensystem.",
-    // Ingen heroSwap — alla 3 galleri-bilder är interiör/nybyggnation
+    // Ingen heroSwap, alla 3 galleri-bilder är interiör/nybyggnation
   },
 ];
 

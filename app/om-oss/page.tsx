@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, CheckCircle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import OmradenInline from "@/components/OmradenInline";
+import BildText from "@/components/sektioner/BildText";
+import Stegkort from "@/components/sektioner/Stegkort";
+import AvslutCta from "@/components/sektioner/AvslutCta";
+import Nyckeltal from "@/components/sektioner/Nyckeltal";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { pageMeta } from "@/lib/seo";
 import { stats as companyStats, garanti, company } from "@/lib/company";
 
@@ -17,10 +19,10 @@ export const metadata: Metadata = pageMeta({
 });
 
 const stats = [
-  { num: company.grundades, label: "Grundades" },
-  { num: companyStats.tak, label: "Takläggningar" },
-  { num: garanti.ar, label: garanti.label },
-  { num: company.anstallda, label: "Anställda" },
+  { varde: company.grundades, etikett: "Grundades" },
+  { varde: companyStats.tak, etikett: "Takläggningar" },
+  { varde: garanti.ar, etikett: garanti.label },
+  { varde: company.anstallda, etikett: "Anställda" },
 ];
 
 const värderingar = [
@@ -64,196 +66,113 @@ export default function OmOssPage() {
 
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20 bg-white">
+      <Header overHero />
+      {/*
+        /om-oss, omgjord dec 2026 (fas G). Samma innehåll som tidigare:
+        nyckeltalen ligger nu som glasrutor i heron, historien står bredvid
+        bilden, värderingarna är numrerade kort och kontaktuppgifterna en
+        marinblå panel.
+      */}
+      <main className="bg-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
         <PageHero
+          underMeny
           eyebrow="Om oss"
           title="Takläggare i Stockholm sedan"
           titleAccent="2016"
           description="Vi jobbar alltid med fast pris, tydlig offert och en trygg process från start till slut."
           breadcrumbs={[{ label: "Hem", href: "/" }, { label: "Om oss" }]}
+          backgroundImage="/images/hero-sands-construction.webp"
+          imageAlt="Sands Entreprenads bilar framför ett takbygge en frostig morgon"
+          under={<Nyckeltal tal={stats} />}
         />
 
-        {/* Stats */}
-        <section
-          className="py-12 border-y border-gray-100"
-          style={{ backgroundColor: "#F8F9FB" }}
+        <BildText
+          bild="/images/solna-uteplats-skymning.webp"
+          alt="Uteplats i Solna med pool, altan och belyst staket, byggd av Sands Entreprenad"
+          etikett="Vår historia"
+          rubrik="Trygg och smidig byggprocess"
+          bildTillHoger
         >
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-              {stats.map((s) => (
-                <div key={s.label} className="text-center">
-                  <div
-                    className="text-3xl lg:text-5xl font-extrabold mb-1"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
-                    {s.num}
-                  </div>
-                  <div className="text-xs text-gray-500 uppercase tracking-wider">
-                    {s.label}
-                  </div>
-                </div>
-              ))}
-            </div>
+          <p>
+            Sands Entreprenad startades 2016 med idén att erbjuda våra kunder
+            en trygg och smidig byggprocess. Vi utför våra jobb genom
+            totalentreprenad, vilket innebär att vi alltid tar totalansvaret
+            för hela ditt projekt.
+          </p>
+          <p>
+            Vi har utvecklats och växt som företag tack vare våra kunder och
+            våra medarbetare. Med Sands Entreprenad får du utbildad personal
+            som är certifierade inom de moment vi utför, erforderliga
+            försäkringar samt en gedigen erfarenhet.
+          </p>
+          <p>
+            Våra kunder är allt ifrån privatpersoner, företag samt föreningar.
+            Vi är certifierad Monier Takpartner och erbjuder upp till 30 års
+            garanti på komplett takomläggning.
+          </p>
+        </BildText>
+
+        <section className="luft bg-cream">
+          <div className="ram">
+            <SectionHeader rubrik="Det vi står för" className="fram mb-8 lg:mb-12" />
+            <Stegkort
+              className="fram"
+              kolumner={4}
+              steg={värderingar.map((v) => ({ rubrik: v.title, text: v.text }))}
+            />
           </div>
         </section>
 
-        {/* Historia + värderingar */}
-        <section className="py-20 lg:py-28">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-              <div>
-                <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                  Vår historia
-                </p>
-                <h2
-                  className="text-[34px] lg:text-[48px] font-extrabold tracking-[-0.03em] mb-6"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Trygg och smidig byggprocess
-                </h2>
-                <div className="space-y-4 text-gray-600 leading-relaxed">
-                  <p>
-                    Sands Entreprenad startades 2016 med idén att erbjuda våra
-                    kunder en trygg och smidig byggprocess. Vi utför våra jobb
-                    genom totalentreprenad, vilket innebär att vi alltid tar
-                    totalansvaret för hela ditt projekt.
-                  </p>
-                  <p>
-                    Vi har utvecklats och växt som företag tack vare våra kunder
-                    och våra medarbetare. Med Sands Entreprenad får du utbildad
-                    personal som är certifierade inom de moment vi utför,
-                    erforderliga försäkringar samt en gedigen erfarenhet.
-                  </p>
-                  <p>
-                    Våra kunder är allt ifrån privatpersoner, företag samt
-                    föreningar. Vi är certifierad Monier Takpartner och
-                    erbjuder upp till 30 års garanti på komplett takomläggning.
-                  </p>
-                </div>
-
-                <div className="mt-8 p-6 rounded-2xl border border-gray-100 bg-[#F8F9FB]">
-                  <h3
-                    className="text-base font-bold mb-3"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
+        {/* Kontaktuppgifter: marinblå panel på vit yta, numret störst. */}
+        <section className="py-[72px] lg:py-28 bg-white">
+          <div className="ram">
+            <div className="fram pa-morkt relative overflow-hidden rounded-panel bg-navy text-white p-7 sm:p-10 lg:p-16">
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{ background: "radial-gradient(55% 90% at 100% 0%, rgba(43,116,252,0.32), transparent 70%)" }}
+                aria-hidden="true"
+              />
+              <div className="relative grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-20 items-end">
+                <div>
+                  <h2 className="type-eyebrow flex items-center gap-2.5 text-white/80 mb-5">
+                    <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
                     Kontaktuppgifter
-                  </h3>
-                  <div className="text-sm text-gray-600 space-y-1">
-                    <p className="font-semibold">
-                      Sands Entreprenad Stockholm AB
-                    </p>
-                    <p>Spjutvägen 5A, 175 61 Järfälla</p>
-                    <p>
-                      <a
-                        href="mailto:info@sandsab.se"
-                        className="hover:text-[#2B74FC]"
-                      >
-                        info@sandsab.se
-                      </a>
-                    </p>
-                    <p>
-                      <a
-                        href="tel:08283888"
-                        className="font-bold hover:text-[#2B74FC]"
-                      >
-                        08-28 38 88
-                      </a>
-                    </p>
-                    <p className="text-gray-400 pt-1 text-xs">
-                      Org.nr: 559063-8135
-                    </p>
-                  </div>
+                  </h2>
+                  <a
+                    href="tel:08283888"
+                    className="block text-[44px] sm:text-[64px] lg:text-[88px] leading-none font-extrabold tracking-[-0.045em] tabular-nums text-white transition-colors duration-200 hover:text-sand"
+                  >
+                    08-28 38 88
+                  </a>
+                  <a
+                    href="mailto:info@sandsab.se"
+                    className="inline-block mt-4 type-h3 text-brand-on-inverse underline-offset-4 hover:underline"
+                  >
+                    info@sandsab.se
+                  </a>
                 </div>
-              </div>
-
-              <div>
-                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-gray-100 mb-8">
-                  <Image
-                    src="/images/solna-uteplats-skymning.jpg"
-                    alt="Uteplats i Solna med pool, altan och belyst staket, byggd av Sands Entreprenad"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-
-                <h3
-                  className="text-xl font-bold mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Det vi står för
-                </h3>
-                <div className="space-y-5">
-                  {värderingar.map((v) => (
-                    <div key={v.title} className="flex gap-4">
-                      <CheckCircle
-                        size={18}
-                        className="shrink-0 mt-1"
-                        style={{ color: "var(--color-primary)" }}
-                      />
-                      <div>
-                        <h4
-                          className="text-base font-bold mb-1"
-                          style={{ color: "var(--color-dark)" }}
-                        >
-                          {v.title}
-                        </h4>
-                        <p className="text-base text-gray-600 leading-relaxed">
-                          {v.text}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
+                <div className="type-body text-white/85 lg:text-right">
+                  <p className="type-h5 text-white">Sands Entreprenad Stockholm AB</p>
+                  <p className="mt-1">Spjutvägen 5A, 175 61 Järfälla</p>
+                  <p className="type-caption text-white/60 mt-2">Org.nr: 559063-8135</p>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-16 border-t border-gray-100 text-center">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2
-              className="text-[26px] lg:text-[36px] font-extrabold tracking-[-0.02em] mb-4"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Redo att ta nästa steg?
-            </h2>
-            <p className="text-gray-600 mb-8">
-              Boka en kostnadsfri takkontroll, fast pris utan förbindelser.
-            </p>
-            <Link
-              href="/offert"
-              className="inline-flex items-center gap-2 px-9 py-[18px] rounded-full text-white font-semibold text-base transition-all hover:scale-[1.02]"
-              style={{ backgroundColor: "var(--color-primary)" }}
-            >
-              Boka kostnadsfri takkontroll <ArrowRight size={14} />
-            </Link>
           </div>
         </section>
 
         <OmradenInline />
+
+        <AvslutCta
+          etikett="Kostnadsfri takkontroll"
+          rubrik="Redo att ta nästa steg?"
+          ingress="Boka en kostnadsfri takkontroll, fast pris utan förbindelser."
+        />
       </main>
       <Footer />
     </>

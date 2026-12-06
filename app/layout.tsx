@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Manrope, Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import MobileCTA from "@/components/MobileCTA";
 import PhoneClickTracker from "@/components/PhoneClickTracker";
 import ClickIdCapture from "@/components/ClickIdCapture";
 import ThirdPartyScripts from "@/components/ThirdPartyScripts";
-import { FLAGGSKEPP_PRIS } from "@/lib/material";
+import { FLAGGSKEPP_PRIS, KR_M2 } from "@/lib/material";
 import { AVG_RATING } from "@/lib/testimonials";
 import "./globals.css";
 
@@ -12,13 +12,6 @@ const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-heading",
   weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -65,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="sv" className={`${manrope.variable} ${inter.variable} h-full`}>
+    <html lang="sv" className={`${manrope.variable} h-full`}>
       <head>
         <link rel="preconnect" href="https://cdn.sanity.io" crossOrigin="" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -116,7 +109,7 @@ export default function RootLayout({
                 "https://www.eniro.se/sands+entreprenad+stockholm+ab+solna/129401425/firma",
                 "https://bygg.se/sands-entreprenad-jarfalla-ab/",
               ],
-              priceRange: "från 1 200 kr/m²",
+              priceRange: `från ${KR_M2.betong}`,
               description:
                 "Takläggare i Stockholm, certifierad Monier Takpartner med upp till 30 års garanti. Takbyte, takomläggning och lägga om tak med fast pris.",
             }),

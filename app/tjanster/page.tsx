@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/PageHero";
 import LeadForm from "@/components/LeadForm";
 import FormPromise from "@/components/FormPromise";
+import TjanstHero from "@/components/tjanst/TjanstHero";
+import Bocklista from "@/components/tjanst/Bocklista";
+import Bildpaneler from "@/components/sektioner/Bildpaneler";
+import SectionHeader from "@/components/ui/SectionHeader";
+import Etikett from "@/components/ui/Etikett";
+import Pilbricka from "@/components/ui/Pilbricka";
 import { tjanster } from "@/lib/tjanster";
 
 import { pageMeta } from "@/lib/seo";
@@ -22,6 +26,9 @@ export const metadata: Metadata = pageMeta({
 const TJANST_ORDER = [
   "taklaggning",
   "takbesiktning",
+  // Stod inte i listan tidigare och hamnade därför först. Nu direkt efter
+  // de två huvudtjänsterna (fas D, dec 2026).
+  "takreparation",
   "fasadrenovering",
   "takfonsterkupor",
   "hangrannorstupror",
@@ -39,74 +46,89 @@ export default function TjansterPage() {
       (a, b) => TJANST_ORDER.indexOf(a.slug) - TJANST_ORDER.indexOf(b.slug)
     );
   const taktyper = tjanster.filter((t) => t.kategori === "taktyp");
+  const [forst, ...ovriga] = huvudtjanster;
 
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20 bg-white">
-        <PageHero
-          eyebrow="Våra tjänster"
-          title="Allt vi kan hjälpa"
-          titleAccent="dig med"
-          description="Från komplett takomläggning och fasadrenovering till badrum och kök, alltid med fast pris och totalentreprenad enligt ABT-06."
-          breadcrumbs={[{ label: "Hem", href: "/" }, { label: "Tjänster" }]}
+      <Header overHero />
+      {/*
+        Tjänsteöversikten, omgjord i fas D (dec 2026). Tjänsterna som
+        bildkort med texten ovanpå, taktyperna som startsidans paneler
+        och formuläret sist på bild. Den avslutande rutan "Redo att
+        starta?" är struken: den upprepade formulärsektionen ovanför.
+      */}
+      <main className="bg-white">
+        <TjanstHero
+          etikett="Våra tjänster"
+          rubrik="Allt vi kan hjälpa"
+          rubrikAccent="dig med"
+          ingress="Från komplett takomläggning och fasadrenovering till badrum och kök, alltid med fast pris och totalentreprenad enligt ABT-06."
+          smulor={[{ label: "Hem", href: "/" }, { label: "Tjänster" }]}
+          bild="/images/hero-offert.jpg"
+          sida="/tjanster"
         />
 
-        {/* ── TJÄNSTER ────────────────────────────── */}
-        <section className="py-20 lg:py-28">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-14">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-2">
-                Tjänster
-              </p>
-              <h2
-                className="text-[34px] lg:text-[46px] font-extrabold tracking-[-0.03em]"
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  color: "var(--color-dark)",
-                }}
-              >
-                Våra huvudtjänster
-              </h2>
-            </div>
+        {/* ── TJÄNSTER ──────────────────────────────
+            Takläggning först och störst, övriga som höga bildkort. */}
+        <section className="luft bg-cream">
+          <div className="ram">
+            <SectionHeader className="fram mb-8 lg:mb-12" etikett="Tjänster" rubrik="Våra huvudtjänster" />
 
-            <div className="space-y-12">
-              {huvudtjanster.map((t) => (
+            {forst && (
+              <Link
+                href={`/tjanster/${forst.slug}`}
+                className="fram pa-morkt group relative grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] overflow-hidden rounded-panel bg-navy text-white mb-4 lg:mb-5"
+              >
+                <div className="p-7 sm:p-10 lg:p-14 flex flex-col justify-center order-2 lg:order-1">
+                  <h3 className="type-h2 text-white">{forst.title}</h3>
+                  <p className="type-body-lg text-white/85 mt-5 max-w-xl">{forst.intro}</p>
+                  {forst.prisIntervall && <p className="type-label text-sand mt-6">{forst.prisIntervall}</p>}
+                </div>
+                <div className="relative min-h-[220px] lg:min-h-[420px] overflow-hidden order-1 lg:order-2">
+                  <Image
+                    src={forst.image ?? "/images/bromma-tak-hero.webp"}
+                    alt={forst.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className="object-cover transition-transform duration-[900ms] ease-sands group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 hidden lg:block"
+                    style={{ background: "linear-gradient(90deg, #0a1b3b 0%, rgba(10,27,59,0.35) 30%, rgba(10,27,59,0) 60%)" }}
+                    aria-hidden="true"
+                  />
+                  <Pilbricka className="absolute top-4 right-4 lg:top-6 lg:right-6" />
+                </div>
+              </Link>
+            )}
+
+            {/* Tio kort: två breda först, sedan fyra i bredd. */}
+            <div className="fram grid sm:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5">
+              {ovriga.map((t, i) => (
                 <Link
                   key={t.slug}
                   href={`/tjanster/${t.slug}`}
-                  className="group grid lg:grid-cols-[1fr_1.4fr] gap-8 items-center"
+                  className={`group relative flex min-h-[280px] sm:min-h-[380px] lg:min-h-[440px] flex-col justify-end overflow-hidden rounded-panel bg-navy text-white ${
+                    i < 2 ? "lg:col-span-6" : "lg:col-span-3"
+                  }`}
                 >
                   {t.image && (
-                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100">
-                      <Image
-                        src={t.image}
-                        alt={t.title}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
+                    <Image
+                      src={t.image}
+                      alt={t.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 430px"
+                      className="object-cover transition-transform duration-700 ease-sands group-hover:scale-105"
+                    />
                   )}
-                  <div>
-                    <h3
-                      className="text-2xl lg:text-3xl font-extrabold mb-3 group-hover:text-[#2B74FC] transition-colors"
-                      style={{
-                        fontFamily: "var(--font-heading)",
-                        color: "var(--color-dark)",
-                      }}
-                    >
-                      {t.title}
-                    </h3>
-                    <p className="text-gray-600 leading-relaxed mb-4 max-w-xl">
-                      {t.intro}
-                    </p>
-                    <span
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold"
-                      style={{ color: "var(--color-primary)" }}
-                    >
-                      Läs mer <ArrowRight size={14} />
-                    </span>
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/75 to-navy-deep/5"
+                    aria-hidden="true"
+                  />
+                  <Pilbricka className="absolute top-4 right-4 lg:top-5 lg:right-5" />
+                  <div className="relative p-6 lg:p-7">
+                    <h3 className="type-h3 text-white">{t.title}</h3>
+                    <p className="type-body-sm text-white/85 mt-2.5">{t.intro}</p>
                   </div>
                 </Link>
               ))}
@@ -114,159 +136,77 @@ export default function TjansterPage() {
           </div>
         </section>
 
-        {/* ── BOKA TAKKONTROLL (formulär + trust) ── */}
-        <section className="py-20 lg:py-28 border-t border-gray-100">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16">
-              <div>
-                <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                  Boka takkontroll
-                </p>
-                <h2
-                  className="text-[34px] lg:text-[48px] font-extrabold tracking-[-0.03em] mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Få fast pris på din tjänst, oavsett tak
-                </h2>
-                <p className="text-gray-600 mb-8 leading-relaxed">
+        {/* ── TAKTYPER ──────────────────────────────
+            Samma paneler som på startsidan, med riktpriset under namnet. */}
+        <section className="luft bg-white">
+          <div className="ram">
+            <SectionHeader
+              className="fram mb-8 lg:mb-12"
+              etikett="Taktyper"
+              rubrik="Vilka tak vi lägger"
+              ingress="Vi är specialister på alla vanliga taktyper, alltid med Monier-material och upp till 30 års garanti."
+            />
+            <Bildpaneler
+              className="fram"
+              paneler={taktyper.map((t) => ({
+                href: `/tjanster/${t.slug}`,
+                rubrik: t.title,
+                rad: t.prisIntervall,
+                text: t.intro,
+                bild: t.image,
+              }))}
+            />
+          </div>
+        </section>
+
+        {/* ── BOKA TAKKONTROLL ──────────────────────
+            Texten och punkterna till vänster, formuläret i glas till
+            höger, på bild som startsidans avslutning. */}
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white luft">
+          <Image src="/images/hero-start-desktop.webp" alt="" fill sizes="100vw" className="glid object-cover" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(6,18,42,0.95) 0%, rgba(6,18,42,0.84) 50%, rgba(6,18,42,0.6) 100%)",
+            }}
+          />
+          <div className="relative ram">
+            <div className="grid lg:grid-cols-[1fr_480px] gap-10 lg:gap-20 items-start">
+              <div className="fram">
+                <Etikett ljus>Boka takkontroll</Etikett>
+                <h2 className="type-h2 text-white">Få fast pris på din tjänst, oavsett tak</h2>
+                <p className="type-lead text-white/90 max-w-xl mt-6">
                   Vi gör en kostnadsfri takkontroll på plats och lämnar ett
                   komplett fast pris inom 72 timmar. Inga dolda kostnader, inga
                   säljsamtal i efterhand.
                 </p>
-                <ul className="space-y-3 mb-8">
-                  {[
+                <Bocklista
+                  ljus
+                  kolumner={2}
+                  className="mt-9"
+                  punkter={[
                     "BraByggare 4.8★ med 54 omdömen",
                     "2 500+ utförda projekt sedan 2016",
                     "Monier-certifierad takpartner",
                     "30 års tätt tak-garanti",
                     "F-skatt, ansvars- och allriskförsäkring",
                     "Fast pris i ABT-06-kontrakt",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm text-gray-700"
-                    >
-                      <CheckCircle
-                        size={16}
-                        className="shrink-0 mt-0.5"
-                        style={{ color: "var(--color-primary)" }}
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-xs text-gray-500">
+                  ]}
+                />
+                <p className="type-body-sm text-white/75 mt-8">
                   Svar inom 24 timmar. Du kan även ringa{" "}
-                  <a
-                    href="tel:08283888"
-                    className="font-semibold text-[#2B74FC] hover:underline"
-                  >
+                  <a href="tel:08283888" className="font-bold text-white underline underline-offset-4">
                     08-28 38 88
                   </a>
                   .
                 </p>
               </div>
-
-              <aside className="lg:sticky lg:top-28 h-fit">
-                <LeadForm variant="section" />
-                <div className="mt-4">
-                  <FormPromise variant="checklist" />
-                </div>
-              </aside>
+              <div className="fram text-left">
+                <LeadForm variant="section" mork />
+                <FormPromise variant="checklist" theme="light" className="mt-4" />
+              </div>
             </div>
-          </div>
-        </section>
-
-        {/* ── TAKTYPER ────────────────────────────── */}
-        <section
-          className="py-20 lg:py-28 border-t border-gray-100"
-          style={{ backgroundColor: "#F8F9FB" }}
-        >
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-14">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-2">
-                Taktyper
-              </p>
-              <h2
-                className="text-[34px] lg:text-[46px] font-extrabold tracking-[-0.03em]"
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  color: "var(--color-dark)",
-                }}
-              >
-                Vilka tak vi lägger
-              </h2>
-              <p className="text-gray-600 mt-3 max-w-2xl">
-                Vi är specialister på alla vanliga taktyper, alltid med
-                Monier-material och upp till 30 års garanti.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
-              {taktyper.map((t) => (
-                <Link
-                  key={t.slug}
-                  href={`/tjanster/${t.slug}`}
-                  className="group block"
-                >
-                  <div className="relative w-full aspect-square rounded-full overflow-hidden mb-4 bg-gray-200">
-                    {t.image && (
-                      <Image
-                        src={t.image}
-                        alt={t.title}
-                        fill
-                        sizes="(max-width: 640px) 45vw, 20vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
-                      />
-                    )}
-                  </div>
-                  <h4
-                    className="text-base font-bold text-center group-hover:text-[#2B74FC] transition-colors"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
-                    {t.title}
-                  </h4>
-                  <p
-                    className="text-xs text-center mt-1"
-                    style={{ color: "var(--color-primary)" }}
-                  >
-                    {t.prisIntervall}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-16 border-t border-gray-100 text-center">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2
-              className="text-[26px] lg:text-[36px] font-extrabold tracking-[-0.02em] mb-4"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Redo att starta?
-            </h2>
-            <p className="text-gray-600 mb-8">
-              Boka en kostnadsfri takkontroll, vi ger dig ett fast pris utan
-              förbindelser.
-            </p>
-            <Link
-              href="/offert"
-              className="inline-flex items-center gap-2 px-9 py-[18px] rounded-full text-white font-semibold text-base transition-all hover:scale-[1.02]"
-              style={{ backgroundColor: "var(--color-primary)" }}
-            >
-              Boka kostnadsfri takkontroll <ArrowRight size={14} />
-            </Link>
           </div>
         </section>
       </main>

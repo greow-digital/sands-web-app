@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
         destination: "/omraden/norrtalje",
         permanent: true,
       },
-      // Legacy WordPress service pages — specific mappings first
+      // Legacy WordPress service pages: specific mappings first
       // våra-tjänster = v%C3%A5ra-tj%C3%A4nster
       // takomläggningar = takoml%C3%A4ggningar
       // takfönster-takkupor = takf%C3%B6nster-takkupor

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   Calculator,
+  Check,
   CheckCircle,
   ChevronRight,
   ClipboardCheck,
@@ -13,6 +14,7 @@ import {
   RefreshCw,
   Star,
 } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import LeadForm from "@/components/LeadForm";
 import type { MaterialKey } from "@/lib/material";
 
@@ -93,16 +95,46 @@ const I_OFFERTEN = [
 type GtagFn = (event: string, name: string, params: object) => void;
 
 /** Var flödet ligger. Styr formId, källan i spårningen och meddelandet. */
-export type Plats = "lp" | "startsida";
+export type Plats = "lp" | "startsida" | "offert" | "tjanst" | "taklaggning" | "omrade";
 
 // scrollMt: startsidan har en fast meny på 64/80 px som kortet annars
 // hamnar under när det flyttas upp. /lp saknar meny.
 const PLATSER: Record<Plats, { formId: string; etikett: string; fran: string; scrollMt: string }> = {
-  lp: { formId: "lp_hero", etikett: "landningssida", fran: "Från landningssidan", scrollMt: "scroll-mt-3" },
+  lp: { formId: "lp_hero", etikett: "landningssida", fran: "Från landningssidan", scrollMt: "scroll-mt-3 lg:scroll-mt-8" },
   startsida: {
     formId: "home_hero",
     etikett: "startsida",
     fran: "Från startsidan",
+    scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
+  },
+  // Den som kommer direkt till /offert (menyn, annonser, länkar). Samma
+  // formId som sidans tidigare formulär, så källan i Sheets och GA4 håller.
+  offert: {
+    formId: "offert",
+    etikett: "offertsida",
+    fran: "Från offertsidan",
+    scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
+  },
+  // Offertstarten i heron på tjänste- och områdessidor (fas A, dec 2026).
+  // Samma formId som formulären som låg i deras hero tidigare.
+  tjanst: {
+    formId: "tjanst_hero",
+    etikett: "tjanstesida",
+    fran: "Från tjänstesidan",
+    scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
+  },
+  // /tjanster/taklaggning hade ett eget formId i heron (taklaggning_hero)
+  // och behåller det, så att sidan går att skilja ut i GA4 som förut.
+  taklaggning: {
+    formId: "taklaggning_hero",
+    etikett: "tjanstesida",
+    fran: "Från tjänstesidan",
+    scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
+  },
+  omrade: {
+    formId: "omrade_hero",
+    etikett: "omradessida",
+    fran: "Från områdessidan",
     scrollMt: "scroll-mt-[76px] lg:scroll-mt-[92px]",
   },
 };
@@ -112,18 +144,33 @@ export default function LpQuiz({
   forval,
   fortroende,
   plats = "lp",
+  sida,
+  tema = "ljus",
 }: {
   sokord?: string;
   forval?: Arende;
   fortroende?: Fortroende;
   plats?: Plats;
+  /** Sidan där offertstarten låg, t.ex. /omraden/bromma. Följer med i meddelandet. */
+  sida?: string;
+  /** "mork": glasrutor direkt på en mörk yta (/offert och /lp). "ljus": vitt kort. */
+  tema?: "ljus" | "mork";
 }) {
-  const { formId, etikett, fran, scrollMt } = PLATSER[plats];
+  const { formId, etikett, scrollMt } = PLATSER[plats];
+  const fran = sida ? `${PLATSER[plats].fran} ${sida}` : PLATSER[plats].fran;
   const [arende, setArende] = useState<Arende | undefined>(forval);
   const [taktyp, setTaktyp] = useState<string>();
   const [storlek, setStorlek] = useState<string>();
   const [upplagg, setUpplagg] = useState<Upplagg>();
   const [steg, setSteg] = useState(forval ? 2 : 1);
+  // Landningssidans första fråga: ett val är markerat från början och
+  // knappen går vidare, som i startsidans hero (Erik, 5 dec 2026).
+  const [markerat, setMarkerat] = useState<Arende>(forval ?? "byta");
+  const mork = tema === "mork";
+  // Landningssidan: flödet står i samma hero som startsidans offertstart
+  // och ska rymmas i första skärmen på en mobil, så rubriker, fält och
+  // rutor är tätare och första frågan ser ut som på startsidan.
+  const tat = mork && plats === "lp";
   const ref = useRef<HTMLDivElement>(null);
   const rubrikRef = useRef<HTMLParagraphElement>(null);
   const visad = useRef(false);
@@ -206,6 +253,13 @@ export default function LpQuiz({
     const direktKontakt = a === "lackage" || a === "annat";
     setTimeout(() => till(2, { arende: a }, direktKontakt), 170);
   }
+  // Landningssidan: knappen under första frågan går vidare med det
+  // markerade valet. Samma händelser som när valet självt gick vidare.
+  function fortsattMedMarkerat() {
+    setArende(markerat);
+    ga("lp_answer", { question: "arende", answer: markerat });
+    till(2, { arende: markerat }, markerat === "lackage" || markerat === "annat");
+  }
   function valjTaktyp(t: string) {
     setTaktyp(t);
     ga("lp_answer", { question: "taktyp", answer: t });
@@ -251,25 +305,110 @@ export default function LpQuiz({
   };
 
   const ruta = (aktiv: boolean) =>
-    `group w-full flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left transition-all active:scale-[0.99] ${
+    `group w-full flex items-center gap-3 rounded-option border px-4 py-3.5 text-left transition-[border-color,background-color,box-shadow,transform] duration-150 active:scale-[0.99] ${
       aktiv
-        ? "border-[#2B74FC] bg-[rgba(43,116,252,0.06)]"
-        : "border-gray-200 bg-white hover:border-gray-300"
+        ? "border-action bg-brand-soft ring-1 ring-action"
+        : "border-line-strong bg-white hover:border-control hover:shadow-raised"
     }`;
 
   const chip = (aktiv: boolean) =>
-    `rounded-2xl border-2 px-3 py-3.5 text-sm font-semibold transition-all active:scale-[0.98] ${
+    `rounded-option border px-3 py-3.5 text-[15px] font-bold transition-[border-color,background-color,box-shadow,transform] duration-150 active:scale-[0.98] ${
       aktiv
-        ? "border-[#2B74FC] bg-[rgba(43,116,252,0.06)]"
-        : "border-gray-200 bg-white hover:border-gray-300"
+        ? "border-action bg-brand-soft ring-1 ring-action"
+        : "border-line-strong bg-white hover:border-control hover:shadow-raised"
     }`;
 
-  return (
-    <div
-      ref={ref}
-      className={`${scrollMt} rounded-[28px] bg-white shadow-[0_24px_70px_-24px_rgba(0,0,0,0.55)] ring-1 ring-black/5 p-5 sm:p-7`}
+  // Mörkt tema: ett val som en glasruta. Det valda blir vitt med blå bock.
+  const val = (nyckel: string, aktiv: boolean, label: string, sub: string | undefined, onClick: () => void) => (
+    <button
+      key={nyckel}
+      type="button"
+      aria-pressed={aktiv}
+      onClick={onClick}
+      className={`group relative flex w-full items-center gap-3 sm:gap-4 rounded-card border px-4 sm:px-5 text-left transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
+        sub ? "py-4 lg:py-5" : "py-4 min-h-[60px] lg:min-h-[68px]"
+      } ${
+        aktiv
+          ? "border-white bg-white text-navy shadow-float"
+          : "border-white/15 bg-white/10 text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.16] hover:-translate-y-0.5"
+      }`}
     >
+      <span className="flex-1 min-w-0">
+        <span className="block font-bold text-[16px] lg:text-[17px] leading-6">{label}</span>
+        {sub && (
+          <span className={`block text-[14px] leading-5 mt-0.5 ${aktiv ? "text-muted" : "text-white/70"}`}>{sub}</span>
+        )}
+      </span>
+      <span
+        aria-hidden="true"
+        className={`${sub ? "flex" : "hidden sm:flex"} h-6 w-6 shrink-0 items-center justify-center rounded-full transition-[background-color,border-color,color] duration-200 ${
+          aktiv
+            ? "bg-action text-white"
+            : "border border-white/35 text-transparent group-hover:border-white/70 group-hover:text-white/70"
+        }`}
+      >
+        <Check size={13} strokeWidth={3.5} />
+      </span>
+    </button>
+  );
+
+  const rubrik = tat
+    ? "text-[23px] leading-[1.15] lg:text-[34px] font-extrabold tracking-[-0.03em] text-white outline-none"
+    : mork
+      ? "text-[28px] leading-[1.1] lg:text-[40px] font-extrabold tracking-[-0.03em] text-white outline-none"
+      : "type-h3 text-ink outline-none";
+  const underrubrik = tat
+    ? "text-[15px] leading-[22px] text-white/75 mt-1.5 mb-4"
+    : mork
+      ? "type-body text-white/75 mt-2 mb-5 lg:mb-6"
+      : "type-body-sm text-muted mt-1.5 mb-4";
+  // Rubrik utan underrad: avståndet ner till valen.
+  const rubrikLuft = tat ? "mb-4" : "mb-5 lg:mb-6";
+  const somKort = !mork;
+
+  return (
+    <div ref={ref} className={scrollMt}>
+      {mork && !(tat && steg === 1) && (
+        <div className={tat ? `mb-3 lg:mb-6 ${steg === kontaktSteg ? "lg:max-w-[540px]" : ""}` : "mb-6 lg:mb-8"}>
+          <div className={`flex items-center justify-between gap-4 ${tat ? "min-h-9 mb-1.5" : "mb-3"}`}>
+            <p className="type-eyebrow text-white/70">
+              Steg {steg} av {antalSteg}
+            </p>
+            {steg > 1 && (
+              <button
+                type="button"
+                onClick={tillbaka}
+                className="inline-flex items-center gap-1.5 min-h-9 text-[14px] font-semibold text-white/80 hover:text-white"
+              >
+                <ArrowLeft size={14} /> Tillbaka
+              </button>
+            )}
+          </div>
+          <div className="flex gap-1.5" aria-hidden="true">
+            {Array.from({ length: antalSteg }).map((_, i) => (
+              <span key={i} className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/15">
+                <span
+                  className={`absolute inset-0 origin-left rounded-full bg-sand transition-transform duration-500 ease-sands ${
+                    i + 1 <= steg ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div
+        // key: varje steg tonar in när det byts.
+        key={mork ? steg : undefined}
+        className={
+          somKort
+            ? "rounded-panel bg-white shadow-overlay ring-1 ring-black/5 p-5 sm:p-7"
+            : "animate-[fadeIn_0.35s_ease-out]"
+        }
+      >
       {/* Progress och tillbaka */}
+      {!mork && (
       <div className="flex items-center gap-3 mb-3">
         <div className="flex flex-1 gap-1.5" aria-hidden="true">
           {Array.from({ length: antalSteg }).map((_, i) => (
@@ -278,7 +417,7 @@ export default function LpQuiz({
               className="h-1.5 flex-1 rounded-full transition-colors duration-300"
               style={{
                 backgroundColor:
-                  i + 1 < steg ? "var(--color-primary)" : i + 1 === steg ? "rgba(43,116,252,0.45)" : "#E8EBF0",
+                  i + 1 < steg ? "var(--color-blue-600)" : i + 1 === steg ? "var(--color-blue-300)" : "var(--color-line)",
               }}
             />
           ))}
@@ -287,24 +426,99 @@ export default function LpQuiz({
           <button
             type="button"
             onClick={tillbaka}
-            className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-[#2B74FC]"
+            className="shrink-0 inline-flex items-center gap-1 text-[13px] font-semibold text-muted hover:text-action"
           >
             <ArrowLeft size={13} /> Tillbaka
           </button>
         )}
       </div>
+      )}
 
-      {steg === 1 && (
+      {steg === 1 && mork && !tat && (
+        <>
+          <p ref={rubrikRef} tabIndex={-1} className={rubrik}>
+            Vad behöver du hjälp med?
+          </p>
+          <p className={underrubrik}>Tre snabba frågor, sedan får du en kostnadsfri offert.</p>
+          <div className="grid sm:grid-cols-2 gap-2.5 lg:gap-3">
+            {ARENDEN.map((a) => val(a.value, arende === a.value, a.label, a.sub, () => valjArende(a.value)))}
+          </div>
+        </>
+      )}
+
+      {/* Landningssidan: första frågan ser ut som offertstarten i
+          startsidans hero. Byta tak och Lägga om tak tar störst plats,
+          Byta tak är förvalt och knappen går vidare, här på samma sida. */}
+      {steg === 1 && tat && (
+        <>
+          <p ref={rubrikRef} tabIndex={-1} className="type-label text-white/85 mb-3 outline-none">
+            Vad behöver du hjälp med?
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-[1.35fr_1.35fr_1fr_1fr] gap-2 sm:gap-3">
+            {ARENDEN.map((a) => {
+              const aktiv = markerat === a.value;
+              const stor = a.value === "byta" || a.value === "lagga-om";
+              return (
+                <button
+                  key={a.value}
+                  type="button"
+                  aria-pressed={aktiv}
+                  onClick={() => setMarkerat(a.value)}
+                  className={`relative flex flex-col text-left border transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
+                    stor
+                      ? "justify-start rounded-card px-4 pt-4 pb-4 min-h-[96px] sm:min-h-0 sm:py-4"
+                      : "justify-center rounded-option sm:rounded-card pl-3 pr-7 h-12 sm:h-auto sm:pl-4 sm:pr-9"
+                  } ${
+                    aktiv
+                      ? "border-white bg-white text-navy shadow-float"
+                      : stor
+                        ? "border-white/20 bg-white/[0.13] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.18]"
+                        : "border-white/12 bg-white/[0.06] text-white/90 backdrop-blur-md hover:border-white/35 hover:bg-white/[0.12]"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute flex items-center justify-center rounded-full transition-[background-color,border-color] duration-200 ${
+                      stor ? "right-3 top-3 h-6 w-6 sm:h-5 sm:w-5" : "right-2 top-1/2 -translate-y-1/2 h-4 w-4 sm:right-3 sm:h-5 sm:w-5"
+                    } ${aktiv ? "bg-action text-white" : "border border-white/35 text-transparent"}`}
+                  >
+                    <Check size={stor ? 13 : 10} strokeWidth={3.5} />
+                  </span>
+                  <span
+                    className={`block font-bold ${
+                      stor ? "pr-8 whitespace-nowrap text-[17px] leading-6 sm:pr-7" : "whitespace-nowrap text-[13px] leading-4 sm:whitespace-normal sm:text-[14px] sm:leading-5"
+                    }`}
+                  >
+                    {a.label}
+                  </span>
+                  {stor && (
+                    <span className={`block text-[13px] leading-[18px] mt-1.5 ${aktiv ? "text-muted" : "text-white/70"}`}>
+                      {a.sub}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
+            <Button type="button" size="lg" pil onClick={fortsattMedMarkerat} className="w-full sm:w-auto">
+              Få kostnadsfri offert
+            </Button>
+            <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 24 h</p>
+          </div>
+        </>
+      )}
+
+      {steg === 1 && !mork && (
         <>
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="text-[22px] font-extrabold tracking-[-0.02em] leading-tight outline-none"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+            className="type-h3 text-ink outline-none"
           >
             Vad behöver du hjälp med?
           </p>
-          <p className="text-sm text-gray-500 mt-1 mb-4">Tre snabba frågor, sedan får du en kostnadsfri offert.</p>
+          <p className="type-body-sm text-muted mt-1.5 mb-4">Tre snabba frågor, sedan får du en kostnadsfri offert.</p>
           <div className="space-y-2.5">
             {ARENDEN.map((a) => {
               const Ikon = a.icon;
@@ -312,18 +526,17 @@ export default function LpQuiz({
               return (
                 <button key={a.value} type="button" aria-pressed={aktiv} onClick={() => valjArende(a.value)} className={ruta(aktiv)}>
                   <span
-                    className="h-10 w-10 shrink-0 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: "rgba(43,116,252,0.08)", color: "var(--color-primary)" }}
+                    className="h-10 w-10 shrink-0 rounded-field flex items-center justify-center bg-blue-100 text-action"
                   >
                     <Ikon size={19} />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-bold text-[15px]" style={{ color: "var(--color-dark)" }}>
+                    <span className="block font-bold text-[15px] text-ink">
                       {a.label}
                     </span>
-                    <span className="block text-xs text-gray-500">{a.sub}</span>
+                    <span className="block text-[13px] text-muted">{a.sub}</span>
                   </span>
-                  <ChevronRight size={18} className="text-gray-300 group-hover:text-[#2B74FC]" />
+                  <ChevronRight size={18} className="text-control group-hover:text-action" />
                 </button>
               );
             })}
@@ -331,18 +544,17 @@ export default function LpQuiz({
         </>
       )}
 
-      {steg === 2 && offertSpar && (
+      {steg === 2 && offertSpar && !mork && (
         <>
           {forval && (
-            <p className="text-xs font-semibold mb-1" style={{ color: "var(--color-primary)" }}>
+            <p className="text-xs font-bold mb-1 text-action">
               {arendeLabel}
             </p>
           )}
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="text-[22px] font-extrabold tracking-[-0.02em] leading-tight outline-none mb-4"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+            className="type-h3 text-ink outline-none mb-4"
           >
             Vilket tak har du idag?
           </p>
@@ -353,8 +565,7 @@ export default function LpQuiz({
                 type="button"
                 aria-pressed={taktyp === t.value}
                 onClick={() => valjTaktyp(t.value)}
-                className={chip(taktyp === t.value)}
-                style={{ color: "var(--color-dark)" }}
+                className={`${chip(taktyp === t.value)} text-ink`}
               >
                 {t.label}
               </button>
@@ -364,7 +575,7 @@ export default function LpQuiz({
             <button
               type="button"
               onClick={() => till(1)}
-              className="mt-4 text-xs font-medium text-gray-500 underline underline-offset-2"
+              className="mt-4 text-[13px] font-medium text-muted underline underline-offset-2"
             >
               Gäller det något annat?
             </button>
@@ -372,17 +583,16 @@ export default function LpQuiz({
         </>
       )}
 
-      {steg === 3 && offertSpar && (
+      {steg === 3 && offertSpar && !mork && (
         <>
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="text-[22px] font-extrabold tracking-[-0.02em] leading-tight outline-none"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+            className="type-h3 text-ink outline-none"
           >
             Hur stort är huset?
           </p>
-          <p className="text-sm text-gray-500 mt-1 mb-4">Boytan räcker, vi räknar om till takyta.</p>
+          <p className="type-body-sm text-muted mt-1.5 mb-4">Boytan räcker, vi räknar om till takyta.</p>
           <div className="grid grid-cols-2 gap-2.5">
             {STORLEKAR.map((s) => (
               <button
@@ -390,8 +600,7 @@ export default function LpQuiz({
                 type="button"
                 aria-pressed={storlek === s.value}
                 onClick={() => valjStorlek(s.value)}
-                className={chip(storlek === s.value)}
-                style={{ color: "var(--color-dark)" }}
+                className={`${chip(storlek === s.value)} text-ink`}
               >
                 {s.label}
               </button>
@@ -400,13 +609,12 @@ export default function LpQuiz({
         </>
       )}
 
-      {steg === 4 && offertSpar && (
+      {steg === 4 && offertSpar && !mork && (
         <>
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="text-[22px] font-extrabold tracking-[-0.02em] leading-tight outline-none mb-4"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+            className="type-h3 text-ink outline-none mb-4"
           >
             Hur vill du gå vidare?
           </p>
@@ -417,18 +625,17 @@ export default function LpQuiz({
               return (
                 <button key={u.value} type="button" aria-pressed={aktiv} onClick={() => valjUpplagg(u.value)} className={ruta(aktiv)}>
                   <span
-                    className="h-10 w-10 shrink-0 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: "rgba(43,116,252,0.08)", color: "var(--color-primary)" }}
+                    className="h-10 w-10 shrink-0 rounded-field flex items-center justify-center bg-blue-100 text-action"
                   >
                     <Ikon size={19} />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-bold text-[15px]" style={{ color: "var(--color-dark)" }}>
+                    <span className="block font-bold text-[15px] text-ink">
                       {u.label}
                     </span>
-                    <span className="block text-xs text-gray-500">{u.sub}</span>
+                    <span className="block text-[13px] text-muted">{u.sub}</span>
                   </span>
-                  <ChevronRight size={18} className="text-gray-300 group-hover:text-[#2B74FC]" />
+                  <ChevronRight size={18} className="text-control group-hover:text-action" />
                 </button>
               );
             })}
@@ -436,20 +643,66 @@ export default function LpQuiz({
         </>
       )}
 
-      {steg === kontaktSteg && (
+      {steg === 2 && offertSpar && mork && (
         <>
+          {/* Den som valde ärende i startsidans hero ser valet och kan ändra det. */}
+          {forval && (
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 pl-3.5 pr-1.5 py-1 text-[13px] font-semibold text-white">
+              {arendeLabel}
+              <button
+                type="button"
+                onClick={() => till(1)}
+                className="rounded-full bg-white/15 px-2.5 py-1 text-[12px] font-semibold text-white hover:bg-white/25"
+              >
+                Ändra
+              </button>
+            </p>
+          )}
+          <p ref={rubrikRef} tabIndex={-1} className={`${rubrik} ${rubrikLuft}`}>
+            Vilket tak har du idag?
+          </p>
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 lg:gap-3">
+            {TAKTYPER.map((x) => val(x.value, taktyp === x.value, x.label, undefined, () => valjTaktyp(x.value)))}
+          </div>
+        </>
+      )}
+
+      {steg === 3 && offertSpar && mork && (
+        <>
+          <p ref={rubrikRef} tabIndex={-1} className={rubrik}>
+            Hur stort är huset?
+          </p>
+          <p className={underrubrik}>Boytan räcker, vi räknar om till takyta.</p>
+          <div className="grid grid-cols-2 gap-2.5 lg:gap-3">
+            {STORLEKAR.map((s) => val(s.value, storlek === s.value, s.label, undefined, () => valjStorlek(s.value)))}
+          </div>
+        </>
+      )}
+
+      {steg === 4 && offertSpar && mork && (
+        <>
+          <p ref={rubrikRef} tabIndex={-1} className={`${rubrik} ${rubrikLuft}`}>
+            Hur vill du gå vidare?
+          </p>
+          <div className="grid sm:grid-cols-2 gap-2.5 lg:gap-3">
+            {UPPLAGG.map((u) => val(u.value, upplagg === u.value, u.label, u.sub, () => valjUpplagg(u.value)))}
+          </div>
+        </>
+      )}
+
+      {steg === kontaktSteg && (
+        <div className={tat ? "lg:max-w-[540px]" : undefined}>
           <p
             ref={rubrikRef}
             tabIndex={-1}
-            className="text-[22px] font-extrabold tracking-[-0.02em] leading-tight outline-none"
-            style={{ fontFamily: "var(--font-heading)", color: "var(--color-dark)" }}
+            className={rubrik}
           >
             {baraPris ? "Få ditt prisförslag" : offertSpar ? "Få din offert med fast pris" : "Vart når vi dig?"}
           </p>
           {/* 13 av 16 som nådde formuläret 19–25 okt rörde aldrig ett fält.
               Texten säger vad som händer efter knappen, så att ett
               telefonsamtal inte kommer som en överraskning. */}
-          <p className="text-sm text-gray-600 mt-1 mb-3">
+          <p className={tat ? "text-sm leading-5 text-white/75 mt-1 mb-3" : mork ? "type-body text-white/75 mt-2 mb-4" : "text-sm leading-5 text-muted mt-1 mb-3"}>
             {baraPris
               ? "Vi hör av oss så snart vi har fått din förfrågan."
               : "Vi ringer upp så snart vi har fått din förfrågan och bokar en kostnadsfri takkontroll."}
@@ -462,14 +715,19 @@ export default function LpQuiz({
               knappen fortfarande syns utan scroll i 375×667. Rubriken och
               texten ovanför säger redan vad förfrågan gäller. */}
           {offertSpar && !medAdress && (
-            <div className="flex flex-wrap gap-1.5 mb-4">
+            <div className={`flex flex-wrap gap-1.5 ${mork && !tat ? "mb-6" : "mb-4"}`}>
               {[arendeLabel, taktypLabel, storlekLabel, upplaggLabel].filter(Boolean).map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#F5F8FF] px-2.5 py-1 text-xs font-semibold"
-                  style={{ color: "var(--color-dark)" }}
+                  className={
+                    tat
+                      ? "inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-semibold text-white"
+                      : mork
+                      ? "inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[13px] font-semibold text-white"
+                      : "inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-ink"
+                  }
                 >
-                  <CheckCircle size={12} style={{ color: "var(--color-primary)" }} />
+                  <CheckCircle size={mork ? 13 : 12} className={mork ? "text-sand" : "text-action"} />
                   {t}
                 </span>
               ))}
@@ -484,28 +742,31 @@ export default function LpQuiz({
             contact="phone-and-email"
             stapla
             flat
+            mork={mork}
+            kompakt={!mork || tat}
             hideHeader
             // Fritext på alla vägar, inte bara läckage (beslut 19 okt 2026):
             // många leads vill skriva något själva, och svaren från flödet
             // slås ihop med texten i LeadForm.
             showMessage
-            // Fritexten ligger bakom en länk under knappen.
-            meddelandeSomLank
+            // Fritexten ligger bakom en länk under knappen. På /offert är
+            // fältet öppet direkt och omdömet borta (dec 2026).
+            meddelandeSomLank={!mork || tat}
             adress={medAdress}
             ovanforKnapp={
-              fortroende && (
-                <div className="rounded-xl bg-[#F5F8FF] px-4 py-3">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "var(--color-dark)" }}>
+              fortroende && (!mork || tat) && (
+                <div className={mork ? "rounded-option border border-white/15 bg-white/[0.07] px-4 py-2.5" : "rounded-field bg-brand-soft px-4 py-3"}>
+                  <p className={`flex items-center gap-1.5 text-xs font-semibold ${mork ? "text-white" : "text-ink"}`}>
                     <span className="inline-flex gap-0.5" aria-hidden="true">
                       {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} size={12} className="fill-yellow-400 text-yellow-400" />
+                        <Star key={i} size={12} className="fill-star text-star" />
                       ))}
                     </span>
                     {fortroende.betyg} av 5 · {fortroende.antal} omdömen
                   </p>
-                  <p className="text-[13px] text-gray-700 leading-snug mt-1.5">
+                  <p className={`text-[13px] leading-snug mt-1.5 ${mork ? "text-white/85" : "text-body"}`}>
                     &rdquo;{fortroende.citat.text}&rdquo;{" "}
-                    <span className="text-gray-500">
+                    <span className={mork ? "text-white/60" : "text-muted"}>
                       {fortroende.citat.namn}
                       {fortroende.citat.ort ? `, ${fortroende.citat.ort}` : ""}
                     </span>
@@ -531,35 +792,36 @@ export default function LpQuiz({
               })
             }
           />
-          <p className="text-[11px] text-gray-500 text-center mt-3">
+          <p className={tat ? "text-xs text-white/60 text-center mt-3" : mork ? "type-caption text-white/60 mt-4" : "text-xs text-muted text-center mt-3"}>
             Kostnadsfritt · Utan förpliktelser · Svar inom 24 timmar
           </p>
 
           {/* Listan beskriver offerten efter takkontrollen, så den visas
               inte för den som valt endast prisförslag. */}
           {offertSpar && !baraPris && (
-            <div className="mt-5 pt-4 border-t border-gray-100">
-              <p className="text-xs font-bold mb-2" style={{ color: "var(--color-dark)" }}>
+            <div className={`mt-5 pt-4 border-t ${mork ? "border-white/15" : "border-line"}`}>
+              <p className={`text-xs font-bold mb-2 ${mork ? "text-white" : "text-ink"}`}>
                 Det här ingår i offerten
               </p>
               <ul className="space-y-1.5">
                 {I_OFFERTEN.map((t) => (
-                  <li key={t} className="flex items-start gap-2 text-[13px] text-gray-700">
-                    <CheckCircle size={15} className="shrink-0 mt-0.5" style={{ color: "var(--color-primary)" }} />
+                  <li key={t} className={`flex items-start gap-2 text-[13px] ${mork ? "text-white/85" : "text-body"}`}>
+                    <CheckCircle size={15} className={`shrink-0 mt-0.5 ${mork ? "text-sand" : "text-action"}`} />
                     {t}
                   </li>
                 ))}
               </ul>
               {taktyp === "eternit" && (
-                <p className="text-xs text-gray-500 leading-relaxed mt-3">
+                <p className={`text-xs leading-relaxed mt-3 ${mork ? "text-white/70" : "text-muted"}`}>
                   Eternit saneras innan det nya taket läggs. Du får ett fast pris
                   för båda delarna efter takkontrollen.
                 </p>
               )}
             </div>
           )}
-        </>
+        </div>
       )}
+      </div>
     </div>
   );
 }

@@ -39,7 +39,7 @@ export default defineConfig({
     reuseExistingServer: !CI,
     timeout: 180_000,
     env: {
-      NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "3do82whm",
+      NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "w7g9aeqj",
       NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET ?? "production",
     },
   },

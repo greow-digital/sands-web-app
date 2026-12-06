@@ -8,8 +8,8 @@
  * Safety rails:
  *   - Dry-run by default. Pass --execute to actually call the API.
  *   - Hard cap: aborts if more than MAX_API_CALLS new requests are needed.
- *   - Persistent cache in scripts/cache/geocoded.json — re-runs reuse results.
- *   - Sequential, 100ms throttle (10 req/s) — no parallel requests.
+ *   - Persistent cache in scripts/cache/geocoded.json, re-runs reuse results.
+ *   - Sequential, 100ms throttle (10 req/s), no parallel requests.
  *   - K-anonymity: cells with fewer than MIN_CELL_COUNT customers are dropped.
  *
  * Usage:
@@ -291,7 +291,7 @@ async function main() {
     console.error(
       `✗ ABORT: would require ${toGeocode.length} API calls, max is ${MAX_API_CALLS}.`
     );
-    console.error(`  Check the CSV — something seems off.`);
+    console.error(`  Check the CSV, something seems off.`);
     process.exit(1);
   }
 

@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle, ChevronRight } from "lucide-react";
 import Header from "@/components/Header";
 import PartnerLink from "@/components/PartnerLink";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/PageHero";
-import TrustBadgesRow from "@/components/TrustBadgesRow";
+import TjanstHero from "@/components/tjanst/TjanstHero";
+import Bocklista from "@/components/tjanst/Bocklista";
+import Tvadelad from "@/components/sektioner/Tvadelad";
+import Tabell from "@/components/sektioner/Tabell";
+import FaqSektion from "@/components/sektioner/FaqSektion";
+import AvslutCta from "@/components/sektioner/AvslutCta";
+import InlineCta from "@/components/sektioner/InlineCta";
+import SectionHeader from "@/components/ui/SectionHeader";
+import Etikett from "@/components/ui/Etikett";
+import { ButtonLink } from "@/components/ui/Button";
 import OmdomenInline from "@/components/OmdomenInline";
 import { takTestimonials } from "@/lib/testimonials";
 import LeadForm from "@/components/LeadForm";
-import ReviewCarousel from "@/components/ReviewCarousel";
 import OmradenInline from "@/components/OmradenInline";
 import { pageMeta } from "@/lib/seo";
 
@@ -62,7 +68,7 @@ const faq = [
   // Flyttad hit från startsidan: den här sidan äger frågan om akuta problem.
   {
     q: "Mitt tak läcker, vad gör jag?",
-    a: "Kontakta oss för en kostnadsfri takkontroll. Vi inspekterar taket, identifierar orsaken till läckaget och ger dig ett fast pris på åtgärd, ofta samma dag.",
+    a: "Boka en kostnadsfri takkontroll. Vi inspekterar taket, identifierar orsaken till läckaget och ger dig ett fast pris på åtgärd, ofta samma dag.",
   },
   // Ligger sist och lämnar över till avsnittet om oberoende besiktning nedanför.
   {
@@ -117,11 +123,93 @@ const serviceLd = {
   },
 };
 
+const LANK = "font-semibold text-link hover:underline underline-offset-4";
+
+const skal = [
+  {
+    h: "Du planerar takbyte eller takomläggning",
+    p: "Vi bedömer takets skick och lämnar fast pris i samma besök så du har underlag att jämföra med.",
+  },
+  {
+    h: "Du ska köpa hus",
+    p: "En takbesiktning av oberoende takläggare ger dig dokumentation och förhandlingsunderlag mot säljaren.",
+  },
+  {
+    h: "Du har sett tecken på problem",
+    p: "Fuktfläckar i innertaket, lösa pannor eller stopp i hängrännorna är värt att låta proffs kolla innan det blir dyrare.",
+    lank: {
+      href: "/blogg/taket-lacker",
+      text: "Taket läcker? Så gör du de första timmarna",
+    },
+  },
+  {
+    h: "Det är 25+ år sedan senaste besiktningen",
+    p: "Tak har en livslängd. En genomgång ger dig planeringsunderlag för när och vad som behöver göras.",
+  },
+];
+
+const jamforelse = [
+  {
+    label: "Pris",
+    sands: "0 kr",
+    oberoende: "Enligt besiktningsbolagets prislista",
+  },
+  {
+    label: "Utförs av",
+    sands: "Sands takläggare",
+    oberoende: "Oberoende besiktningsman",
+  },
+  {
+    label: "Syfte",
+    sands: "Underlag för offert",
+    oberoende: "Opartiskt utlåtande",
+  },
+  {
+    label: "Du får",
+    sands: "Skickbedömning och fast pris på plats",
+    oberoende: "Skriftligt protokoll med bilder och åtgärdslista",
+  },
+  {
+    label: "Passar när",
+    sands: "Du vill veta vad ett takbyte kostar",
+    oberoende:
+      "Du vill ha ett andra utlåtande, ska sälja huset eller upphandlar en entreprenad",
+  },
+];
+
+const besiktningsbolag = [
+  {
+    namn: "Svensk Takinspektion",
+    text: "Oberoende takbesiktning för villa, BRF och företag. Du får en skriftlig rapport med bilder, skickbedömning och prioriterad åtgärdslista. Passar dig som vill veta takets skick innan du begär offerter.",
+    href: "https://svensktakinspektion.se/",
+    lankText: "Till svensktakinspektion.se",
+    partner: "svensk_takinspektion",
+    logo: "/images/partner-svensk-takinspektion.webp",
+    logoBredd: 640,
+    logoHojd: 334,
+  },
+  {
+    namn: "Norrorts Besiktning",
+    text: "SBR-godkänd besiktningsman specialiserad på yttertak. Utför förbesiktning, slutbesiktning, efterbesiktning och garantibesiktning enligt AB04 och ABT06. Passar BRF och fastighetsägare som upphandlar en entreprenad.",
+    href: "https://www.norrortsbesiktning.se/",
+    lankText: "Till norrortsbesiktning.se",
+    partner: "norrorts_besiktning",
+    logo: "/images/partner-norrorts-besiktning.png",
+    logoBredd: 512,
+    logoHojd: 512,
+  },
+];
+
 export default function TakbesiktningPage() {
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20 bg-white">
+      <Header overHero />
+      {/*
+        Takkontrollens sida, omgjord i fas D (dec 2026). Samma innehåll
+        och ordning som tidigare. Formuläret i sidospalten har flyttat
+        till avslutningen, och heron har offertstarten.
+      */}
+      <main className="bg-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
@@ -131,29 +219,19 @@ export default function TakbesiktningPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
         />
 
-        <PageHero
-          eyebrow="Takkontroll"
-          title="Kostnadsfri takkontroll i"
-          titleAccent="Stockholm"
-          description="Funderar du på att byta tak, ska köpa hus, eller är osäker på takets skick? Boka kostnadsfri takkontroll av certifierad takläggare. Vi går upp på taket och ger en ärlig bedömning."
-          breadcrumbs={[
+        <TjanstHero
+          etikett="Takkontroll"
+          rubrik="Kostnadsfri takkontroll i"
+          rubrikAccent="Stockholm"
+          ingress="Funderar du på att byta tak, ska köpa hus, eller är osäker på takets skick? Boka kostnadsfri takkontroll av certifierad takläggare. Vi går upp på taket och ger en ärlig bedömning."
+          smulor={[
             { label: "Hem", href: "/" },
             { label: "Tjänster", href: "/tjanster" },
             { label: "Takbesiktning" },
           ]}
-          backgroundImage="/images/bromma-tak-hero.jpg"
-          imageAlt="Takbesiktning utförd av certifierad takläggare"
-          aside={
-            <LeadForm
-              variant="hero"
-              formId="tjanst_hero"
-              fields="minimal"
-              contact="phone-or-email"
-              showMessage
-              ctaText="Få mitt prisförslag"
-            />
-          }
-          asideUnder={<TrustBadgesRow />}
+          bild="/images/bromma-tak-hero.webp"
+          bildAlt="Takbesiktning utförd av certifierad takläggare"
+          sida="/tjanster/takbesiktning"
         />
 
         <OmdomenInline
@@ -163,72 +241,65 @@ export default function TakbesiktningPage() {
           limit={3}
         />
 
-        {/* ── HUVUDSEKTION: vad besiktning är + sticky form ── */}
-        <section className="py-20 lg:py-28 border-b border-gray-100">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16">
-              <div>
-                <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                  Vad är en takbesiktning?
-                </p>
-                <h2
-                  className="text-[34px] lg:text-[46px] font-extrabold tracking-[-0.03em] mb-5"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  En ärlig genomgång av takets skick
-                </h2>
-                <p className="text-gray-600 mb-4 leading-relaxed">
-                  Vi kommer hem till dig, går upp på taket och bedömer skicket
-                  systematiskt. Du följer med på inspektionen om du vill. Efter
-                  genomgången går vi tillsammans igenom vad vi sett och vad
-                  som behöver göras, om något.
-                </p>
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                  Om taket behöver åtgärd lämnar vi fast pris direkt. Är det i
-                  bra skick får du veta det. Ingen säljpitch i efterhand, ingen
-                  förbindelse att välja oss.
-                </p>
-                {/* Takbesiktning har egen sida och missar därför uppåtlänken
-                    i [slug]-mallen. Samma länk läggs här. */}
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                  Visar kontrollen att taket är uttjänt går vi vidare till ett{" "}
-                  <Link
-                    href="/tjanster/taklaggning"
-                    className="font-semibold text-[#2B74FC] hover:underline"
-                  >
-                    takbyte
-                  </Link>
-                  , där vi går igenom hela arbetet från rivning och ny
-                  underlagspapp till färdigt tak.
-                </p>
+        {/* ── VAD BESIKTNINGEN ÄR ─────────────── */}
+        <Tvadelad
+          etikett="Vad är en takbesiktning?"
+          rubrik="En ärlig genomgång av takets skick"
+          vanster={
+            <span className="hidden lg:block">
+              <ButtonLink href="/offert" size="lg">
+                Boka kostnadsfri takkontroll
+              </ButtonLink>
+            </span>
+          }
+        >
+          <div className="space-y-5">
+            <p className="type-lead text-ink">
+              Vi kommer hem till dig, går upp på taket och bedömer skicket
+              systematiskt. Du följer med på inspektionen om du vill. Efter
+              genomgången går vi tillsammans igenom vad vi sett och vad
+              som behöver göras, om något.
+            </p>
+            <p className="type-body-lg text-muted">
+              Om taket behöver åtgärd lämnar vi fast pris direkt. Är det i
+              bra skick får du veta det. Ingen säljpitch i efterhand, ingen
+              förbindelse att välja oss.
+            </p>
+            {/* Takbesiktning har egen sida och missar därför uppåtlänken
+                i [slug]-mallen. Samma länk läggs här. */}
+            <p className="type-body-lg text-muted">
+              Visar kontrollen att taket är uttjänt går vi vidare till ett{" "}
+              <Link href="/tjanster/taklaggning" className={LANK}>
+                takbyte
+              </Link>
+              , där vi går igenom hela arbetet från rivning och ny
+              underlagspapp till färdigt tak.
+            </p>
+          </div>
 
-                <div className="mb-8 rounded-2xl border border-gray-100 bg-[#F8F9FB] p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-                  <p className="text-sm text-gray-700 flex-1">
-                    Osäker på om taket behöver ses över? Gör vårt kostnadsfria
-                    taktest på en minut, så får du en första bedömning direkt.
-                  </p>
-                  <Link
-                    href="/taktest"
-                    className="inline-flex items-center gap-1.5 shrink-0 text-sm font-semibold text-[#2B74FC] hover:underline"
-                  >
-                    Gör taktestet <ArrowRight size={14} />
-                  </Link>
-                </div>
+          <InlineCta
+            className="mt-10"
+            etikett="Taktest"
+            rubrik="Osäker på om taket behöver ses över?"
+            text="Gör vårt kostnadsfria taktest på en minut, så får du en första bedömning direkt."
+            href="/taktest"
+            knapp="Gör taktestet"
+          />
+        </Tvadelad>
 
-                <h3
-                  className="text-lg font-bold mb-4"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  Detta inspekterar vi
-                </h3>
-                <ul className="grid sm:grid-cols-2 gap-3 mb-10">
-                  {[
+        {/* ── DETTA INSPEKTERAR VI ────────────────
+            Marinblå panel med takbilden till höger. */}
+        <section className="bg-white pb-[72px] lg:pb-32">
+          <div className="ram">
+            <div className="fram pa-morkt group relative overflow-hidden rounded-panel bg-navy text-white grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+              <div className="p-7 sm:p-10 lg:p-16">
+                <Etikett ljus>Takkontroll</Etikett>
+                <h2 className="type-h2 text-white">Detta inspekterar vi</h2>
+                <Bocklista
+                  ljus
+                  kolumner={2}
+                  className="mt-8 lg:mt-10"
+                  punkter={[
                     "Yttertaket: pannor, plåt, sprickor och vittring",
                     "Plåtdetaljer: vindskivor, nockplåt, anslutningar",
                     "Hängrännor, stuprör och lövsilar",
@@ -237,358 +308,169 @@ export default function TakbesiktningPage() {
                     "Råspont från vinden där det är åtkomligt",
                     "Befintliga snörasskydd och taksäkerhet",
                     "Tecken på tidigare läckage",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-gray-700"
-                    >
-                      <CheckCircle
-                        size={15}
-                        className="shrink-0 mt-0.5"
-                        style={{ color: "var(--color-primary)" }}
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <h3
-                  className="text-lg font-bold mb-4"
+                  ]}
+                />
+              </div>
+              <div className="relative min-h-[220px] lg:min-h-0 overflow-hidden">
+                <Image
+                  src="/images/taktyp-tegeltak.jpg"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover transition-transform duration-[900ms] ease-sands group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0"
                   style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
+                    background:
+                      "linear-gradient(90deg, #0a1b3b 0%, rgba(10,27,59,0.5) 35%, rgba(10,27,59,0.15) 100%)",
                   }}
-                >
-                  Vanliga skäl att boka takbesiktning
-                </h3>
-                <ul className="space-y-3 mb-8">
-                  {[
-                    {
-                      h: "Du planerar takbyte eller takomläggning",
-                      p: "Vi bedömer takets skick och lämnar fast pris i samma besök så du har underlag att jämföra med.",
-                    },
-                    {
-                      h: "Du ska köpa hus",
-                      p: "En takbesiktning av oberoende takläggare ger dig dokumentation och förhandlingsunderlag mot säljaren.",
-                    },
-                    {
-                      h: "Du har sett tecken på problem",
-                      p: "Fuktfläckar i innertaket, lösa pannor eller stopp i hängrännorna är värt att låta proffs kolla innan det blir dyrare.",
-                      lank: {
-                        href: "/blogg/taket-lacker",
-                        text: "Taket läcker? Så gör du de första timmarna",
-                      },
-                    },
-                    {
-                      h: "Det är 25+ år sedan senaste besiktningen",
-                      p: "Tak har en livslängd. En genomgång ger dig planeringsunderlag för när och vad som behöver göras.",
-                    },
-                  ].map((reason) => (
-                    <li key={reason.h} className="text-sm">
-                      <p
-                        className="font-bold mb-1"
-                        style={{
-                          fontFamily: "var(--font-heading)",
-                          color: "var(--color-dark)",
-                        }}
-                      >
-                        {reason.h}
-                      </p>
-                      <p className="text-gray-600 leading-relaxed">
-                        {reason.p}
-                      </p>
-                      {reason.lank && (
-                        <Link
-                          href={reason.lank.href}
-                          className="inline-block mt-1 font-semibold text-[#2B74FC] hover:underline"
-                        >
-                          {reason.lank.text}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                />
+              </div>
+            </div>
+          </div>
+        </section>
 
-                <div className="p-5 rounded-2xl border border-gray-100 bg-[#F8F9FB]">
-                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-500 mb-2">
-                    Vad det kostar
-                  </p>
+        {/* ── VANLIGA SKÄL ───────────────────────
+            Fyra numrerade kort på krämvitt. */}
+        <section className="luft bg-cream">
+          <div className="ram">
+            <SectionHeader className="fram mb-8 lg:mb-12" rubrik="Vanliga skäl att boka takbesiktning" />
+            <ol className="fram grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+              {skal.map((reason, i) => (
+                <li
+                  key={reason.h}
+                  className="group relative flex flex-col overflow-hidden rounded-panel bg-white border border-cream-strong p-7 lg:p-8 transition-[transform,box-shadow] duration-300 ease-sands hover:-translate-y-1.5 hover:shadow-float"
+                >
+                  <span
+                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-sand transition-transform duration-500 ease-sands group-hover:scale-x-100"
+                    aria-hidden="true"
+                  />
                   <p
-                    className="text-xl font-extrabold mb-2"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
+                    className="text-[56px] leading-none font-extrabold tracking-[-0.04em] tabular-nums text-navy/15 transition-colors duration-300 group-hover:text-sand"
+                    aria-hidden="true"
                   >
-                    0 kr. Kostnadsfri, alltid.
+                    0{i + 1}
                   </p>
-                  <p className="text-base text-gray-600 leading-relaxed">
+                  <h3 className="type-h4 text-ink mt-6">{reason.h}</h3>
+                  <p className="type-body text-body mt-2 flex-1">{reason.p}</p>
+                  {reason.lank && (
+                    <div className="mt-3">
+                      <Link href={reason.lank.href} className={`type-body-sm ${LANK}`}>
+                        {reason.lank.text}
+                      </Link>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ol>
+
+            {/* Priset: noll kronor, stort. */}
+            <div className="fram pa-morkt relative overflow-hidden rounded-panel bg-navy text-white p-7 sm:p-10 lg:p-14 mt-4 lg:mt-5">
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{ background: "radial-gradient(50% 90% at 100% 0%, rgba(43,116,252,0.3), transparent 65%)" }}
+                aria-hidden="true"
+              />
+              <div className="relative grid lg:grid-cols-[auto_1fr_auto] gap-6 lg:gap-14 items-center">
+                <div>
+                  <Etikett ljus>Vad det kostar</Etikett>
+                  <p className="font-extrabold tracking-[-0.045em] leading-[0.9] text-[72px] lg:text-[104px] tabular-nums">
+                    0 <span className="text-sand">kr.</span>
+                  </p>
+                </div>
+                <div>
+                  <p className="type-h3 text-white">Kostnadsfri, alltid.</p>
+                  <p className="type-body-lg text-white/85 mt-3 max-w-xl">
                     Takbesiktningen ingår alltid i vår offertprocess. Ingen
                     avgift, ingen förbindelse att välja oss för efterföljande
                     arbete.
                   </p>
                 </div>
+                <ButtonLink href="/offert" size="lg" className="self-start lg:self-center">
+                  Boka kostnadsfri takkontroll
+                </ButtonLink>
               </div>
-
-              <aside className="lg:sticky lg:top-28 h-fit">
-                <LeadForm variant="section" />
-              </aside>
             </div>
           </div>
         </section>
 
-        {/* ── REVIEWS ─────────────────────────── */}
-        <ReviewCarousel />
-
-        {/* ── FAQ ─────────────────────────────── */}
-        <section className="py-20 lg:py-28 border-t border-gray-100">
-          <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                Vanliga frågor
-              </p>
-              <h2
-                className="text-[34px] lg:text-[46px] font-extrabold tracking-[-0.03em]"
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  color: "var(--color-dark)",
-                }}
-              >
-                Det här undrar de flesta
-              </h2>
-            </div>
-            <div className="space-y-3">
-              {faq.map((f, i) => (
-                <details
-                  key={i}
-                  className="group rounded-2xl border border-gray-100 bg-white"
-                >
-                  <summary className="flex items-start justify-between gap-3 p-5 cursor-pointer list-none">
-                    <h3
-                      className="text-base font-bold pr-2"
-                      style={{
-                        fontFamily: "var(--font-heading)",
-                        color: "var(--color-dark)",
-                      }}
-                    >
-                      {f.q}
-                    </h3>
-                    <ChevronRight
-                      size={18}
-                      className="shrink-0 mt-1 text-gray-400 transition-transform group-open:rotate-90"
-                    />
-                  </summary>
-                  <div className="px-5 pb-5 -mt-1 text-base text-gray-600 leading-relaxed">
-                    {f.a}
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* ── FAQ ───────────────────────────────── */}
+        <FaqSektion rubrik="Det här undrar de flesta" fragor={faq} />
 
         {/* ── OBEROENDE BESIKTNING ───────────── */}
-        {/* Medvetet nedtonat: ingen egen bakgrundsfärg och mindre rubrik än
+        {/* Medvetet nedtonat: krämvit yta utan bild och mindre rubrik än
             sidans övriga H2:or, så avsnittet inte konkurrerar med hero eller
             avslutande CTA. Syftet är att fånga upp den som söker ett opartiskt
             utlåtande, inte att sälja besiktning. */}
-        <section className="py-16 lg:py-20 border-t border-gray-100">
-          <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2
-              className="text-[26px] lg:text-[32px] font-extrabold tracking-[-0.02em] mb-4"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Vill du ha en oberoende bedömning?
-            </h2>
-            <p className="text-gray-600 leading-relaxed mb-8">
-              Vår takkontroll är kostnadsfri och utförs av oss som också skulle
-              lägga taket. Den ligger till grund för din offert. Vill du
-              istället ha ett opartiskt utlåtande från någon som inte säljer
-              tak, rekommenderar vi en oberoende besiktning. Vi tar gärna emot
-              ett besiktningsprotokoll som underlag när vi räknar på ditt tak.
-            </p>
+        <section className="py-16 lg:py-24 bg-cream">
+          <div className="ram">
+            <div className="max-w-[960px]">
+              <h2 className="type-h3 lg:text-[34px] text-ink mb-4">Vill du ha en oberoende bedömning?</h2>
+              <p className="type-body-lg text-muted mb-10 max-w-[70ch]">
+                Vår takkontroll är kostnadsfri och utförs av oss som också skulle
+                lägga taket. Den ligger till grund för din offert. Vill du
+                istället ha ett opartiskt utlåtande från någon som inte säljer
+                tak, rekommenderar vi en oberoende besiktning. Vi tar gärna emot
+                ett besiktningsprotokoll som underlag när vi räknar på ditt tak.
+              </p>
 
-            {/* Jämförelsen scrollar i sin egen container på smala skärmar, så
-                sidan aldrig blir bredare än viewporten. */}
-            <div className="overflow-x-auto rounded-2xl border border-gray-100 mb-10">
-              <table className="w-full min-w-[600px] text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F8F9FB]">
-                    <th className="w-[22%] text-left font-semibold text-gray-500 px-5 py-3.5">
-                      <span className="sr-only">Jämförelse</span>
-                    </th>
-                    <th
-                      className="text-left font-bold px-5 py-3.5"
-                      style={{
-                        fontFamily: "var(--font-heading)",
-                        color: "var(--color-dark)",
-                      }}
-                    >
-                      Kostnadsfri takkontroll
-                    </th>
-                    <th
-                      className="text-left font-bold px-5 py-3.5"
-                      style={{
-                        fontFamily: "var(--font-heading)",
-                        color: "var(--color-dark)",
-                      }}
-                    >
-                      Oberoende besiktning
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    {
-                      label: "Pris",
-                      sands: "0 kr",
-                      oberoende: "Enligt besiktningsbolagets prislista",
-                    },
-                    {
-                      label: "Utförs av",
-                      sands: "Sands takläggare",
-                      oberoende: "Oberoende besiktningsman",
-                    },
-                    {
-                      label: "Syfte",
-                      sands: "Underlag för offert",
-                      oberoende: "Opartiskt utlåtande",
-                    },
-                    {
-                      label: "Du får",
-                      sands: "Skickbedömning och fast pris på plats",
-                      oberoende:
-                        "Skriftligt protokoll med bilder och åtgärdslista",
-                    },
-                    {
-                      label: "Passar när",
-                      sands: "Du vill veta vad ett takbyte kostar",
-                      oberoende:
-                        "Du vill ha ett andra utlåtande, ska sälja huset eller upphandlar en entreprenad",
-                    },
-                  ].map((row) => (
-                    <tr
-                      key={row.label}
-                      className="border-t border-gray-100 align-top"
-                    >
-                      <th
-                        scope="row"
-                        className="text-left font-semibold text-gray-500 px-5 py-3.5"
-                      >
-                        {row.label}
-                      </th>
-                      <td className="text-gray-700 px-5 py-3.5">{row.sands}</td>
-                      <td className="text-gray-700 px-5 py-3.5">
-                        {row.oberoende}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+              {/* Tabellen blir kort per rad under sm, så sidan aldrig blir
+                  bredare än skärmen. */}
+              <Tabell
+                className="mb-10"
+                beskrivning="Kostnadsfri takkontroll jämförd med oberoende besiktning"
+                kolumner={[
+                  { rubrik: "Jämförelse" },
+                  { rubrik: "Kostnadsfri takkontroll" },
+                  { rubrik: "Oberoende besiktning" },
+                ]}
+                rader={jamforelse.map((row) => [row.label, row.sands, row.oberoende])}
+              />
 
-            <div className="grid sm:grid-cols-2 gap-4 mb-8">
-              {[
-                {
-                  namn: "Svensk Takinspektion",
-                  text: "Oberoende takbesiktning för villa, BRF och företag. Du får en skriftlig rapport med bilder, skickbedömning och prioriterad åtgärdslista. Passar dig som vill veta takets skick innan du begär offerter.",
-                  href: "https://svensktakinspektion.se/",
-                  lankText: "Till svensktakinspektion.se",
-                  partner: "svensk_takinspektion",
-                  logo: "/images/partner-svensk-takinspektion.webp",
-                  logoBredd: 640,
-                  logoHojd: 334,
-                },
-                {
-                  namn: "Norrorts Besiktning",
-                  text: "SBR-godkänd besiktningsman specialiserad på yttertak. Utför förbesiktning, slutbesiktning, efterbesiktning och garantibesiktning enligt AB04 och ABT06. Passar BRF och fastighetsägare som upphandlar en entreprenad.",
-                  href: "https://www.norrortsbesiktning.se/",
-                  lankText: "Till norrortsbesiktning.se",
-                  partner: "norrorts_besiktning",
-                  logo: "/images/partner-norrorts-besiktning.png",
-                  logoBredd: 512,
-                  logoHojd: 512,
-                },
-              ].map((p) => (
-                <div
-                  key={p.namn}
-                  className="flex flex-col rounded-2xl border border-gray-100 bg-[#F8F9FB] p-5"
-                >
-                  {/* Båda logotyperna är vita på transparent botten och syns
-                      inte mot kortets ljusa yta, därför den mörka plattan. */}
-                  <div
-                    className="inline-flex items-center h-14 w-fit rounded-xl px-3 mb-4"
-                    style={{ backgroundColor: "var(--color-dark)" }}
-                  >
-                    <Image
-                      src={p.logo}
-                      alt={`${p.namn} logotyp`}
-                      width={p.logoBredd}
-                      height={p.logoHojd}
-                      className="h-9 w-auto"
-                    />
+              <div className="grid sm:grid-cols-2 gap-4 lg:gap-5 mb-8">
+                {besiktningsbolag.map((p) => (
+                  <div key={p.namn} className="flex flex-col rounded-panel border border-cream-strong bg-white p-7">
+                    {/* Båda logotyperna är vita på transparent botten och syns
+                        inte mot kortets ljusa yta, därför den mörka plattan. */}
+                    <div className="inline-flex items-center h-14 w-fit rounded-option bg-navy px-3 mb-5">
+                      <Image
+                        src={p.logo}
+                        alt={`${p.namn} logotyp`}
+                        width={p.logoBredd}
+                        height={p.logoHojd}
+                        className="h-9 w-auto"
+                      />
+                    </div>
+                    <h3 className="type-h4 text-ink mb-2">{p.namn}</h3>
+                    <p className="type-body-sm text-muted mb-5 flex-1">{p.text}</p>
+                    <PartnerLink href={p.href} partner={p.partner} location="takbesiktning_page">
+                      {p.lankText}
+                    </PartnerLink>
                   </div>
-                  <h3
-                    className="text-lg font-bold mb-2"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
-                    {p.namn}
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed mb-4 flex-1">
-                    {p.text}
-                  </p>
-                  <PartnerLink
-                    href={p.href}
-                    partner={p.partner}
-                    location="takbesiktning_page"
-                  >
-                    {p.lankText}
-                  </PartnerLink>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
 
-            <p className="text-sm text-gray-500 leading-relaxed">
-              Ett tak som är korrekt lagt tål att besiktas. Vi ställer gärna
-              vårt arbete under granskning av tredje part.
-            </p>
+              <p className="type-body-sm text-muted">
+                Ett tak som är korrekt lagt tål att besiktas. Vi ställer gärna
+                vårt arbete under granskning av tredje part.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* ── OMRADEN INLINE ─────────────────── */}
         <OmradenInline heading="Vi besiktar tak i hela Stockholmsregionen" />
 
-        {/* ── FINAL CTA ──────────────────────── */}
-        <section className="py-20 lg:py-24 border-t border-gray-100 text-center">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2
-              className="text-[34px] lg:text-[46px] font-extrabold tracking-[-0.02em] mb-4"
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--color-dark)",
-              }}
-            >
-              Boka kostnadsfri takbesiktning
-            </h2>
-            <p className="text-gray-600 mb-8 leading-relaxed">
-              Fyll i formuläret eller ring så bokar vi tid. Du kan följa med på
-              taket om du vill, eller bara läsa rapporten efteråt.
-            </p>
-            <Link
-              href="/offert"
-              className="inline-flex items-center gap-2 px-9 py-[18px] rounded-full text-white font-semibold text-base transition-all hover:scale-[1.02]"
-              style={{ backgroundColor: "var(--color-primary)" }}
-            >
-              Boka kostnadsfri takkontroll <ArrowRight size={14} />
-            </Link>
-          </div>
-        </section>
+        {/* ── FINAL CTA ────────────────────────────
+            Formuläret som låg i sidospalten, nu sist på sidan på bild. */}
+        <AvslutCta
+          etikett="Kostnadsfri takkontroll"
+          rubrik="Boka kostnadsfri takbesiktning"
+          ingress="Fyll i formuläret eller ring så bokar vi tid. Du kan följa med på taket om du vill, eller bara läsa rapporten efteråt."
+        >
+          <LeadForm variant="section" mork hideHeader />
+        </AvslutCta>
       </main>
       <Footer />
     </>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { knappKlass } from "@/components/ui/Button";
 
 type GtagFn = (event: string, name: string, params: object) => void;
 
@@ -57,8 +58,9 @@ export default function MobileCTA() {
     );
 
     if (!heroCta) {
-      setPasseratHero(true);
-      return;
+      // I nästa bildruta, så att state inte sätts synkront i effekten.
+      const bild = requestAnimationFrame(() => setPasseratHero(true));
+      return () => cancelAnimationFrame(bild);
     }
 
     const observer = new IntersectionObserver(
@@ -97,18 +99,28 @@ export default function MobileCTA() {
       }`}
       aria-hidden={!visible}
     >
-      <div className="bg-white border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3">
-        {/* Samma knapp som hero-CTAn, både i ordval och utseende: baren är
-            den knappen som följt med ner. Headern behåller "Få prisförslag"
-            så de två ytorna svarar mot olika intent. Röstknappen låg här
-            tidigare och konkurrerade om samma tumme. */}
+      <div className="bg-white border-t border-line shadow-sticky px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        {/* Texten följer regeln för fasta ytor i CLAUDE.md: "Få
+            prisförslag" (dec 2026). Tidigare stod "Boka kostnadsfri
+            takkontroll" här. Röstknappen låg här ännu tidigare och
+            konkurrerade om samma tumme.
+
+            Har sidan ett eget formulär (#formular) leder knappen dit i
+            stället för till /offert, så att den som börjat svara i
+            frågeflödet kommer tillbaka till sina svar. */}
         <Link
           href="/offert"
-          onClick={() => fireStickyClick("form")}
-          className="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 py-3.5 rounded-full text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.01]"
-          style={{ backgroundColor: "var(--color-primary)" }}
+          tabIndex={visible ? undefined : -1}
+          onClick={(e) => {
+            fireStickyClick("form");
+            const formular = document.getElementById("formular");
+            if (!formular) return;
+            e.preventDefault();
+            formular.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+          className={knappKlass({ size: "lg", full: true })}
         >
-          Boka kostnadsfri takkontroll <ArrowRight size={16} />
+          Få prisförslag <ArrowRight size={17} aria-hidden="true" />
         </Link>
       </div>
     </div>

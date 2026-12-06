@@ -32,30 +32,31 @@ function getSeasonMessage(): string {
   return "Planera ditt takbyte i tid, boka kostnadsfri takkontroll nu så är du redo till våren.";
 }
 
-export default function SeasonBanner() {
+/*
+  Säsongsrad i hero (dec 2026): glasruta med pulserande sandfärgad punkt på
+  mörk yta, eller tunn ram på ljus yta. Plattan bär sin egen bakgrund, så
+  kontrasten är densamma oavsett vilken bild som ligger bakom.
+*/
+export default function SeasonBanner({
+  ljus = false,
+  className = "mb-6",
+}: {
+  /** På ljus yta. */
+  ljus?: boolean;
+  className?: string;
+} = {}) {
   return (
     <div
-      className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm mb-6"
-      /*
-        Plattan är mörk och nästan täckande, inte en svag blå slöja. Tidigare
-        låg 15 procents blått ovanpå fotot, vilket gjorde läsbarheten helt
-        beroende av vad som råkade ligga bakom. Mot ett soligt tegeltak blev
-        texten svagast i hela heron.
-
-        Nu bär plattan sin egen bakgrund, så kontrasten är densamma oavsett
-        vilken hero-bild som används. Blått finns kvar i ram och prick så
-        pillret fortfarande läses som ett varumärkeselement.
-      */
-      style={{
-        backgroundColor: "rgba(8,20,42,0.62)",
-        border: "1px solid rgba(96,150,255,0.45)",
-        color: "#D3E2FF",
-      }}
+      className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-2 type-body-sm font-semibold ${
+        ljus
+          ? "border-cream-strong bg-white text-body"
+          : "border-white/20 bg-white/10 text-white/90 backdrop-blur-md"
+      } ${className}`}
     >
-      <span
-        className="w-2 h-2 rounded-full animate-pulse"
-        style={{ backgroundColor: "var(--color-primary)" }}
-      />
+      <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+        <span className="absolute inline-flex h-full w-full rounded-full bg-sand opacity-70 motion-safe:animate-ping" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-sand" />
+      </span>
       {getSeasonMessage()}
     </div>
   );

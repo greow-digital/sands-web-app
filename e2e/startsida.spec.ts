@@ -8,8 +8,9 @@ import { forbered, skicka } from "./hjalp";
 */
 test.skip(Boolean(process.env.UTAN_SANITY), "Kräver nätverk till Sanity");
 
-// Heron har samma frågeflöde som landningssidan sedan 1 nov 2026.
-test("startsidan laddar och frågeflödet i heron skickar leadet", async ({ page }) => {
+// Heron ställer första frågan och skickar vidare till /offert, där resten
+// av flödet ligger (dec 2026). Leaden behåller formId home_hero.
+test("startsidan laddar, och valet i heron leder till offertflödet som skickar leadet", async ({ page }) => {
   const leads = await forbered(page);
   const svar = await page.goto("/");
   expect(svar?.status()).toBe(200);
@@ -17,11 +18,16 @@ test("startsidan laddar och frågeflödet i heron skickar leadet", async ({ page
   await expect(page.getByText("Prata med oss")).toHaveCount(0);
 
   const hero = page.locator("[data-hero-anchor]");
-  await hero.getByRole("button", { name: /Byta tak/ }).click();
-  await hero.getByRole("button", { name: "Betongpannor" }).click();
-  await hero.getByRole("button", { name: "100–150 m²" }).click();
-  await hero.getByRole("button", { name: /Endast prisförslag/ }).click();
-  await skicka(page, hero, "Få prisförslag");
-  expect(leads[0]).toMatchObject({ formId: "home_hero", source: "/" });
-  expect(leads[0].message).toContain("Från startsidan: byta tak, önskar: endast prisförslag");
+  await expect(hero.getByRole("button", { name: /Byta tak/ })).toHaveAttribute("aria-pressed", "true");
+  await hero.getByRole("button", { name: /Lägga om tak/ }).click();
+  await hero.getByRole("link", { name: "Få kostnadsfri offert" }).click();
+  await page.waitForURL("**/offert?arende=lagga-om&fran=startsida");
+
+  const flode = page.locator("#formular");
+  await flode.getByRole("button", { name: "Betongpannor" }).click();
+  await flode.getByRole("button", { name: "100–150 m²" }).click();
+  await flode.getByRole("button", { name: /Endast prisförslag/ }).click();
+  await skicka(page, flode, "Få prisförslag");
+  expect(leads[0]).toMatchObject({ formId: "home_hero", source: "/offert" });
+  expect(leads[0].message).toContain("Från startsidan: lägga om tak, önskar: endast prisförslag");
 });

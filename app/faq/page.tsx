@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import AvslutCta from "@/components/sektioner/AvslutCta";
+import { Fragor } from "@/components/Byggblock";
 import { pageMeta } from "@/lib/seo";
+import { KR_M2 } from "@/lib/material";
 
 export const metadata: Metadata = pageMeta({
   path: "/faq",
@@ -15,6 +16,7 @@ export const metadata: Metadata = pageMeta({
 
 const kategorier = [
   {
+    id: "process",
     titel: "Process & utförande",
     faq: [
       {
@@ -36,11 +38,12 @@ const kategorier = [
     ],
   },
   {
+    id: "priser",
     titel: "Priser & ekonomi",
     faq: [
       {
         q: "Vad kostar en takomläggning i Stockholm?",
-        a: "Priset varierar beroende på material och takets förutsättningar. Som riktlinje: betongtak från ca 1 200 kr/m², tegeltak från ca 1 500 kr/m², plåttak från ca 1 800 kr/m², alla priser efter ROT-avdrag. Vi ger alltid fast pris efter takkontroll.",
+        a: `Priset varierar beroende på material och takets förutsättningar. Som riktlinje: betongtak från ca ${KR_M2.betong}, tegeltak från ca ${KR_M2.tegel}, plåttak från ca ${KR_M2.plat}, alla priser efter ROT-avdrag. Vi ger alltid fast pris efter takkontroll.`,
       },
       {
         q: "Kan jag använda ROT-avdrag?",
@@ -58,6 +61,7 @@ const kategorier = [
     ],
   },
   {
+    id: "garanti",
     titel: "Garanti & försäkring",
     faq: [
       {
@@ -80,6 +84,7 @@ const kategorier = [
     ],
   },
   {
+    id: "material",
     titel: "Material & taktyper",
     faq: [
       {
@@ -117,6 +122,11 @@ export default function FaqPage() {
   return (
     <>
       <Header />
+      {/*
+        /faq, omgjord dec 2026 (fas G). Samma frågor och svar, öppna som
+        förut. Kategorierna är numrerade och nås direkt från heron, och
+        rubriken står kvar till vänster medan frågorna skrollar förbi.
+      */}
       <main className="pt-16 lg:pt-20 bg-white">
         <script
           type="application/ld+json"
@@ -129,65 +139,58 @@ export default function FaqPage() {
           titleAccent="frågor"
           description="Här hittar du svar på de vanligaste frågorna om takbyte, priser och vår process."
           breadcrumbs={[{ label: "Hem", href: "/" }, { label: "FAQ" }]}
+          under={
+            <nav aria-label="Kategorier" className="flex flex-wrap gap-2 sm:gap-2.5">
+              {kategorier.map((kat, i) => (
+                <a
+                  key={kat.id}
+                  href={`#${kat.id}`}
+                  className="group inline-flex items-center gap-2.5 h-12 pl-4 pr-5 rounded-full bg-white border border-cream-strong text-[15px] font-semibold text-ink transition-[background-color,color,border-color,transform] duration-200 ease-sands hover:bg-navy hover:text-white hover:border-navy hover:-translate-y-0.5"
+                >
+                  <span className="type-caption font-bold tabular-nums text-sand group-hover:text-white/70">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {kat.titel}
+                </a>
+              ))}
+            </nav>
+          }
         />
 
-        <section className="py-20 lg:py-28">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-            {kategorier.map((kat) => (
-              <div key={kat.titel}>
-                <h2
-                  className="text-xl lg:text-2xl font-bold mb-6 pb-3 border-b border-gray-100"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
-                  {kat.titel}
-                </h2>
-                <div className="divide-y divide-gray-100">
-                  {kat.faq.map((f) => (
-                    <div key={f.q} className="py-6">
-                      <h3
-                        className="text-base lg:text-lg font-bold mb-2"
-                        style={{
-                          fontFamily: "var(--font-heading)",
-                          color: "var(--color-dark)",
-                        }}
-                      >
-                        {f.q}
-                      </h3>
-                      <p className="text-base text-gray-600 leading-relaxed">
-                        {f.a}
-                      </p>
-                    </div>
-                  ))}
+        {kategorier.map((kat, i) => (
+          <section
+            key={kat.id}
+            id={kat.id}
+            className={`luft scroll-mt-20 ${i % 2 === 0 ? "bg-white" : "bg-cream"}`}
+          >
+            <div className="ram">
+              <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-24 items-start">
+                <div className="fram lg:sticky lg:top-28">
+                  <p
+                    className="text-[64px] lg:text-[120px] leading-[0.8] font-extrabold tracking-[-0.05em] tabular-nums text-sand mb-5 lg:mb-8"
+                    aria-hidden="true"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h2 className="type-h2 text-ink">{kat.titel}</h2>
+                </div>
+                <div className="fram">
+                  <Fragor fragor={kat.faq} />
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-16 border-t border-gray-100 text-center">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-gray-600 mb-6">Fick du inte svar på din fråga?</p>
-            <div className="flex flex-col items-center gap-4">
-              <Link
-                href="/offert"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm transition-all hover:scale-[1.02]"
-                style={{ backgroundColor: "var(--color-primary)" }}
-              >
-                Boka kostnadsfri takkontroll <ArrowRight size={14} />
-              </Link>
-              <a
-                href="tel:08283888"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-[#2B74FC] transition-colors"
-              >
-                Eller ring 08-28 38 88
-              </a>
             </div>
-          </div>
-        </section>
+          </section>
+        ))}
+
+        <AvslutCta
+          etikett="Kostnadsfri takkontroll"
+          rubrik="Fick du inte svar på din fråga?"
+          ingress={
+            <a href="tel:08283888" className="font-semibold text-white underline-offset-4 hover:underline">
+              Eller ring 08-28 38 88
+            </a>
+          }
+        />
       </main>
       <Footer />
     </>

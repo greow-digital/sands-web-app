@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 type GtagFn = (event: string, name: string, params: object) => void;
 
@@ -15,6 +15,7 @@ export default function PartnerLink({
   partner,
   location,
   children,
+  ljus = false,
 }: {
   href: string;
   /** GA4-parameter, t.ex. "svensk_takinspektion". */
@@ -22,6 +23,8 @@ export default function PartnerLink({
   /** GA4-parameter, var på sajten klicket skedde. */
   location: string;
   children: React.ReactNode;
+  /** På mörk yta. */
+  ljus?: boolean;
 }) {
   function fire() {
     if (typeof window === "undefined" || !("gtag" in window)) return;
@@ -38,10 +41,16 @@ export default function PartnerLink({
       target="_blank"
       rel="noopener"
       onClick={fire}
-      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2B74FC] hover:underline"
+      className={`group/lank inline-flex items-center gap-1.5 py-1 font-bold underline-offset-4 hover:underline ${
+        ljus ? "text-brand-on-inverse" : "text-link hover:text-action-hover"
+      }`}
     >
       {children}
-      <ExternalLink size={13} className="shrink-0" />
+      <ArrowUpRight
+        size={16}
+        aria-hidden="true"
+        className="shrink-0 transition-transform duration-150 ease-sands group-hover/lank:-translate-y-0.5 group-hover/lank:translate-x-0.5"
+      />
     </a>
   );
 }

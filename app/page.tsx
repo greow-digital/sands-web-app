@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Svep from "@/components/ui/Svep";
+import { ArrowLink, ButtonLink } from "@/components/ui/Button";
+import SectionHeader from "@/components/ui/SectionHeader";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TrustBadgesRow from "@/components/TrustBadgesRow";
@@ -8,20 +11,24 @@ import LatestProjekt from "@/components/LatestProjekt";
 import TaktestCta from "@/components/TaktestCta";
 import HeroCtaTracker from "@/components/HeroCtaTracker";
 import LeadForm from "@/components/LeadForm";
-import LpQuiz from "@/components/LpQuiz";
+import AvslutCta from "@/components/sektioner/AvslutCta";
+import Garantipanel from "@/components/sektioner/Garantipanel";
+import OffertStart from "@/components/OffertStart";
+import Omdomeskort, { Plattformslogga } from "@/components/Omdomeskort";
+import { Bock, Fragor, Stjarnor } from "@/components/Byggblock";
 import {
-  Etikett,
-  Fragor,
-  Garantiband,
-  Omdomen,
-  Priskort,
-  Rubrik2,
-  Stjarnor,
-  Tidslinje,
-} from "@/components/Byggblock";
-import { AVG_RATING, TOTAL_REVIEWS, formularFortroende, startsidaTestimonials } from "@/lib/testimonials";
+  AVG_RATING,
+  PLATFORM_STATS,
+  TOTAL_REVIEWS,
+  startsidaTestimonials,
+} from "@/lib/testimonials";
 import { company, stats } from "@/lib/company";
-import { FLAGGSKEPP_KVM, MATERIAL } from "@/lib/material";
+import {
+  FLAGGSKEPP_KVM,
+  FLAGGSKEPP_PRIS,
+  MATERIAL,
+  RIKTPRIS_NOT,
+} from "@/lib/material";
 
 const kr = (n: number) => n.toLocaleString("sv-SE");
 
@@ -142,6 +149,46 @@ const startsidaFaq = [
   },
 ];
 
+const omraden = [
+  { name: "Stockholm", slug: "stockholm" },
+  { name: "Bromma", slug: "bromma" },
+  { name: "Täby", slug: "taby" },
+  { name: "Sollentuna", slug: "sollentuna" },
+  { name: "Danderyd", slug: "danderyd" },
+  { name: "Lidingö", slug: "lidingo" },
+  { name: "Vallentuna", slug: "vallentuna" },
+  { name: "Vaxholm", slug: "vaxholm" },
+  { name: "Värmdö", slug: "varmdo" },
+  { name: "Österåker", slug: "osteraker" },
+  { name: "Upplands Väsby", slug: "upplands-vasby" },
+  { name: "Upplands-Bro", slug: "upplands-bro" },
+  { name: "Sigtuna", slug: "sigtuna" },
+  { name: "Nacka", slug: "nacka" },
+  { name: "Huddinge", slug: "huddinge" },
+  { name: "Tyresö", slug: "tyreso" },
+  { name: "Haninge", slug: "haninge" },
+  { name: "Botkyrka", slug: "botkyrka" },
+  { name: "Nynäshamn", slug: "nynashamn" },
+  { name: "Salem", slug: "salem" },
+  { name: "Järfälla", slug: "jarfalla" },
+  { name: "Solna", slug: "solna" },
+  { name: "Sundbyberg", slug: "sundbyberg" },
+  { name: "Ekerö", slug: "ekero" },
+  { name: "Norrtälje", slug: "norrtalje" },
+  { name: "Södertälje", slug: "sodertalje" },
+  { name: "Nykvarn", slug: "nykvarn" },
+];
+
+// Liten etikett ovanför rubriken: en sandfärgad punkt och versaler.
+function Etikett({ children, ljus = false }: { children: React.ReactNode; ljus?: boolean }) {
+  return (
+    <p className={`type-eyebrow flex items-center gap-2.5 mb-4 ${ljus ? "text-white/80" : "text-muted"}`}>
+      <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
+      {children}
+    </p>
+  );
+}
+
 // ──────────────────────────────────────────────────────────
 // Page
 // ──────────────────────────────────────────────────────────
@@ -149,197 +196,328 @@ const startsidaFaq = [
 export default async function Home() {
   return (
     <>
-      <Header />
+      <Header overHero />
       <HeroCtaTracker />
-      <main className="pt-16 lg:pt-20 bg-white">
+      {/*
+        Startsidan, omgjord dec 2026. Ordningen: förtroende, pris, vad vi
+        gör, bevis, hur det går till, var vi finns, frågor, formulär.
+        Rytmen bärs av tre ytor (vit, krämvit, marinblå) och av bilderna.
+        Innehållet är detsamma som tidigare.
+      */}
+      <main className="bg-white">
         {/* ── HERO ─────────────────────────────────── */}
-        {/*
-          Lägre min-höjd än tidigare, så innehållet styr heron i stället för
-          att centreras i en box som är högre än det. Med 820 px låg
-          innehållet 18 px från mitten och luften mellan menyn och
-          säsongspillret blev 114 px. Nu styr paddingen ensam.
-        */}
-        <section className="relative overflow-hidden min-h-[560px] lg:min-h-[640px] flex items-center bg-[#07090D]">
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep lg:min-h-[min(100svh,920px)] flex items-center">
           {/*
             Stillbild i stället för video sedan 16 sep. Videon laddade 4,4 MB
-            efter page load på desktop utan att tillföra något mätbart, och
-            hoppades ändå över helt på mobil, som är 77 procent av den
-            betalda trafiken.
-          */}
-          {/*
-            Mobil: samma behandling som annonslandningssidan (19 okt 2026),
-            mörk botten, bilden nedtonad och lätt oskarp, en blå glöd i
-            hörnet. Det röda tegeltaket med skorstenen hamnade annars rakt
-            bakom rubriken, och den blå accenten syntes dåligt mot rött.
-            Bilden är 61 KB, vilket hjälper LCP.
+            efter page load på desktop utan att tillföra något mätbart.
 
-            Desktop (beslut 1 nov 2026): samma hus i full ljusstyrka och
-            skärpa, mörkt bara bakom texten till vänster. Den nedtonade
-            bilden blev för mörk och tråkig på en stor skärm. Egen fil via
-            <picture>, så att mobilen inte laddar den större bilden. Next
+            Bilden (dec 2026): huset i skymning med tända fönster i stället
+            för det röda taket i dagsljus. Den mörka himlen går ihop med
+            det marinblå, så rubriken och kortet får en lugn yta till
+            vänster medan huset och taket står fritt till höger.
+
+            Mobil: bilden nedtonad bakom innehållet, egen mindre fil via
+            <picture> (69 KB) så att LCP inte väntar på den stora. Next
             avråder från preload när LCP-bilden skiljer sig mellan
             skärmstorlekar, så bilden laddas direkt med hög prioritet.
           */}
           <picture>
             {/* Bilderna serveras ooptimerade (next.config), så det finns
                 ingen srcset att hämta via getImageProps. */}
-            <source media="(min-width: 1024px)" srcSet="/images/hero-start-desktop.webp" width={1440} height={1086} />
+            <source media="(min-width: 1024px)" srcSet="/images/hero-skymning-desktop.webp" width={1920} height={1071} />
             <img
-              src="/images/hero-start.webp"
-              width={1280}
-              height={965}
+              src="/images/hero-skymning.webp"
+              width={960}
+              height={765}
               alt=""
               loading="eager"
               fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover opacity-45 lg:opacity-100 lg:object-[center_30%]"
+              className="absolute inset-0 h-full w-full object-cover object-[70%_0%] opacity-55 lg:opacity-100 lg:left-auto lg:right-0 lg:w-[72%] lg:object-[78%_50%]"
             />
           </picture>
           <div
             className="absolute inset-0 lg:hidden"
             style={{
               background:
-                "radial-gradient(120% 70% at 85% 0%, rgba(43,116,252,0.35) 0%, rgba(7,9,13,0) 55%), linear-gradient(180deg, rgba(7,9,13,0.55) 0%, rgba(7,9,13,0.85) 70%, #07090D 100%)",
+                "linear-gradient(180deg, rgba(6,18,42,0.55) 0%, rgba(6,18,42,0.82) 38%, #06122a 78%)",
             }}
           />
           <div
             className="absolute inset-0 hidden lg:block"
             style={{
               background:
-                "linear-gradient(90deg, rgba(7,9,13,0.86) 0%, rgba(7,9,13,0.72) 34%, rgba(7,9,13,0.25) 62%, rgba(7,9,13,0.05) 100%), linear-gradient(180deg, rgba(7,9,13,0) 70%, rgba(7,9,13,0.35) 100%)",
+                "linear-gradient(90deg, #06122a 0%, #06122a 28%, rgba(6,18,42,0.86) 40%, rgba(6,18,42,0.25) 62%, rgba(6,18,42,0) 78%), linear-gradient(180deg, rgba(6,18,42,0.6) 0%, rgba(6,18,42,0) 20%, rgba(6,18,42,0) 72%, rgba(6,18,42,0.7) 100%)",
             }}
           />
 
-          <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:py-14 w-full">
-            {/* På mobil: titel → betyg → prisrad → form → badges. På desktop:
-                2-kol-grid med formuläret till höger. Formuläret låg här fram
-                till 5 juni och togs bort för att mäta hero-flöde mot
+          <div className="relative ram pt-20 pb-10 lg:pt-28 lg:pb-12">
+            {/* En kolumn till vänster: rubrik, prisrad, offertkort, betyg.
+                Huset får hela högersidan. Formuläret låg här fram till
+                5 juni och togs bort för att mäta hero-flöde mot
                 /offert-flöde. Det är tillbaka eftersom 96 procent av den
                 betalda trafiken aldrig nådde /offert. */}
-            <div className="grid lg:grid-cols-[1fr_440px] gap-6 lg:gap-x-14 lg:gap-y-6 items-start">
-            <div className="text-white max-w-3xl lg:col-start-1 lg:row-start-1">
-              <h1
-                className="text-[34px] sm:text-[52px] lg:text-[58px] font-extrabold leading-[1.05] tracking-[-0.035em] mb-4"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                Din takläggare i Stockholm, med fast pris och{" "}
-                {/* Ljusblå toning mot mörk botten, samma som landningssidan.
-                    Den läses tydligt, till skillnad från varumärkesblått mot
-                    det röda taket som låg under kontrastkravet. */}
-                <span className="bg-gradient-to-r from-[#7AA9FF] to-[#2B74FC] bg-clip-text text-transparent">
-                  30 års garanti
-                </span>
-              </h1>
-              {/* Betyget under H1 och säsongspillret borttaget (19 okt 2026).
-                  På mobil låg formulärets första fält 857 px ner mot en
-                  synlig yta på ca 664 px. Rubriken ska läsas först, betyget
-                  bekräftar den. */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-sm">
-                {/* Samlat betyg från alla tre plattformarna, som på
-                    landningssidan, i stället för bara BraByggare. */}
-                <div className="flex items-center gap-1.5">
-                  <Stjarnor />
-                  <span className="font-semibold">{AVG_RATING}</span>
-                  <span className="text-gray-300">· {TOTAL_REVIEWS} omdömen</span>
-                </div>
-                {/* Raden bryts på mobil, och då blev pricken hängande sist. */}
-                <span className="hidden sm:inline text-gray-400">·</span>
-                <span className="font-medium">
-                  {stats.tak} utförda tak sedan {company.grundades}
-                </span>
-              </div>
+            <div className="text-white">
+              <p className="hidden lg:flex items-center gap-2.5 type-eyebrow text-sand mb-5">
+                <span className="h-px w-8 bg-sand" aria-hidden="true" />
+                Sands Entreprenad · sedan {company.grundades}
+              </p>
 
-              {/* En rad i stället för brödtext plus prisrad, som tog sex
-                  rader på mobil. Priset ligger kvar ovanför vikningen: broad
-                  match på "takläggare" drar in ett tjugotal prisvarianter,
-                  och SEO.md kräver pris i heron. Takbyte och takomläggning
-                  bär synonymerna som brödtexten hade. */}
-              <p className="text-base sm:text-lg text-gray-200 leading-relaxed max-w-xl">
+              <h1 className="type-display lg:!text-[60px] xl:!text-[68px]">
+                Din takläggare i Stockholm,
+                <br className="hidden lg:block" /> med fast pris och{" "}
+                {/* Sandfärgat mot marinblått i stället för blå toning: den
+                    varma färgen bär rubrikens löfte. */}
+                <span className="text-sand whitespace-nowrap">30 års garanti</span>
+              </h1>
+
+              {/* En rad i stället för brödtext plus prisrad. Priset ligger
+                  kvar ovanför vikningen: broad match på "takläggare" drar
+                  in ett tjugotal prisvarianter, och SEO.md kräver pris i
+                  heron. Takbyte och takomläggning bär synonymerna. */}
+              <p className="type-lead text-white/85 lg:max-w-[640px] mt-4 lg:mt-6">
                 Takbyte och takomläggning{" "}
-                <span className="font-bold text-white">
+                <span className="font-extrabold text-white">
                   från {MATERIAL.betong.prisM2.toLocaleString("sv-SE")} kr/m² efter ROT.
                 </span>{" "}
                 Fast pris efter kostnadsfri takkontroll.
               </p>
 
-              {/* Ingen CTA-knapp här: formuläret till höger ÄR handlingen,
-                  och två uppmaningar bredvid varandra delar bara
-                  uppmärksamheten. Utan knappen kommer stats och badges upp,
-                  och på mobil hamnar formuläret högre. */}
-            </div>
+              {/* data-hero-anchor: mobilbaren i botten tar över när det här
+                  blocket skrollat ur bild. Första frågan ur offertflödet
+                  står här; knappen leder till /offert där resten ligger
+                  (dec 2026). Dessförinnan låg hela flödet i heron (beslut
+                  1 nov 2026, Samuel). Leaden får formId home_hero som
+                  tidigare, så källan i Sheets och GA4 är densamma. */}
+              <div id="formular" className="scroll-mt-20 mt-6 lg:mt-9" data-hero-anchor>
+                <OffertStart />
+              </div>
 
-            {/* data-hero-anchor: mobilbaren i botten tar över när det här
-                blocket skrollat ur bild. Tidigare satt ankaret på
-                CTA-knappen som nu är borttagen.
-                Frågeflödet från landningssidan i stället för det korta
-                formuläret (beslut 1 nov 2026, Samuel). Leaden får formId
-                home_hero som tidigare, så källan i Sheets och GA4 är
-                densamma. */}
-            <div
-              id="formular"
-              className="scroll-mt-20 lg:pt-6 lg:col-start-2 lg:row-start-1 lg:row-span-2"
-              data-hero-anchor
-            >
-              <LpQuiz plats="startsida" fortroende={formularFortroende} />
-            </div>
-            </div>
-
-            {/* Badges under grinden, så formuläret kommer före dem på mobil.
-                StatsRow låg här tidigare men upprepade sig själv: 2 500+ tak
-                står redan i trust-raden ovanför H1, och 30 år står i både
-                H1 och garantibadgen. */}
-            <div className="text-white max-w-3xl mt-8 lg:mt-0 lg:col-start-1 lg:row-start-2">
-              <TrustBadgesRow />
+              {/* Betyget och nyckeltalen på en rad under kortet. */}
+              <div className="mt-5 lg:mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 type-body-sm text-white/85">
+                <p className="flex items-center gap-2.5">
+                  <Stjarnor storlek={15} />
+                  <span>
+                    <span className="font-bold text-white">{AVG_RATING} av 5</span> från {TOTAL_REVIEWS} omdömen
+                  </span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <Bock ljus />
+                  <span>
+                    <span className="font-bold text-white">{stats.tak}</span> utförda tak sedan {company.grundades}
+                  </span>
+                </p>
+                <p className="hidden sm:flex items-center gap-2">
+                  <Bock ljus />
+                  Upp till 30 års garanti, Monier Tätt tak
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ── BEVISBAND ──────────────────────────────
-            Den som sökt "takläggare" väljer firma, inte taktyp. Beviset för
-            att vi går att lita på låg tidigare på plats 8 av 15. Alla sex
-            omdömen i en svepbar rad på mobil, som på landningssidan. */}
-        <Omdomen
-          urval={startsidaTestimonials}
-          rubrik="Därför väljer villaägare oss som takläggare"
-          lank
-          bred
-        />
+        {/* ── MÄRKEN ─────────────────────────────────
+            Rad direkt under heron i stället för vita piller ovanpå bilden. */}
+        <section className="bg-white border-b border-line">
+          <div className="ram py-7 lg:py-9">
+            <TrustBadgesRow className="sm:!justify-center lg:gap-6" />
+          </div>
+        </section>
 
-        {/* ── SENASTE PROJEKT (dynamisk fr Sanity) ────── */}
-        <LatestProjekt />
+        {/* ── OMDÖMEN ───────────────────────────────
+            Den som sökt "takläggare" väljer firma, inte taktyp. Betyget som
+            stor siffra, omdömena som en rad att bläddra i. */}
+        <section className="luft bg-cream overflow-hidden">
+          <div className="ram">
+            <div className="grid lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] gap-10 lg:gap-16 items-start">
+              <div className="fram">
+                <Etikett>{AVG_RATING} av 5 från {TOTAL_REVIEWS} omdömen</Etikett>
+                <h2 className="type-h2 text-ink">Därför väljer villaägare oss som takläggare</h2>
 
-        {/* ── TAKTYPER ───────────────────────────── */}
-        <section className="py-20 lg:py-28 bg-white">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-12">
-              <Rubrik2>Taktyper vi jobbar med</Rubrik2>
+                <div className="mt-8 flex items-end gap-4">
+                  <p className="text-[88px] lg:text-[120px] font-extrabold leading-[0.85] tracking-[-0.05em] text-navy" aria-hidden="true">
+                    {AVG_RATING}
+                  </p>
+                  <div className="pb-1.5">
+                    <Stjarnor storlek={22} />
+                  </div>
+                </div>
+
+                <ul className="mt-8 border-t border-cream-strong">
+                  {PLATFORM_STATS.map((p) => (
+                    <li key={p.source} className="flex items-center justify-between gap-4 py-3.5 border-b border-cream-strong">
+                      <span className="flex items-center gap-2.5 type-label text-ink">
+                        <Plattformslogga source={p.source} />
+                      </span>
+                      <span className="type-body-sm text-muted tabular-nums">
+                        <span className="font-bold text-ink">{p.snitt}</span> · {p.antal} st
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6">
+                  <ArrowLink href="/omdomen">Se alla omdömen</ArrowLink>
+                </div>
+              </div>
+
+              {/* data-nosnippet: Google ska inte plocka omdömestext som snippet. */}
+              <div className="fram -mx-4 sm:-mx-6 lg:mx-0 lg:-mr-[max(2rem,calc((100vw-1320px)/2+2rem))] min-w-0" data-nosnippet>
+                <Svep etikett="Omdömen">
+                  {startsidaTestimonials.map((o) => (
+                    <Omdomeskort
+                      key={`${o.name}-${o.datumISO}`}
+                      omdome={o}
+                      className="snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-[400px]"
+                    />
+                  ))}
+                </Svep>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── PRIS ────────────────────────────────────
+            Siffrorna kommer från lib/material.ts, så de följer med vid nästa
+            prisjustering. Marinblått band med takbilden i bakgrunden, så
+            att priset är sidans tydligaste hållpunkt efter heron. */}
+        <section className="pa-morkt relative overflow-hidden bg-navy text-white luft">
+          <Image
+            src="/images/hero-priser.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-30"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(10,27,59,0.96) 0%, rgba(10,27,59,0.8) 50%, rgba(10,27,59,0.55) 100%), radial-gradient(60% 60% at 0% 0%, rgba(43,116,252,0.28), transparent 70%)",
+            }}
+          />
+          <div className="relative ram">
+            <div className="grid lg:grid-cols-[1fr_minmax(0,520px)] gap-10 lg:gap-20 items-start">
+              <div className="fram">
+                <Etikett ljus>Villa {FLAGGSKEPP_KVM} m², betongpannor, efter ROT</Etikett>
+                <h2 className="type-h2 text-white">Vad kostar det att byta tak?</h2>
+                <p className="mt-7 lg:mt-9 font-extrabold tracking-[-0.045em] leading-[0.9] text-[52px] sm:text-[80px] lg:text-[104px] tabular-nums">
+                  <span className="block text-[0.34em] tracking-[-0.02em] leading-tight text-white/75 mb-1">från</span>
+                  {kr(FLAGGSKEPP_PRIS)} <span className="text-sand">kr</span>
+                </p>
+
+                <ul className="mt-9 grid sm:grid-cols-3 gap-3">
+                  {(["betong", "tegel", "plat"] as const).map((m) => (
+                    <li
+                      key={m}
+                      className="flex items-baseline justify-between gap-3 sm:block rounded-card border border-white/15 bg-white/[0.07] backdrop-blur-sm px-5 py-3.5 sm:py-4 transition-[background-color,border-color,transform] duration-300 ease-sands hover:bg-white/[0.14] hover:border-white/35 hover:-translate-y-1"
+                    >
+                      <span className="block type-caption text-white/75">{MATERIAL[m].namn}</span>
+                      <span className="block type-h4 text-white sm:mt-1 tabular-nums">
+                        <span className="type-body-sm font-medium text-white/75">från </span>
+                        {kr(MATERIAL[m].prisM2)}
+                        <span className="type-body-sm font-medium text-white/75"> kr/m²</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="type-body-sm text-white/75 mt-5 max-w-xl">{RIKTPRIS_NOT}</p>
+
+                <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-7 gap-y-2">
+                  <ButtonLink href="/offert" size="lg">
+                    Boka kostnadsfri takkontroll
+                  </ButtonLink>
+                  <ArrowLink href="/priser#offertflode" ljus>
+                    Räkna på ditt eget tak
+                  </ArrowLink>
+                </div>
+              </div>
+
+              <div className="fram pa-ljust rounded-panel bg-white text-ink p-7 sm:p-9 lg:p-10 shadow-overlay">
+                <h3 className="type-h4 text-ink">Detta ingår i takpaketet</h3>
+                <ul className="mt-6 space-y-3.5">
+                  {takpaket.map((t) => (
+                    <li key={t} className="flex items-start gap-3 text-[15px] leading-snug text-body">
+                      <Bock />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <div className="space-y-3 type-body-sm text-muted border-t border-line pt-6 mt-7">
+                  <p>
+                    <strong className="text-ink">Om prisexemplet:</strong>{" "}
+                    Baseras på standardtak (sadeltak) {FLAGGSKEPP_KVM} m² utan större
+                    genomföringar. Slutpriset varierar beroende på materialval
+                    och takets förutsättningar.
+                  </p>
+                  <p>
+                    <strong className="text-ink">ROT-avdrag:</strong>{" "}
+                    30% av arbetskostnaden dras direkt på fakturan. Vi sköter
+                    all administration.
+                  </p>
+                  <p>
+                    <strong className="text-ink">Betalning:</strong>{" "}
+                    Vi fakturerar 100% när arbetet är klart och godkänt.
+                    Ingen förskottsbetalning. Betalningstid 10 dagar.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── GARANTI ─────────────────────────────────
+            Ankaret #monier används av Ads-länktillägget "30 års garanti". */}
+        <Garantipanel id="monier" />
+
+        {/* ── TAKTYPER ─────────────────────────────
+            Fyra höga bildpaneler. På desktop vidgas den man pekar på och
+            visar texten, de andra krymper. På mobil ligger de två och två. */}
+        <section className="luft bg-white">
+          <div className="ram">
+            <div className="fram">
+              <SectionHeader rubrik="Taktyper vi jobbar med" />
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-              {taktyper.map((t) => (
+            <div className="fram grid grid-cols-2 gap-3 sm:gap-4 lg:flex lg:gap-4 lg:h-[560px] group/paneler">
+              {taktyper.map((t, i) => (
                 <Link
                   key={t.slug}
                   href={`/tjanster/${t.slug}`}
-                  className="group block"
+                  className={`group relative block overflow-hidden rounded-card lg:rounded-panel bg-navy aspect-[3/4] lg:aspect-auto lg:min-w-0 lg:flex-1 lg:transition-[flex-grow] lg:duration-500 lg:ease-sands lg:hover:flex-[2.6] lg:focus-visible:flex-[2.6] ${
+                    i === 0 ? "lg:group-[:not(:hover):not(:focus-within)]/paneler:flex-[2.6]" : ""
+                  }`}
                 >
-                  <div className="relative w-full aspect-square rounded-full overflow-hidden mb-5 bg-gray-100">
-                    <Image
-                      src={t.image}
-                      alt={t.title}
-                      fill
-                      sizes="(max-width: 640px) 45vw, 22vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                  </div>
-                  <h4
-                    className="text-xl lg:text-[22px] font-bold mb-2"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
+                  <Image
+                    src={t.image}
+                    alt={t.title}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 40vw"
+                    className="object-cover transition-transform duration-700 ease-sands group-hover:scale-[1.05]"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/25 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-3 right-3 lg:top-5 lg:right-5 flex h-10 w-10 lg:h-12 lg:w-12 items-center justify-center rounded-full bg-white/15 backdrop-blur-md text-white border border-white/25 transition-[background-color,color,transform] duration-300 ease-sands group-hover:bg-white group-hover:text-ink group-hover:rotate-45"
                   >
-                    {t.title}
-                  </h4>
-                  <p className="text-[15px] text-gray-500 leading-relaxed">{t.text}</p>
+                    <ArrowUpRight size={20} />
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 lg:p-7 text-white">
+                    <h3 className="type-h4 lg:text-[28px] lg:whitespace-nowrap">{t.title}</h3>
+                    {/* Texten syns alltid på mobil. På desktop fälls den ut
+                        i den panel som är vidgad. */}
+                    <p
+                      className={`type-body-sm text-white/85 mt-1.5 lg:w-[300px] lg:grid lg:transition-[grid-template-rows,opacity] lg:duration-500 lg:ease-sands lg:grid-rows-[0fr] lg:opacity-0 lg:group-hover:grid-rows-[1fr] lg:group-hover:opacity-100 lg:group-focus-visible:grid-rows-[1fr] lg:group-focus-visible:opacity-100 ${
+                        i === 0
+                          ? "lg:group-[:not(:hover):not(:focus-within)]/paneler:grid-rows-[1fr] lg:group-[:not(:hover):not(:focus-within)]/paneler:opacity-100"
+                          : ""
+                      }`}
+                    >
+                      <span className="lg:overflow-hidden">{t.text}</span>
+                    </p>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -350,337 +528,275 @@ export default async function Home() {
             Ordet "takomläggning" fanns tidigare bara i en FAQ-rubrik på
             startsidan trots att det är ett av tre kärnbegrepp. Copyn är
             hämtad från /tjanster/taklaggning, inte nyskriven, så sidorna
-            säger samma sak. */}
-        <section className="py-20 lg:py-28 bg-white border-t border-gray-100">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-12">
-              <Rubrik2>Takbyte, takomläggning eller reparation?</Rubrik2>
+            säger samma sak. Numrerade kort som byter till marinblått när
+            man pekar på dem. */}
+        <section className="luft bg-cream">
+          <div className="ram">
+            <div className="fram">
+              <SectionHeader
+                rubrik="Takbyte, takomläggning eller reparation?"
+                sidan={
+                  <span className="hidden md:block">
+                    <ArrowLink href="/tjanster/taklaggning">
+                      Läs mer om takomläggning och takbyte
+                    </ArrowLink>
+                  </span>
+                }
+              />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-              {takalternativ.map((a) => (
+            <div tabIndex={0} role="group" aria-label="Takalternativ, svep i sidled" className="fram flex overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-3 gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 lg:gap-5">
+              {takalternativ.map((a, i) => (
                 <div
                   key={a.rubrik}
-                  className="rounded-2xl border border-gray-100 p-6 lg:p-7"
+                  className="group snap-start shrink-0 w-[84%] sm:w-[46%] md:w-auto relative flex flex-col overflow-hidden rounded-panel bg-white border border-cream-strong p-7 lg:p-10 transition-[transform,box-shadow] duration-500 ease-sands hover:-translate-y-2 hover:shadow-float"
                 >
-                  <h3
-                    className="text-xl font-bold mb-3"
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      color: "var(--color-dark)",
-                    }}
-                  >
-                    {a.rubrik}
-                  </h3>
-                  <p className="text-[15px] text-gray-600 leading-relaxed mb-4">
-                    {a.text}
-                  </p>
-                  <p className="text-[15px] text-gray-500 leading-relaxed">
-                    {a.passar}
-                  </p>
+                  {/* Marinblå fyllning som växer upp från botten vid hover. */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-navy origin-bottom scale-y-0 transition-transform duration-500 ease-sands group-hover:scale-y-100"
+                  />
+                  <div className="relative flex flex-1 flex-col">
+                    <p className="font-extrabold tracking-[-0.05em] leading-none text-[64px] lg:text-[88px] text-cream-strong transition-colors duration-500 group-hover:text-sand" aria-hidden="true">
+                      0{i + 1}
+                    </p>
+                    <h3 className="type-h3 text-ink mt-6 mb-3 transition-colors duration-500 group-hover:text-white">
+                      {a.rubrik}
+                    </h3>
+                    <p className="type-body text-muted flex-1 transition-colors duration-500 group-hover:text-white/85">
+                      {a.text}
+                    </p>
+                    <p className="type-body-sm font-bold text-ink border-t border-line pt-5 mt-7 transition-colors duration-500 group-hover:text-white group-hover:border-white/20">
+                      {a.passar}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
-
-            <p className="mt-8">
-              <Link
-                href="/tjanster/taklaggning"
-                className="inline-flex items-center gap-1.5 text-base font-semibold text-[#2B74FC] hover:gap-2.5 transition-all"
-              >
-                Läs mer om takomläggning och takbyte <ArrowRight size={16} />
-              </Link>
+            <p className="md:hidden text-center type-caption text-subtle mt-2">Svep för fler alternativ</p>
+            <p className="md:hidden mt-4">
+              <ArrowLink href="/tjanster/taklaggning">
+                Läs mer om takomläggning och takbyte
+              </ArrowLink>
             </p>
           </div>
         </section>
 
-        {/* ── PRISSEKTION ──────────────────────────────
-            Samma priskort som landningssidan (19 okt 2026). Siffrorna kommer
-            från lib/material.ts, så de följer med vid nästa prisjustering.
-            Trust-punkterna som låg här står nu i kortets fotnot och i
-            garantibandet under. */}
-        <section className="py-16 lg:py-28 bg-white border-t border-gray-100">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <Priskort
-              rubrik={<Rubrik2>Vad kostar det att byta tak?</Rubrik2>}
-              cta={
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                  <Link
-                    href="/offert"
-                    className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-white font-semibold text-[15px] transition-all hover:scale-[1.02]"
-                    style={{ backgroundColor: "var(--color-primary)" }}
-                  >
-                    Boka kostnadsfri takkontroll <ArrowRight size={16} />
-                  </Link>
-                  <Link
-                    href="/priser#offertflode"
-                    className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-gray-500 hover:text-[#2B74FC] transition-colors"
-                  >
-                    Räkna på ditt eget tak <ArrowRight size={14} />
-                  </Link>
-                </div>
-              }
-              ingarRubrik="Detta ingår i takpaketet"
-              ingar={takpaket}
-              tvaKolumner={false}
-              tillagg={
-                <div className="space-y-3 text-sm text-gray-500 leading-relaxed border-t border-gray-200 pt-6 mt-7">
-                  <p>
-                    <strong className="text-gray-700">Om prisexemplet:</strong>{" "}
-                    Baseras på standardtak (sadeltak) {FLAGGSKEPP_KVM} m² utan större
-                    genomföringar. Slutpriset varierar beroende på materialval
-                    och takets förutsättningar.
-                  </p>
-                  <p>
-                    <strong className="text-gray-700">ROT-avdrag:</strong>{" "}
-                    30% av arbetskostnaden dras direkt på fakturan. Vi sköter
-                    all administration.
-                  </p>
-                  <p>
-                    <strong className="text-gray-700">Betalning:</strong>{" "}
-                    Vi fakturerar 100% när arbetet är klart och godkänt.
-                    Ingen förskottsbetalning. Betalningstid 10 dagar.
-                  </p>
-                </div>
-              }
+        {/* ── SENASTE PROJEKT (dynamisk fr Sanity) ────── */}
+        <LatestProjekt />
+
+        {/* ── MID-PAGE CTA ────────────────────
+            En bild i full bredd med knapp i stället för ett andra formulär
+            (dec 2026). Sidan hade tre formulär, varav två likadana.
+            Formuläret finns kvar i heron och sist på sidan. */}
+        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white">
+          <div className="absolute inset-0 overflow-hidden">
+            <Image
+              src="/images/hero-offert.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="glid object-cover"
             />
           </div>
-        </section>
-
-        {/* ── GARANTI ─────────────────────────────────
-            Ersätter Monier-stycket i prisrutans fotnot. */}
-        <Garantiband id="monier" bred className="pb-16 lg:pb-28 bg-white" />
-
-        {/* ── VÅR PROCESS ────────────────────────── */}
-        <section
-          className="py-16 lg:py-28"
-          style={{ backgroundColor: "#F8F9FB" }}
-        >
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-              {/* Bilden är liggande på mobil, så stegen kommer upp snabbare.
-                  Stående 4:5 tog en hel skärm innan första steget syntes. */}
-              <div className="relative aspect-[4/3] lg:aspect-[4/5] rounded-3xl overflow-hidden bg-gray-200">
-                <Image
-                  src="/images/process-takomlaggning-bromma.jpg"
-                  alt="Nylagt tegeltak på villa i Bromma, sett från ovan med Sands Entreprenads ställningsbanderoll på fasaden"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Höger, steg som tidslinje (samma som landningssidan) */}
-              <div>
-                <Etikett>Hur vi jobbar</Etikett>
-                <div className="mb-9">
-                  <Rubrik2>Så jobbar din takläggare, steg för steg</Rubrik2>
-                </div>
-                <Tidslinje steg={process} />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(6,18,42,0.92) 0%, rgba(6,18,42,0.7) 45%, rgba(6,18,42,0.15) 100%)",
+            }}
+          />
+          <div className="relative ram py-20 lg:py-36">
+            <div className="fram max-w-2xl">
+              <h2 className="type-h2 text-white">Redo att få ditt prisförslag?</h2>
+              <p className="type-lead text-white/90 mt-5">
+                Kostnadsfri takkontroll, fast pris efter besiktning.
+                Svar inom 24 timmar.
+              </p>
+              <div className="mt-9">
+                <ButtonLink href="/offert" size="lg" variant="inverse">
+                  Boka kostnadsfri takkontroll
+                </ButtonLink>
               </div>
             </div>
           </div>
         </section>
 
+        {/* ── VÅR PROCESS ──────────────────────────
+            Bilden i brett format överst, stegen som fyra kolumner under.
+            Linjen ovanför varje steg fylls i sandfärgat när man pekar. */}
+        <section className="luft bg-white">
+          <div className="ram">
+            <div className="fram">
+              <SectionHeader
+                etikett="Hur vi jobbar"
+                rubrik="Så jobbar din takläggare, steg för steg"
+              />
+            </div>
+
+            <div className="fram relative aspect-[4/3] sm:aspect-[21/9] rounded-panel overflow-hidden bg-surface-muted">
+              <Image
+                src="/images/process-takomlaggning-bromma.webp"
+                alt="Nylagt tegeltak på villa i Bromma, sett från ovan med Sands Entreprenads ställningsbanderoll på fasaden"
+                fill
+                sizes="(max-width: 1320px) 100vw, 1320px"
+                className="glid object-cover"
+              />
+            </div>
+
+            <ol className="fram grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-9 mt-10 lg:mt-14">
+              {process.map((s, i) => (
+                <li key={s.rubrik} className="group relative pt-6">
+                  <span className="absolute inset-x-0 top-0 h-[3px] rounded-full bg-line overflow-hidden" aria-hidden="true">
+                    <span className={`block h-full bg-sand origin-left transition-transform duration-500 ease-sands group-hover:scale-x-100 ${i === 0 ? "scale-x-100" : "scale-x-0"}`} />
+                  </span>
+                  <p className="type-eyebrow text-muted tabular-nums" aria-hidden="true">
+                    Steg 0{i + 1}
+                  </p>
+                  <h3 className="type-h3 text-ink mt-3">{s.rubrik}</h3>
+                  <p className="type-body text-muted mt-3">{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* ── LÄCKAGE / SKADOR ──────────────────── */}
-        <section
-          className="py-20 lg:py-28 border-t border-gray-100"
-          style={{ backgroundColor: "#F8F9FB" }}
-        >
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Bilden till höger på desktop: sektionen ovanför har bild till
-                vänster, och två likadana uppställningar i rad blev statiskt.
-                order-klasser i stället för omkastad DOM, så mobil behåller
-                bild före text. */}
-            <div className="grid lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-16 items-center">
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-gray-200 lg:order-2">
-                <Image
-                  src="/images/bromma-tak-fore.jpg"
-                  alt="Slitet tegeltak med urblekta och skadade pannor, sett ovanifrån"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="lg:order-1">
-                <div className="mb-6">
-                  <Rubrik2>Läcker taket? Fuktskador, ruttna läkt eller trasiga pannor?</Rubrik2>
+        <section className="luft bg-cream overflow-hidden">
+          <div className="ram">
+            {/* Bilden till höger på desktop. order-klasser i stället för
+                omkastad DOM, så mobil behåller bild före text. */}
+            <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-20 items-center">
+              <div className="fram relative lg:order-2">
+                {/* Sandfärgad platta bakom bilden, förskjuten nedåt höger. */}
+                <span className="absolute -bottom-4 -right-4 lg:-bottom-6 lg:-right-6 h-2/3 w-2/3 rounded-panel bg-sand" aria-hidden="true" />
+                <div className="group relative aspect-[4/3] lg:aspect-[5/4] rounded-panel overflow-hidden bg-surface-muted">
+                  <Image
+                    src="/images/bromma-tak-fore.webp"
+                    alt="Slitet tegeltak med urblekta och skadade pannor, sett ovanifrån"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 ease-sands group-hover:scale-[1.04]"
+                  />
                 </div>
-                <p className="text-lg text-gray-600 leading-relaxed mb-5">
+              </div>
+              <div className="fram lg:order-1">
+                <h2 className="type-h2 text-ink mb-7">Läcker taket? Fuktskador, ruttna läkt eller trasiga pannor?</h2>
+                <p className="type-body-lg text-muted mb-5">
                   Ett läckande tak kan snabbt leda till mögel, röta och dyra
                   följdskador på konstruktionen. Ju längre du väntar, desto
                   dyrare blir det. Vi erbjuder kostnadsfri takkontroll i hela
                   Stockholms län, ofta samma vecka.
                 </p>
-                <p className="text-lg text-gray-600 leading-relaxed mb-9">
+                <p className="type-body-lg text-muted mb-9">
                   Våra takläggare inspekterar taket på plats, identifierar
                   problemet och ger
                   dig ett fast pris på åtgärd. Totalentreprenad enligt ABT 06,
                   du slipper samordna och får ett enda kontrakt.
                 </p>
-                <div className="flex flex-wrap items-center gap-5">
-                  <Link
-                    href="/offert"
-                    className="inline-flex items-center gap-2 px-9 py-[18px] rounded-full text-white font-semibold text-base transition-all hover:scale-[1.02]"
-                    style={{ backgroundColor: "var(--color-primary)" }}
-                  >
-                    Boka kostnadsfri takkontroll <ArrowRight size={16} />
-                  </Link>
-                  <Link
-                    href="/taktest"
-                    className="inline-flex items-center gap-1.5 text-base font-semibold text-[#2B74FC] hover:underline"
-                  >
-                    Osäker? Gör taktestet först <ArrowRight size={14} />
-                  </Link>
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-7 gap-y-2">
+                  <ButtonLink href="/offert" size="lg">
+                    Boka kostnadsfri takkontroll
+                  </ButtonLink>
+                  <ArrowLink href="/taktest">
+                    Osäker? Gör taktestet först
+                  </ArrowLink>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ── MID-PAGE CTA ──────────────────── */}
-        <section className="py-20 lg:py-24 border-t border-gray-100 bg-white text-center">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-4">
-              <Rubrik2>Redo att få ditt prisförslag?</Rubrik2>
-            </div>
-            <p className="text-gray-600 mb-8 text-lg leading-relaxed">
-              Kostnadsfri takkontroll, fast pris efter besiktning.
-              Svar inom 24 timmar.
-            </p>
-            {/* Formulär i stället för länk: den som skrollat hit ska slippa
-                ett sidbyte för att agera. */}
-            <div className="max-w-md mx-auto text-left">
-              <LeadForm
-                variant="section"
-                formId="home_section"
-                fields="minimal"
-                contact="phone-or-email"
-                showMessage
-                hideHeader
-                ctaText="Få mitt prisförslag"
-              />
-            </div>
-          </div>
-        </section>
-
         {/* ── OMRÅDEN ────────────────────────────── */}
-        <section className="py-20 lg:py-28 bg-white">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-end justify-between mb-10">
-              <div>
-                <Etikett>Stockholms län</Etikett>
-                <Rubrik2>Takläggare i hela Stockholms län</Rubrik2>
+        <section className="pa-morkt relative overflow-hidden luft bg-navy text-white">
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: "radial-gradient(50% 70% at 100% 0%, rgba(43,116,252,0.3), transparent 65%)" }}
+          />
+          <div className="relative ram">
+            <div className="grid lg:grid-cols-[minmax(0,460px)_1fr] gap-10 lg:gap-20 items-start">
+              <div className="fram">
+                <Etikett ljus>Stockholms län</Etikett>
+                <h2 className="type-h2 text-white">Takläggare i hela Stockholms län</h2>
                 {/* Enda stället på startsidan som nämner stadsdelarna, så att
                     sidan kopplas till Stockholms stad och inte bara länet. */}
-                <p className="text-gray-600 leading-relaxed mt-3 max-w-2xl">
+                <p className="type-body-lg text-white/80 mt-6">
                   Vi lägger tak i hela Stockholms stad, från Bromma och
                   Hässelby i väster till Enskede och Farsta i söder, och i alla
                   kranskommuner runt om. Välj ditt område för priser, projekt
                   och omdömen nära dig.
                 </p>
+                <div className="mt-6">
+                  <ArrowLink href="/omraden" ljus>Alla områden</ArrowLink>
+                </div>
               </div>
-              <Link
-                href="/omraden"
-                className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-gray-500 hover:text-[#2B74FC] transition-colors"
-              >
-                Alla områden <ArrowRight size={14} />
-              </Link>
+
+              <div className="fram flex flex-wrap gap-2 sm:gap-2.5">
+                {omraden.map((o) => (
+                  <Link
+                    key={o.slug}
+                    href={`/omraden/${o.slug}`}
+                    className="inline-flex items-center h-11 lg:h-12 px-4 sm:px-5 rounded-full border border-white/20 bg-white/[0.06] text-[15px] font-semibold text-white transition-[background-color,color,border-color,transform] duration-200 ease-sands hover:bg-white hover:text-ink hover:border-white hover:-translate-y-0.5"
+                  >
+                    {o.name}
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-2.5">
-              {[
-                { name: "Stockholm", slug: "stockholm" },
-                { name: "Bromma", slug: "bromma" },
-                { name: "Täby", slug: "taby" },
-                { name: "Sollentuna", slug: "sollentuna" },
-                { name: "Danderyd", slug: "danderyd" },
-                { name: "Lidingö", slug: "lidingo" },
-                { name: "Vallentuna", slug: "vallentuna" },
-                { name: "Vaxholm", slug: "vaxholm" },
-                { name: "Värmdö", slug: "varmdo" },
-                { name: "Österåker", slug: "osteraker" },
-                { name: "Upplands Väsby", slug: "upplands-vasby" },
-                { name: "Upplands-Bro", slug: "upplands-bro" },
-                { name: "Sigtuna", slug: "sigtuna" },
-                { name: "Nacka", slug: "nacka" },
-                { name: "Huddinge", slug: "huddinge" },
-                { name: "Tyresö", slug: "tyreso" },
-                { name: "Haninge", slug: "haninge" },
-                { name: "Botkyrka", slug: "botkyrka" },
-                { name: "Nynäshamn", slug: "nynashamn" },
-                { name: "Salem", slug: "salem" },
-                { name: "Järfälla", slug: "jarfalla" },
-                { name: "Solna", slug: "solna" },
-                { name: "Sundbyberg", slug: "sundbyberg" },
-                { name: "Ekerö", slug: "ekero" },
-                { name: "Norrtälje", slug: "norrtalje" },
-                { name: "Södertälje", slug: "sodertalje" },
-                { name: "Nykvarn", slug: "nykvarn" },
-              ].map((o) => (
-                <Link
-                  key={o.slug}
-                  href={`/omraden/${o.slug}`}
-                  className="px-5 py-2.5 rounded-full border border-gray-200 text-[15px] font-medium hover:border-[#2B74FC] hover:text-[#2B74FC] transition-colors"
-                  style={{ color: "var(--color-dark)" }}
-                >
-                  {o.name}
-                </Link>
-              ))}
-            </div>
-
-            <div className="mt-12 rounded-3xl border border-gray-100 bg-[#F8F9FB] p-8 lg:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <div>
-                <h3
-                  className="text-xl lg:text-2xl font-extrabold mb-2"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    color: "var(--color-dark)",
-                  }}
-                >
+            <Link
+              href="/basta-taklaggare-stockholm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fram group mt-12 lg:mt-20 rounded-panel bg-white text-ink p-7 sm:p-9 lg:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-6 transition-[transform,box-shadow] duration-300 ease-sands hover:-translate-y-1 hover:shadow-overlay"
+            >
+              <div className="max-w-2xl">
+                <h3 className="type-h3 text-ink mb-2.5">
                   Hur väljer du Stockholms bästa takläggare?
                 </h3>
-                <p className="text-[15px] text-gray-600 leading-relaxed">
+                <p className="type-body text-muted">
                   7 kriterier att gå igenom, 5 saker att vara extra noga med och 10 frågor som är bra att ställa innan du skriver kontrakt.
                 </p>
               </div>
-              <Link
-                href="/basta-taklaggare-stockholm"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white font-semibold text-base shrink-0 transition-all hover:scale-[1.02]"
-                style={{ backgroundColor: "var(--color-primary)" }}
-              >
-                Läs köpguiden <ArrowRight size={16} />
-              </Link>
-            </div>
+              <span className="shrink-0 inline-flex items-center gap-3 type-h5 text-ink">
+                Läs köpguiden
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white transition-[background-color,transform] duration-300 ease-sands group-hover:bg-sand group-hover:text-ink group-hover:rotate-45" aria-hidden="true">
+                  <ArrowUpRight size={20} />
+                </span>
+              </span>
+            </Link>
           </div>
         </section>
 
-        {/* ── FAQ "HAR DU ETERNITTAK?" ───────────── */}
-        <section className="py-20 lg:py-28 bg-white border-t border-gray-100">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-14">
-              <Etikett>Vanliga frågor</Etikett>
-              <Rubrik2>Vanliga frågor om takläggare i Stockholm</Rubrik2>
-            </div>
+        {/* ── FAQ ─────────────────────────────────── */}
+        <section className="luft bg-white">
+          <div className="ram">
+            <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-24 items-start">
+              <div className="fram lg:sticky lg:top-28">
+                <Etikett>Vanliga frågor</Etikett>
+                <h2 className="type-h2 text-ink">Vanliga frågor om takläggare i Stockholm</h2>
+                <div className="hidden lg:block mt-9">
+                  <ButtonLink href="/offert" size="lg">
+                    Boka kostnadsfri takkontroll
+                  </ButtonLink>
+                </div>
+              </div>
 
-            {/* Inget FAQPage-schema här. Samma frågor har schema på /faq och
-                på tjänstesidorna, och flera sidor med samma schema
-                konkurrerar om samma rich result. LocalBusiness-schemat i
-                layouten är orört. */}
+              {/* Inget FAQPage-schema här. Samma frågor har schema på /faq och
+                  på tjänstesidorna, och flera sidor med samma schema
+                  konkurrerar om samma rich result. LocalBusiness-schemat i
+                  layouten är orört. */}
 
-            {/* Kort som på landningssidan, men öppna: SEO.md kräver att
-                svaren syns utan klick på indexerade sidor. */}
-            <Fragor fragor={startsidaFaq} oppen />
-
-            <div className="text-center mt-12">
-              <Link
-                href="/offert"
-                className="inline-flex items-center gap-2 px-9 py-[18px] rounded-full font-semibold text-white text-base transition-all hover:scale-[1.02]"
-                style={{ backgroundColor: "var(--color-primary)" }}
-              >
-                Boka kostnadsfri takkontroll <ArrowRight size={16} />
-              </Link>
+              {/* Hopfällda svar i <details>: de finns i HTML från start
+                  (beslut 6 dec 2026). */}
+              <div className="fram">
+                <Fragor fragor={startsidaFaq} />
+                <div className="lg:hidden mt-8">
+                  <ButtonLink href="/offert" size="lg" full>
+                    Boka kostnadsfri takkontroll
+                  </ButtonLink>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -688,34 +804,25 @@ export default async function Home() {
         {/* ── TAKTEST-CTA ──────────────────────────── */}
         <TaktestCta />
 
-        {/* ── BOTTOM CTA ────────────────────── */}
-        <section
-          className="py-24 lg:py-32 border-t border-gray-100 text-center"
-          style={{ backgroundColor: "#F8F9FB" }}
+        {/* ── BOTTOM CTA ──────────────────────
+            Sidans sista formulär ovanpå en bild i full bredd, i glasfält
+            som på resten av sajten. Knappen säger "Få prisförslag",
+            regeln för formulär i CLAUDE.md. */}
+        <AvslutCta
+          rubrik="Boka kostnadsfri takkontroll"
+          ingress="Vi inspekterar taket på plats och lämnar ett komplett fast pris inom 72 timmar. Helt utan förpliktelser."
         >
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Etikett>Sista steget</Etikett>
-            <div className="mb-5">
-              <Rubrik2>Boka kostnadsfri takkontroll</Rubrik2>
-            </div>
-            <p className="text-lg text-gray-600 mb-9 leading-relaxed">
-              Vi inspekterar taket på plats och lämnar ett komplett fast
-              pris inom 72 timmar. Helt utan förpliktelser.
-            </p>
-            <div className="max-w-md mx-auto text-left">
-              <LeadForm
-                variant="section"
-                formId="home_section"
-                fields="minimal"
-                contact="phone-or-email"
-                showMessage
-                hideHeader
-                ctaText="Få mitt prisförslag"
-                notBindingNote
-              />
-            </div>
-          </div>
-        </section>
+          <LeadForm
+            variant="section"
+            mork
+            formId="home_section"
+            fields="minimal"
+            contact="phone-or-email"
+            showMessage
+            hideHeader
+            notBindingNote
+          />
+        </AvslutCta>
 
       </main>
       <Footer />

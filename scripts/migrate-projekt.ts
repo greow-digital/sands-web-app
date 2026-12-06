@@ -104,13 +104,13 @@ async function main() {
       continue;
     }
 
-    console.log(`${tag} ↑  ${p.slug} — ${p.title}`);
+    console.log(`${tag} ↑  ${p.slug}: ${p.title}`);
 
     try {
       // Upload main image
       const main = await uploadImage(p.image, p.title);
       if (!main) {
-        console.error(`     ✗ Skipping projekt — main image missing`);
+        console.error(`     ✗ Skipping projekt, main image missing`);
         failed++;
         continue;
       }
