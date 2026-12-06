@@ -23,7 +23,7 @@ Efter Eriks besked 6 dec: raden "X läggs oftast i samband med ett takbyte" är 
 
 Samma dag: tacksidan och bekräftelsemejlet fick det nya uttrycket. På `/tack` är bara utseendet ändrat: konverteringsskriptet och metadata är identiska tecken för tecken med `main`, och texten är densamma. Mejlets text (Samuels, 30 okt) är oförändrad, bortsett från att stegen numreras 01, 02, 03. Mejlet använder en vit logga som PNG (`public/images/logo-sandsentreprenad-vit.png`), som måste ligga i produktion innan mejlet skickas med den, vilket den gör när allt släpps samtidigt.
 
-`regelkoll` kräver "[tack-godkänt]" i ett commit-meddelande för ändringen i `/tack`. Det läggs till först när Erik uttryckligen godkänt den.
+Erik godkände tacksidans nya utseende 6 dec 2026 ("Ser kanon ut", som svar på frågan om godkännande). Ändringen är märkt i commit-historiken så att `regelkoll` släpper igenom den.
 
 ## Kontrollerat
 
