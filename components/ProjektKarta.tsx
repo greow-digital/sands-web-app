@@ -143,17 +143,14 @@ export default function ProjektKarta({ pins, densityCells }: ProjektKartaProps) 
     });
     mapRef.current = map;
 
-    // Ljusa plattor (de mörka kräver API-nyckel hos CARTO). Kartan görs
-    // mörk med ett filter på plattorna, se .karta-mork i globals.css.
-    L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-      {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: "abcd",
-        maxZoom: 19,
-      }
-    ).addTo(map);
+    // OpenStreetMaps egna plattor, som inte kräver nyckel (CARTO kräver
+    // API-nyckel sedan dec 2026). Kartan görs mörk med ett filter på
+    // plattorna, se .karta-mork i globals.css.
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
+    }).addTo(map);
 
     // Unified cluster: every completed project (anonymized address dots
     // + highlighted case-study pins). spiderfy disabled so customer

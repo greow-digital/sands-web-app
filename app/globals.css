@@ -464,5 +464,5 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--color-navy-deep);
 }
 .karta-mork .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(190deg) saturate(1.6) brightness(0.92) contrast(0.88);
+  filter: invert(1) hue-rotate(200deg) saturate(0.5) brightness(0.8) contrast(0.9);
 }
