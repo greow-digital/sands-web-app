@@ -64,10 +64,12 @@ export default function TjanstHero({
           <span className="font-bold text-white">{stats.tak}</span> utförda tak sedan {company.grundades}
         </span>
       </p>
-      <p className="hidden sm:flex items-center gap-2">
-        <Bock ljus />
-        Upp till 30 års garanti, Monier Tätt tak
-      </p>
+      {!formular && (
+        <p className="hidden sm:flex items-center gap-2">
+          <Bock ljus />
+          Upp till 30 års garanti, Monier Tätt tak
+        </p>
+      )}
     </>
   );
 

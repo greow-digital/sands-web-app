@@ -82,7 +82,7 @@ Rubriker har tät spärrning (-0,03 till -0,04em) och balanserad radbrytning. Et
 
 **Glasruta** (val, fakta, fält på mörk yta). `rounded-card border border-white/15 bg-white/10 backdrop-blur-md`, vit text. Hover: ljusare kant och bakgrund. Vald: helt vit med `navy` text, `shadow-float` och blå rund bock. Ett alternativ är alltid förvalt där det finns en knapp att gå vidare med.
 
-**Glasfält** (formulär på mörk yta, `LeadForm mork`). 56 px högt, `rounded-option`, `border-white/20 bg-white/10`, vit text, vit kant vid fokus. Etikett i vitt ovanför.
+**Glasfält** (formulär på mörk yta, `LeadForm mork`). Rutan runt fälten är mörkt glas (`bg-navy-deep/55`, kraftig oskärpa) så att den håller över ljusa bilder. 56 px högt, `rounded-option`, `border-white/20 bg-white/10`, vit text, vit kant vid fokus. Etikett i vitt ovanför.
 
 **Hero.** `navy-deep` med skymningsbild till höger, marinblå toning från vänster, genomskinlig meny (`Header overHero`). Till vänster: etikett, H1 med sandfärgad accent, ingress med pris, offertstart som glasrutor med knapp, och en rad med betyg och nyckeltal.
 
@@ -95,6 +95,10 @@ Rubriker har tät spärrning (-0,03 till -0,04em) och balanserad radbrytning. Et
 **Omdömeskort.** Vitt på krämvitt, sand citattecken, citat i `type-body-lg`, namn och ort, stjärnor och plattformens logga. Ligger i `Svep` (svepbar rad med pilknappar).
 
 **Panel på vit yta.** `rounded-panel bg-navy` med text till vänster och bild med ett vitt, lätt snedställt kort till höger (garantisektionen).
+
+**Garantipanel** (`sektioner/Garantipanel`). Marinblå panel med Moniers märke på en närbild av takpannor. Delas av startsidan och /lp.
+
+**Taktestpanel** (`TaktestCta`). Bild med diagonal kant och marinblå panel med blå glöd. Aldrig klarblå yta.
 
 **CTA på bild.** Bild i full bredd med marinblå toning, etikett, stor rubrik och en knapp eller ett formulär.
 

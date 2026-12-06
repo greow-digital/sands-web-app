@@ -17,7 +17,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import OmdomenInline from "@/components/OmdomenInline";
 import { takTestimonials } from "@/lib/testimonials";
 import LeadForm from "@/components/LeadForm";
-import ReviewCarousel from "@/components/ReviewCarousel";
 import OmradenInline from "@/components/OmradenInline";
 import { pageMeta } from "@/lib/seo";
 
@@ -395,9 +394,6 @@ export default function TakbesiktningPage() {
             </div>
           </div>
         </section>
-
-        {/* ── REVIEWS ─────────────────────────── */}
-        <ReviewCarousel />
 
         {/* ── FAQ ─────────────────────────────────
             Öppna svar: SEO.md kräver att de syns utan klick. */}

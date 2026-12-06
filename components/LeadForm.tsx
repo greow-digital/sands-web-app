@@ -100,6 +100,11 @@ interface LeadFormProps {
    * eftersom arkets kolumner sätts av Apps Script.
    */
   adress?: boolean;
+  /** Egen rubrik och etikett i huvudet, för sidor som inte handlar om tak. */
+  rubrik?: string;
+  etikett?: string;
+  /** Egen exempeltext i fritextfältet. */
+  meddelandeExempel?: string;
 }
 
 export default function LeadForm({
@@ -121,6 +126,9 @@ export default function LeadForm({
   meddelandeSomLank = false,
   ovanforKnapp,
   adress = false,
+  rubrik = "Få prisförslag på ditt tak",
+  etikett = "Kostnadsfri takkontroll",
+  meddelandeExempel = "Kupor, läckage, eternit eller annat",
 }: LeadFormProps) {
   const {
     register,
@@ -364,7 +372,7 @@ export default function LeadForm({
           ? ""
           : `rounded-panel ${
               mork
-                ? "border border-white/15 bg-white/[0.07] backdrop-blur-md"
+                ? "border border-white/15 bg-navy-deep/55 backdrop-blur-xl"
                 : "bg-white shadow-float border border-cream-strong"
             } ${variant === "hero" ? "p-7 lg:p-9" : "p-6 sm:p-8 lg:p-10"}`
       }
@@ -373,10 +381,10 @@ export default function LeadForm({
         <div className={hideHeader === "mobile" ? "hidden lg:block mb-6" : "mb-6"}>
           <p className={`type-eyebrow flex items-center gap-2.5 mb-3 ${mork ? "text-white/80" : "text-muted"}`}>
             <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
-            Kostnadsfri takkontroll
+            {etikett}
           </p>
           <h2 className={`type-h3 ${mork ? "text-white" : "text-ink"}`}>
-            Få prisförslag på ditt tak
+            {rubrik}
           </h2>
         </div>
       )}
@@ -626,7 +634,7 @@ export default function LeadForm({
             <textarea
               id={fid("message")}
               rows={2}
-              placeholder="Kupor, läckage, eternit eller annat"
+              placeholder={meddelandeExempel}
               className={textCls}
               {...trackField("message", register("message"))}
             />

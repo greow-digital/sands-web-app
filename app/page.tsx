@@ -11,6 +11,8 @@ import LatestProjekt from "@/components/LatestProjekt";
 import TaktestCta from "@/components/TaktestCta";
 import HeroCtaTracker from "@/components/HeroCtaTracker";
 import LeadForm from "@/components/LeadForm";
+import AvslutCta from "@/components/sektioner/AvslutCta";
+import Garantipanel from "@/components/sektioner/Garantipanel";
 import OffertStart from "@/components/OffertStart";
 import Omdomeskort, { Plattformslogga } from "@/components/Omdomeskort";
 import { Bock, Fragor, Stjarnor } from "@/components/Byggblock";
@@ -464,58 +466,8 @@ export default async function Home() {
         </section>
 
         {/* ── GARANTI ─────────────────────────────────
-            Ankaret #monier används av Ads-länktillägget "30 års garanti".
-            Bara Moniers garanti: Sands lämnar ingen egen hantverksgaranti. */}
-        <section id="monier" className="scroll-mt-24 bg-white pt-16 lg:pt-24">
-          <div className="ram">
-            {/* Marinblå panel i stället för ett blått band (dec 2026): texten
-                till vänster, Moniers garantimärke som ett kort ovanpå en
-                närbild av takpannor till höger. */}
-            <div className="fram pa-morkt group relative overflow-hidden rounded-panel bg-navy text-white grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]">
-              <div className="p-7 sm:p-10 lg:p-16">
-                <Etikett ljus>Trygghet</Etikett>
-                <h2 className="type-h2 text-white">Garantier som håller lika länge som taket</h2>
-                <p className="type-body-lg text-white/85 mt-5 max-w-xl">
-                  Monier-certifierad takläggare. Garantibeviset registreras
-                  digitalt och kan alltid tas fram med ditt offertnummer.
-                </p>
-                <p className="mt-8 lg:mt-10 pt-7 lg:pt-8 border-t border-white/15 flex items-end gap-4">
-                  <span className="font-extrabold leading-[0.8] tracking-[-0.05em] text-[72px] lg:text-[104px] text-white">
-                    30<span className="text-sand text-[0.45em] tracking-[-0.02em] ml-1.5">år</span>
-                  </span>
-                  <span className="type-body-sm text-white/75 pb-1">upp till, Monier Tätt tak</span>
-                </p>
-              </div>
-
-              <div className="relative min-h-[260px] lg:min-h-0 flex items-center justify-center overflow-hidden">
-                <Image
-                  src="/images/taktyp-tegeltak.jpg"
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover transition-transform duration-[900ms] ease-sands group-hover:scale-105"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, #0a1b3b 0%, rgba(10,27,59,0.55) 35%, rgba(10,27,59,0.25) 100%)",
-                  }}
-                />
-                {/* Märket är 170 px brett i original, så det visas litet. */}
-                <div className="relative my-8 rounded-card bg-white p-4 shadow-overlay rotate-3 transition-transform duration-500 ease-sands group-hover:rotate-0 group-hover:scale-105">
-                  <Image
-                    src="/images/monier-tatt-tak.jpg"
-                    alt="Monier Tätt tak-garanti"
-                    width={170}
-                    height={252}
-                    className="h-[178px] lg:h-[210px] w-auto"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+            Ankaret #monier används av Ads-länktillägget "30 års garanti". */}
+        <Garantipanel id="monier" />
 
         {/* ── TAKTYPER ─────────────────────────────
             Fyra höga bildpaneler. På desktop vidgas den man pekar på och
@@ -853,48 +805,24 @@ export default async function Home() {
         <TaktestCta />
 
         {/* ── BOTTOM CTA ──────────────────────
-            Sidans sista formulär ovanpå en bild i full bredd. */}
-        <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white luft">
-          <Image
-            src="/images/hero-start-desktop.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
+            Sidans sista formulär ovanpå en bild i full bredd, i glasfält
+            som på resten av sajten. Knappen säger "Få prisförslag",
+            regeln för formulär i CLAUDE.md. */}
+        <AvslutCta
+          rubrik="Boka kostnadsfri takkontroll"
+          ingress="Vi inspekterar taket på plats och lämnar ett komplett fast pris inom 72 timmar. Helt utan förpliktelser."
+        >
+          <LeadForm
+            variant="section"
+            mork
+            formId="home_section"
+            fields="minimal"
+            contact="phone-or-email"
+            showMessage
+            hideHeader
+            notBindingNote
           />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(6,18,42,0.94) 0%, rgba(6,18,42,0.78) 50%, rgba(6,18,42,0.5) 100%)",
-            }}
-          />
-          <div className="relative ram">
-            <div className="grid lg:grid-cols-[1fr_480px] gap-10 lg:gap-20 items-center">
-              <div className="fram">
-                <Etikett ljus>Sista steget</Etikett>
-                <h2 className="type-display text-white">Boka kostnadsfri takkontroll</h2>
-                <p className="type-lead text-white/90 max-w-xl mt-6">
-                  Vi inspekterar taket på plats och lämnar ett komplett fast
-                  pris inom 72 timmar. Helt utan förpliktelser.
-                </p>
-              </div>
-              <div className="fram text-left">
-                {/* Knappen säger "Få prisförslag", regeln för formulär i
-                    CLAUDE.md. Tidigare "Få mitt prisförslag". */}
-                <LeadForm
-                  variant="section"
-                  formId="home_section"
-                  fields="minimal"
-                  contact="phone-or-email"
-                  showMessage
-                  hideHeader
-                  notBindingNote
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+        </AvslutCta>
 
       </main>
       <Footer />

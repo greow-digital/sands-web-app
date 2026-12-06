@@ -174,7 +174,7 @@ export default function PageHero({
             className="absolute inset-0 hidden lg:block"
             style={{
               background:
-                "linear-gradient(90deg, #06122a 0%, #06122a 28%, rgba(6,18,42,0.86) 42%, rgba(6,18,42,0.3) 64%, rgba(6,18,42,0.05) 82%), linear-gradient(180deg, rgba(6,18,42,0.6) 0%, rgba(6,18,42,0) 22%, rgba(6,18,42,0) 72%, rgba(6,18,42,0.7) 100%)",
+                "linear-gradient(90deg, #06122a 0%, #06122a 30%, rgba(6,18,42,0.94) 44%, rgba(6,18,42,0.62) 62%, rgba(6,18,42,0.2) 84%, rgba(6,18,42,0.1) 100%), linear-gradient(180deg, rgba(6,18,42,0.78) 0%, rgba(6,18,42,0) 26%, rgba(6,18,42,0) 70%, rgba(6,18,42,0.7) 100%)",
             }}
           />
         </>

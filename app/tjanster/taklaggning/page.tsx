@@ -834,6 +834,8 @@ export default async function TaklaggningPage() {
           </div>
         </section>
 
+        <SourcesFooter />
+
         {/* ── OMRADEN INLINE ────────────────────── */}
         <OmradenInline heading="Vi lägger om tak i hela Stockholmsregionen" />
 
@@ -853,8 +855,6 @@ export default async function TaklaggningPage() {
             notBindingNote
           />
         </AvslutCta>
-
-        <SourcesFooter />
       </main>
       <Footer />
     </>

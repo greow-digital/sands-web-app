@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Bock, Garantiband, Omdomen, Stjarnor } from "@/components/Byggblock";
+import { Bock, Omdomen, Stjarnor } from "@/components/Byggblock";
+import Garantipanel from "@/components/sektioner/Garantipanel";
 import LpQuiz, { type Arende } from "@/components/LpQuiz";
 import LpStickyCta from "@/components/LpStickyCta";
 import ForeEfter from "@/components/ForeEfter";
@@ -251,7 +252,7 @@ export default async function Landningssida({
         <Omdomen urval={startsidaTestimonials} />
 
         {/* ── GARANTI ─────────────────────────────────── */}
-        <Garantiband />
+        <Garantipanel className="bg-white pb-[72px] lg:pb-32" />
 
         {/* ── SÅ GÅR DET TILL ─────────────────────────── */}
         <section className="luft bg-cream">

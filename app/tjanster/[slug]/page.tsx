@@ -229,6 +229,9 @@ export default async function TjanstPage({
                 fields="minimal"
                 contact="phone-or-email"
                 showMessage
+                rubrik="Få prisförslag"
+                etikett="Kostnadsfritt och inte bindande"
+                meddelandeExempel="Berätta kort om projektet"
               />
             ) : undefined
           }

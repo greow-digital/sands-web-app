@@ -117,42 +117,6 @@ export function Omdomen({
 }
 
 /**
- * Marinblå sektion med garantin som stor siffra. Siffran följer
- * lib/company.ts: "upp till 30 år".
- */
-export function Garantiband({
-  className = "",
-  id,
-}: {
-  className?: string;
-  /** Ankare för länkar hit. */
-  id?: string;
-}) {
-  return (
-    <section id={id} className={`pa-morkt luft bg-navy text-white scroll-mt-24 ${className}`}>
-      <div className="ram grid lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-24 items-end">
-        <div className="fram">
-          <Etikett ljus>Trygghet</Etikett>
-          <h2 className="type-h2 text-white max-w-xl">Garantier som håller lika länge som taket</h2>
-          <p className="type-body-lg text-white/80 mt-5 max-w-md">
-            Monier-certifierad takläggare. Garantibeviset registreras
-            digitalt och kan alltid tas fram med ditt offertnummer.
-          </p>
-        </div>
-        {/* Bara Moniers garanti. Sands lämnar ingen egen hantverksgaranti,
-            så "15 år hantverksgaranti" som stod här är borttaget. */}
-        <div className="fram border-t border-white/15 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-24">
-          <p className="text-[104px] lg:text-[176px] font-extrabold leading-[0.82] tracking-[-0.05em] text-sand whitespace-nowrap">
-            30 år
-          </p>
-          <p className="type-body text-white/75 mt-5">upp till, Monier Tätt tak</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/**
  * Frågor som kort. `oppen` visar alla svar direkt, vilket SEO.md kräver på
  * indexerade sidor. Landningssidorna är noindex och fäller ihop svaren för
  * att hålla sidan kort på mobil.

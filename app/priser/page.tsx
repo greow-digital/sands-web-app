@@ -1,3 +1,4 @@
+import AvslutCta from "@/components/sektioner/AvslutCta";
 import type { Metadata } from "next";
 import HeroBild from "@/components/ui/HeroBild";
 import Link from "next/link";
@@ -484,6 +485,16 @@ export default function PriserPage() {
         />
 
         <SourcesFooter show={["rot", "bygglov"]} />
+
+        {/* ── AVSLUTNING ──────────────────────────
+            Samma avslutning på bild som resten av sajten. Rubrik och
+            ingress är startsidans. */}
+        <AvslutCta
+          etikett="Kostnadsfri takkontroll"
+          rubrik="Redo att få ditt prisförslag?"
+          ingress="Kostnadsfri takkontroll, fast pris efter besiktning. Svar inom 24 timmar."
+          knappHref="#offertflode"
+        />
       </main>
       <Footer />
     </>

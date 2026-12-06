@@ -93,7 +93,7 @@ const knappCls = (aktiv: boolean) =>
   `relative flex items-center justify-center gap-2 rounded-card border px-3 py-4 text-center transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
     aktiv
       ? "border-white bg-white text-navy shadow-float"
-      : "border-white/15 bg-white/10 text-white backdrop-blur-md hover:border-white/40 hover:bg-white/15"
+      : "border-white/25 bg-white/[0.12] text-white hover:border-white/50 hover:bg-white/[0.18]"
   }`;
 
 function Valbock({ aktiv }: { aktiv: boolean }) {
@@ -292,7 +292,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
   */
   return (
     <section ref={sektionRef} id="offertflode" className="pa-morkt scroll-mt-20 lg:scroll-mt-24 text-white">
-      <div className="rounded-panel border border-white/15 bg-white/[0.07] backdrop-blur-md overflow-hidden">
+      <div className="rounded-panel border border-white/15 bg-navy-deep/55 backdrop-blur-xl overflow-hidden">
         {pagaende && (
           <div className="p-5 sm:p-7 lg:p-9">
             {/* Förloppet: klara steg fyllda, pågående tonat. Ingen räknare

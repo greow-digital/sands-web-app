@@ -1,3 +1,4 @@
+import AvslutCta from "@/components/sektioner/AvslutCta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -120,6 +121,16 @@ export default function BloggPage() {
             </div>
           </div>
         </section>
+
+        {/* ── AVSLUTNING ──────────────────────────
+            Samma avslutning på bild som resten av sajten. Rubrik och
+            ingress är startsidans. */}
+        <AvslutCta
+          etikett="Kostnadsfri takkontroll"
+          rubrik="Redo att få ditt prisförslag?"
+          ingress="Kostnadsfri takkontroll, fast pris efter besiktning. Svar inom 24 timmar."
+          knappHref="/offert"
+        />
       </main>
       <Footer />
     </>

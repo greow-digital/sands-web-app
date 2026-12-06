@@ -49,7 +49,7 @@ export default function OmradenInline({
         aria-hidden="true"
       />
       <div className="relative ram">
-        <div className="grid lg:grid-cols-[minmax(0,460px)_1fr] gap-8 lg:gap-20 items-start">
+        <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-8 lg:gap-16 items-start">
           <div className="fram">
             <Etikett ljus>Stockholms län</Etikett>
             <h2 className="type-h2 text-white">{heading}</h2>
