@@ -128,7 +128,7 @@ export default function BloggPage() {
         <AvslutCta
           etikett="Kostnadsfri takkontroll"
           rubrik="Redo att få ditt prisförslag?"
-          ingress="Kostnadsfri takkontroll, fast pris efter besiktning. Svar inom 24 timmar."
+          ingress="Kostnadsfri takkontroll, fast pris efter besiktning. Svar inom 72 timmar."
           knappHref="/offert"
         />
       </main>

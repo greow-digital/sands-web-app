@@ -145,7 +145,7 @@ export default function OffertStart({
         >
           Få kostnadsfri offert
         </ButtonLink>
-        <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 24 h</p>
+        <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 72 h</p>
       </div>
     </div>
   );

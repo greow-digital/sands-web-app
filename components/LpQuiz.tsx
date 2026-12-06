@@ -504,7 +504,7 @@ export default function LpQuiz({
             <Button type="button" size="lg" pil onClick={fortsattMedMarkerat} className="w-full sm:w-auto">
               Få kostnadsfri offert
             </Button>
-            <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 24 h</p>
+            <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 72 h</p>
           </div>
         </>
       )}
@@ -793,7 +793,7 @@ export default function LpQuiz({
             }
           />
           <p className={tat ? "text-xs text-white/60 text-center mt-3" : mork ? "type-caption text-white/60 mt-4" : "text-xs text-muted text-center mt-3"}>
-            Kostnadsfritt · Utan förpliktelser · Svar inom 24 timmar
+            Kostnadsfritt · Utan förpliktelser · Svar inom 72 timmar
           </p>
 
           {/* Listan beskriver offerten efter takkontrollen, så den visas

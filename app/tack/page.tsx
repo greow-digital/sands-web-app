@@ -12,7 +12,7 @@ import Stegkort from "@/components/sektioner/Stegkort";
 export const metadata: Metadata = {
   alternates: { canonical: "/tack" },
   title: "Tack för din förfrågan | Sands",
-  description: "Vi har tagit emot din förfrågan och återkommer inom 24h.",
+  description: "Vi har tagit emot din förfrågan och återkommer inom 72h.",
   robots: "noindex",
 };
 
@@ -109,7 +109,7 @@ export default function TackPage() {
               steg={[
                 {
                   rubrik: "Vi ringer dig",
-                  text: "Inom 24 timmar kontaktar vi dig för att boka ett kostnadsfritt hembesök på en tid som passar dig.",
+                  text: "Inom 72 timmar kontaktar vi dig för att boka ett kostnadsfritt hembesök på en tid som passar dig.",
                 },
                 {
                   rubrik: "Hembesök & offert",
