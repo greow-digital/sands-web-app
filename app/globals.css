@@ -467,13 +467,12 @@ h1, h2, h3, h4, h5, h6 {
   filter: invert(1) hue-rotate(200deg) saturate(0.5) brightness(0.8) contrast(0.9);
 }
 
-/* ── Glöd och glas (förslag dec 2026) ─────────────────────
+/* ── Glöd och glas (dec 2026, godkänt av Erik 6 dec) ──────
    Huvudknappen får en svag toning från ljusare Sands-blått till djupare,
    en ljus kant överst och en blå glöd under, så att den ser tänd ut.
-   Glasknappar och glasrutor får samma ljuskant. Gäller bara sidor vars
-   main har data-glod (startsidan) tills Erik godkänt uttrycket. Menyn och
-   mobilens fasta rad ligger utanför main, därav :has. */
-html:has(main[data-glod]) .knapp-primar {
+   Glasknappar och glasrutor får samma ljuskant. Klasserna är märken som
+   sätts av Button, LeadForm och de valbara glasrutorna. */
+.knapp-primar {
   background-image: linear-gradient(
     165deg,
     color-mix(in oklab, var(--color-action) 80%, white) 0%,
@@ -487,7 +486,7 @@ html:has(main[data-glod]) .knapp-primar {
     0 14px 32px -10px rgba(29, 95, 217, 0.8),
     0 0 30px -6px rgba(122, 169, 255, 0.5);
 }
-html:has(main[data-glod]) .knapp-primar:hover {
+.knapp-primar:hover {
   filter: brightness(1.07);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
@@ -497,11 +496,11 @@ html:has(main[data-glod]) .knapp-primar:hover {
     0 0 44px -4px rgba(122, 169, 255, 0.7);
 }
 /* Den lilla knappen i mobilmenyn har toningen men ingen glöd. */
-html:has(main[data-glod]) .knapp-primar.shadow-none {
+.knapp-primar.shadow-none {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
-html:has(main[data-glod]) .knapp-glas,
-html:has(main[data-glod]) .glasruta {
+.knapp-glas,
+.glasruta {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.12) 0%,

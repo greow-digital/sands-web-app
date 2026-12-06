@@ -204,7 +204,7 @@ export default async function Home() {
         Rytmen bärs av tre ytor (vit, krämvit, marinblå) och av bilderna.
         Innehållet är detsamma som tidigare.
       */}
-      <main className="bg-white" data-glod>
+      <main className="bg-white">
         {/* ── HERO ─────────────────────────────────── */}
         <section className="pa-morkt relative overflow-hidden bg-navy-deep lg:min-h-[min(100svh,920px)] flex items-center">
           {/*

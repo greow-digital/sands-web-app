@@ -76,11 +76,11 @@ Rubriker har tät spärrning (-0,03 till -0,04em) och balanserad radbrytning. Et
 
 ## Komponenter
 
-**Knapp** (`components/ui/Button.tsx`: `ButtonLink`, `Button`). Pill. Varianter `primary` (blå), `secondary`, `inverse` (vit på mörkt), `outline-inverse`. Storlekar `lg` 56 px, `md` 48 px, `sm` 40 px. Pilen sitter i en rund bricka och glider igenom vid hover. `ArrowLink` är textlänk med pil för vägar som inte är sidans huvudhandling.
+**Knapp** (`components/ui/Button.tsx`: `ButtonLink`, `Button`). Pill. Varianter `primary` (blå), `secondary`, `inverse` (vit på mörkt), `outline-inverse` och `glas` (sekundär handling bredvid en primär på mörk yta eller bild). Huvudknappen glöder: svag toning från ljusare till djupare Sands-blått, ljus överkant och blå glöd under (märket `knapp-primar` i `app/globals.css`, godkänt av Erik 6 dec 2026). En handbyggd blå knapp ska ha `knapp-primar`. Storlekar `lg` 56 px, `md` 48 px, `sm` 40 px. Pilen sitter i en rund bricka och glider igenom vid hover. `ArrowLink` är textlänk med pil för vägar som inte är sidans huvudhandling.
 
 **Etikett över rubrik.** Sandfärgad punkt (i sektioner) eller sandfärgad linje (i hero) följd av `type-eyebrow`. `SectionHeader` samlar etikett, H2 och ingress.
 
-**Glasruta** (val, fakta, fält på mörk yta). `rounded-card border border-white/15 bg-white/10 backdrop-blur-md`, vit text. Hover: ljusare kant och bakgrund. Vald: helt vit med `navy` text, `shadow-float` och blå rund bock. Ett alternativ är alltid förvalt där det finns en knapp att gå vidare med.
+**Glasruta** (val, fakta, fält på mörk yta). `rounded-card border border-white/15 bg-white/10 backdrop-blur-md`, vit text. Hover: ljusare kant och bakgrund. Valbara rutor och nyckeltal har märket `glasruta`, som ger en ljus överkant och en svag toning uppifrån. Vald: helt vit med `navy` text, `shadow-float` och blå rund bock. Ett alternativ är alltid förvalt där det finns en knapp att gå vidare med.
 
 **Glasfält** (formulär på mörk yta, `LeadForm mork`). Rutan runt fälten är mörkt glas (`bg-navy-deep/55`, kraftig oskärpa) så att den håller över ljusa bilder. 56 px högt, `rounded-option`, `border-white/20 bg-white/10`, vit text, vit kant vid fokus. Etikett i vitt ovanför.
 

@@ -12,8 +12,7 @@ import { ArrowRight } from "lucide-react";
   - glas: sekundär handling bredvid en primär på mörk yta eller bild.
 
   knapp-primar och knapp-glas är märken som app/globals.css hänger
-  toningen, glöden och glasets ljuskant på (förslag dec 2026, gäller än
-  så länge bara där sidan har data-glod).
+  toningen, glöden och glasets ljuskant på (dec 2026).
 
   Texten sätts av sidan och följer CTA-reglerna i CLAUDE.md.
 */

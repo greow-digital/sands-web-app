@@ -93,7 +93,7 @@ const knappCls = (aktiv: boolean) =>
   `relative flex items-center justify-center gap-2 rounded-card border px-3 py-4 text-center transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
     aktiv
       ? "border-white bg-white text-navy shadow-float"
-      : "border-white/25 bg-white/[0.12] text-white hover:border-white/50 hover:bg-white/[0.18]"
+      : "glasruta border-white/25 bg-white/[0.12] text-white hover:border-white/50 hover:bg-white/[0.18]"
   }`;
 
 function Valbock({ aktiv }: { aktiv: boolean }) {
