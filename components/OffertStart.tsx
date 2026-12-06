@@ -105,8 +105,8 @@ export default function OffertStart({
                 aktiv
                   ? "border-white bg-white text-navy shadow-float"
                   : stor
-                    ? "border-white/20 bg-white/[0.13] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.18]"
-                    : "border-white/12 bg-white/[0.06] text-white/90 backdrop-blur-md hover:border-white/35 hover:bg-white/[0.12]"
+                    ? "glasruta border-white/20 bg-white/[0.13] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.18]"
+                    : "glasruta border-white/12 bg-white/[0.06] text-white/90 backdrop-blur-md hover:border-white/35 hover:bg-white/[0.12]"
               }`}
             >
               {/* Bocken visar vilket val som gäller, även utan färg. */}

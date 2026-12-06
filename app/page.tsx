@@ -204,7 +204,7 @@ export default async function Home() {
         Rytmen bärs av tre ytor (vit, krämvit, marinblå) och av bilderna.
         Innehållet är detsamma som tidigare.
       */}
-      <main className="bg-white">
+      <main className="bg-white" data-glod>
         {/* ── HERO ─────────────────────────────────── */}
         <section className="pa-morkt relative overflow-hidden bg-navy-deep lg:min-h-[min(100svh,920px)] flex items-center">
           {/*
@@ -422,13 +422,13 @@ export default async function Home() {
                 </ul>
                 <p className="type-body-sm text-white/75 mt-5 max-w-xl">{RIKTPRIS_NOT}</p>
 
-                <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-7 gap-y-2">
+                <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
                   <ButtonLink href="/offert" size="lg">
                     Boka kostnadsfri takkontroll
                   </ButtonLink>
-                  <ArrowLink href="/priser#offertflode" ljus>
+                  <ButtonLink href="/priser#offertflode" size="lg" variant="glas">
                     Räkna på ditt eget tak
-                  </ArrowLink>
+                  </ButtonLink>
                 </div>
               </div>
 
@@ -614,7 +614,7 @@ export default async function Home() {
                 Svar inom 72 timmar.
               </p>
               <div className="mt-9">
-                <ButtonLink href="/offert" size="lg" variant="inverse">
+                <ButtonLink href="/offert" size="lg">
                   Boka kostnadsfri takkontroll
                 </ButtonLink>
               </div>
