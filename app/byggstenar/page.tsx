@@ -72,7 +72,7 @@ function Namn({ namn, om }: { namn: string; om: ReactNode }) {
 const STEG = [
   {
     rubrik: "Vi hör av oss",
-    text: "Vi ringer eller mailar dig inom 24 timmar för att boka tid för takkontroll.",
+    text: "Vi ringer eller mailar dig inom 72 timmar för att boka tid för takkontroll.",
   },
   {
     rubrik: "Kostnadsfri takkontroll",

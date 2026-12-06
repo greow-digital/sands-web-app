@@ -56,7 +56,7 @@ const SA_FUNGERAR = [
   },
   {
     rubrik: "Boka takkontroll",
-    text: "Vill du ha säkert besked bokar du en kostnadsfri takkontroll på plats. Vi hör av oss inom 24 timmar.",
+    text: "Vill du ha säkert besked bokar du en kostnadsfri takkontroll på plats. Vi hör av oss inom 72 timmar.",
   },
 ];
 
@@ -201,7 +201,7 @@ export default function TaktestPage() {
         <AvslutCta
           etikett="Kostnadsfri takkontroll"
           rubrik="Redo att få ditt prisförslag?"
-          ingress="Kostnadsfri takkontroll, fast pris efter besiktning. Svar inom 24 timmar."
+          ingress="Kostnadsfri takkontroll, fast pris efter besiktning. Svar inom 72 timmar."
           knappHref="#offertflode"
         />
       </main>

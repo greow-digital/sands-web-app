@@ -56,7 +56,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Hur snabbt kan ni göra en takkontroll i Norrtälje?",
-    a: "Hör av dig så återkommer vi inom 24 timmar och bokar in en kostnadsfri takkontroll. Efter kontrollen får du ett fast prisförslag inom 72 timmar.",
+    a: "Hör av dig så återkommer vi inom 72 timmar och bokar in en kostnadsfri takkontroll. Efter kontrollen får du ett fast prisförslag inom 72 timmar.",
   },
   {
     q: "Vilka garantier lämnar ni?",
@@ -537,7 +537,7 @@ export default async function NorrtaljePage() {
           ingress={
             <>
               Vi inspekterar ditt tak kostnadsfritt och ger dig ett fast pris
-              utan förbindelser. Svar inom 24 h, fast prisförslag inom 72 h efter kontrollen.
+              utan förbindelser. Svar inom 72 h, fast prisförslag inom 72 h efter kontrollen.
               <a
                 href="tel:08283888"
                 className="block mt-5 type-body font-bold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"

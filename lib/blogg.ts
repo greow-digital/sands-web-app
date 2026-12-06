@@ -135,7 +135,7 @@ Vid en <a href="/tjanster/takbesiktning" class="text-link font-semibold">kostnad
      snittposition 37, noll klick och ingen sida om ämnet. Riktar sig mot
      "vad gör jag nu"-sökningarna (takläckage, taket läcker, läcka i taket).
      "takreparation stockholm" lämnas åt en eventuell tjänstesida.
-     Beskriver bara det Sands erbjuder: svar inom 24 timmar, kostnadsfri
+     Beskriver bara det Sands erbjuder: svar inom 72 timmar, kostnadsfri
      takkontroll och fast pris på åtgärden. Ingen utlovad inställelsetid,
      inget lagningspris och ingen akut tätning, enligt besked 9 okt 2026.
      Orden innertak, gipstak och vävspänt undviks medvetet, eftersom "tak"
@@ -184,7 +184,7 @@ Ett läckande tak är akut, men inte för att taket försämras snabbt. Det är 
 - **Gå inte upp på taket själv.** Ett blött tak är halt, och arbete på taket kräver fallskydd.
 - **Kontakta ditt försäkringsbolag tidigt,** innan något åtgärdas, så att du vet vad de vill ha dokumenterat.
 
-[[takkontroll|Läcker taket redan nu?|Vi svarar inom 24 timmar och bokar en kostnadsfri takkontroll. Vid besöket hittar vi orsaken till läckaget, och du får fast pris på det som löser problemet.]]
+[[takkontroll|Läcker taket redan nu?|Vi svarar inom 72 timmar och bokar en kostnadsfri takkontroll. Vid besöket hittar vi orsaken till läckaget, och du får fast pris på det som löser problemet.]]
 
 ## Titta på vinden om du kan
 
@@ -225,7 +225,7 @@ Blir det ett takbyte kostar det från ${kr(MATERIAL.betong.prisM2)} kr/m² efter
 
 ## Så går det till när du hör av dig
 
-Vi svarar inom 24 timmar och bokar in en <a href="/tjanster/takbesiktning" class="text-link font-semibold">kostnadsfri takkontroll</a>. Vid besöket hittar vi orsaken till läckaget och bedömer skicket på resten av taket.
+Vi svarar inom 72 timmar och bokar in en <a href="/tjanster/takbesiktning" class="text-link font-semibold">kostnadsfri takkontroll</a>. Vid besöket hittar vi orsaken till läckaget och bedömer skicket på resten av taket.
 
 Du får sedan ett fast pris på den åtgärd som faktiskt löser problemet, oavsett om det är en riktad reparation, en <a href="/tjanster/taklaggning" class="text-link font-semibold">omläggning eller ett nytt tak</a>. Själva åtgärden är ett separat uppdrag, och du bestämmer själv om du vill gå vidare.`,
   },
