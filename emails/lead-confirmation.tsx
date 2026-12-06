@@ -40,23 +40,30 @@ export interface LeadConfirmationProps {
 const brand = {
   namn: "Sands Entreprenad",
   siteUrl: "https://www.sandsab.se",
-  /** Måste vara en publik absolut URL. SVG renderas inte i Outlook/Gmail. */
-  logoUrl: "https://www.sandsab.se/images/logo-sands.jpg",
-  primary: "#2B74FC",
-  dark: "#060607",
-  body: "#4B5563",
-  muted: "#6B7280",
-  line: "#E5E7EB",
-  surface: "#F5F7FA",
-  page: "#EEF1F6",
+  /**
+   * Måste vara en publik absolut URL. SVG renderas inte i Outlook/Gmail,
+   * så den vita loggan finns som PNG (360×47, visas i halv storlek).
+   */
+  logoUrl: "https://www.sandsab.se/images/logo-sandsentreprenad-vit.png",
+  // Kopior av tokens i globals.css (navy-deep, navy, cream, sand, action).
+  navyDeep: "#06122a",
+  navy: "#0a1b3b",
+  cream: "#faf7f1",
+  creamStrong: "#f0eadf",
+  sand: "#8a6227",
+  sandLjus: "#e0bf85",
+  action: "#1d5fd9",
+  ink: "#060607",
+  body: "#333a45",
+  muted: "#667085",
 };
 
 const font =
-  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
+  "Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 
 const s = {
   body: {
-    backgroundColor: brand.page,
+    backgroundColor: brand.cream,
     margin: 0,
     padding: "24px 12px",
     fontFamily: font,
@@ -65,28 +72,44 @@ const s = {
     backgroundColor: "#FFFFFF",
     maxWidth: "600px",
     margin: "0 auto",
-    borderRadius: "12px",
+    borderRadius: "20px",
     overflow: "hidden" as const,
+    border: `1px solid ${brand.creamStrong}`,
   },
-  header: {
-    padding: "24px 32px",
-    borderBottom: `1px solid ${brand.line}`,
+  // Mörkt huvud som sajtens hero: vit logga, sandfärgad etikettlinje och
+  // rubrik med ett ord i sand. bgcolor sätts också som attribut, för
+  // Outlook.
+  hero: { backgroundColor: brand.navyDeep, padding: "28px 36px 40px" },
+  linje: {
+    width: "32px",
+    height: "2px",
+    lineHeight: "2px",
+    fontSize: "1px",
+    backgroundColor: brand.sandLjus,
+    margin: "36px 0 18px",
   },
-  content: { padding: "32px 32px 34px" },
   h1: {
-    color: brand.dark,
-    fontSize: "26px",
-    lineHeight: "34px",
+    color: "#FFFFFF",
+    fontSize: "34px",
+    lineHeight: "38px",
     fontWeight: 800,
     margin: "0 0 16px",
-    letterSpacing: "-0.4px",
+    letterSpacing: "-1px",
   },
+  intro: {
+    color: "#d5dae3",
+    fontSize: "16px",
+    lineHeight: "26px",
+    margin: 0,
+  },
+  content: { padding: "36px 36px 36px" },
   h2: {
-    color: brand.dark,
-    fontSize: "15px",
-    lineHeight: "22px",
-    fontWeight: 700,
-    margin: "0 0 16px",
+    color: brand.ink,
+    fontSize: "20px",
+    lineHeight: "26px",
+    fontWeight: 800,
+    letterSpacing: "-0.4px",
+    margin: "0 0 20px",
   },
   p: {
     color: brand.body,
@@ -94,45 +117,21 @@ const s = {
     lineHeight: "26px",
     margin: "0 0 20px",
   },
-  summary: {
-    backgroundColor: brand.surface,
-    borderRadius: "10px",
-    padding: "20px 24px 8px",
-    margin: "0 0 28px",
-  },
-  label: {
-    color: brand.muted,
-    fontSize: "11px",
-    lineHeight: "16px",
-    textTransform: "uppercase" as const,
-    letterSpacing: "0.7px",
-    fontWeight: 700,
-    margin: "0 0 2px",
-  },
-  value: {
-    color: brand.dark,
-    fontSize: "15px",
-    lineHeight: "22px",
-    margin: "0 0 14px",
-  },
+  steg: { borderTop: `1px solid ${brand.creamStrong}` },
   stepNum: {
-    color: "#FFFFFF",
-    backgroundColor: brand.primary,
-    borderRadius: "50%",
-    width: "28px",
-    height: "28px",
-    fontSize: "14px",
-    lineHeight: "28px",
-    fontWeight: 700,
-    textAlign: "center" as const,
-    margin: 0,
+    color: brand.sand,
+    fontSize: "26px",
+    lineHeight: "30px",
+    fontWeight: 800,
+    letterSpacing: "-1px",
+    margin: "18px 0 0",
   },
   stepTitle: {
-    color: brand.dark,
-    fontSize: "15px",
+    color: brand.ink,
+    fontSize: "16px",
     lineHeight: "22px",
     fontWeight: 700,
-    margin: "3px 0 2px",
+    margin: "22px 0 4px",
   },
   stepText: {
     color: brand.body,
@@ -141,51 +140,42 @@ const s = {
     margin: "0 0 20px",
   },
   callout: {
-    backgroundColor: brand.surface,
-    borderLeft: `3px solid ${brand.primary}`,
-    borderRadius: "0 8px 8px 0",
-    padding: "16px 20px",
-    margin: "8px 0 28px",
+    backgroundColor: brand.navy,
+    borderRadius: "16px",
+    padding: "24px 26px 26px",
+    margin: "12px 0 30px",
   },
-  trust: {
-    color: brand.body,
+  calloutTitle: {
+    color: "#FFFFFF",
+    fontSize: "17px",
+    lineHeight: "24px",
+    fontWeight: 700,
+    margin: "0 0 6px",
+  },
+  calloutText: {
+    color: "#d5dae3",
     fontSize: "14px",
     lineHeight: "22px",
-    margin: "0 0 8px",
+    margin: "0 0 10px",
   },
-  footer: { padding: "24px 32px 32px", backgroundColor: brand.surface },
+  calloutLink: { color: "#FFFFFF", fontWeight: 700, textDecoration: "underline" },
+  footer: {
+    padding: "24px 36px 30px",
+    backgroundColor: brand.cream,
+    borderTop: `1px solid ${brand.creamStrong}`,
+  },
   small: {
     color: brand.muted,
     fontSize: "12px",
     lineHeight: "19px",
     margin: "0 0 3px",
   },
-  link: { color: brand.primary, textDecoration: "underline" },
-  hej: {
-    color: brand.dark,
-    fontSize: "17px",
-    lineHeight: "26px",
-    fontWeight: 700,
-    margin: "0 0 10px",
-  },
-  // Outlook på Windows ignorerar border-radius och visar bilden fyrkantig.
-  // Det är acceptabelt, ett porträtt fungerar i båda formerna.
-  foto: {
-    borderRadius: "50%",
-    display: "block",
-    border: 0,
-  },
+  link: { color: brand.action, textDecoration: "underline" },
   signatur: {
     color: brand.body,
     fontSize: "14px",
     lineHeight: "22px",
     margin: "0 0 2px",
-  },
-  granskning: {
-    color: brand.muted,
-    fontSize: "13px",
-    lineHeight: "21px",
-    margin: "14px 0 0",
   },
 };
 
@@ -225,26 +215,28 @@ export default function LeadConfirmation(_props: LeadConfirmationProps) {
       </Preview>
       <Body style={s.body}>
         <Container style={s.container}>
-          <Section style={s.header}>
+          <Section style={s.hero} bgcolor={brand.navyDeep}>
             <Img
               src={brand.logoUrl}
-              width={148}
-              height={71}
+              width={180}
+              height={24}
               alt={brand.namn}
               style={{ display: "block", border: 0 }}
             />
+            <div style={s.linje}>&nbsp;</div>
+            <Heading style={s.h1}>
+              Tack för din <span style={{ color: brand.sandLjus }}>förfrågan!</span>
+            </Heading>
+            <Text style={s.intro}>{INTRO}</Text>
           </Section>
 
           <Section style={s.content}>
-            <Heading style={s.h1}>Tack för din förfrågan!</Heading>
-            <Text style={s.p}>{INTRO}</Text>
-
             <Text style={s.h2}>Så här går processen till</Text>
 
             {STEG.map((steg, i) => (
-              <Row key={steg.titel}>
-                <Column width={44} valign="top">
-                  <Text style={s.stepNum}>{i + 1}</Text>
+              <Row key={steg.titel} style={s.steg}>
+                <Column width={56} valign="top">
+                  <Text style={s.stepNum}>{String(i + 1).padStart(2, "0")}</Text>
                 </Column>
                 <Column valign="top">
                   <Text style={s.stepTitle}>{steg.titel}</Text>
@@ -253,19 +245,15 @@ export default function LeadConfirmation(_props: LeadConfirmationProps) {
               </Row>
             ))}
 
-            <Section style={s.callout}>
-              <Text
-                style={{ ...s.stepTitle, margin: "0 0 4px", fontSize: "15px" }}
-              >
-                Har du inte hört från oss?
-              </Text>
-              <Text style={{ ...s.stepText, margin: "0 0 10px" }}>
+            <Section style={s.callout} bgcolor={brand.navy}>
+              <Text style={s.calloutTitle}>Har du inte hört från oss?</Text>
+              <Text style={s.calloutText}>
                 Vi försöker alltid nå dig via telefon i första hand och följer
                 upp med sms eller mejl om vi inte får svar.
               </Text>
-              <Text style={{ ...s.stepText, margin: 0 }}>
+              <Text style={{ ...s.calloutText, margin: 0 }}>
                 Du är även välkommen att kontakta oss direkt på{" "}
-                <Link href={telefon.href} style={s.link}>
+                <Link href={telefon.href} style={s.calloutLink}>
                   {telefon.display}
                 </Link>{" "}
                 om du har frågor eller önskar komma i kontakt med oss.
@@ -279,9 +267,7 @@ export default function LeadConfirmation(_props: LeadConfirmationProps) {
             <Text style={{ ...s.signatur, margin: "0 0 10px" }}>
               Med vänliga hälsningar,
             </Text>
-            <Text
-              style={{ ...s.signatur, color: brand.dark, fontWeight: 700 }}
-            >
+            <Text style={{ ...s.signatur, color: brand.ink, fontWeight: 700 }}>
               {company.namn}
             </Text>
             <Text style={s.signatur}>
@@ -293,7 +279,7 @@ export default function LeadConfirmation(_props: LeadConfirmationProps) {
           </Section>
 
           <Section style={s.footer}>
-            <Text style={{ ...s.small, color: brand.dark, fontWeight: 700, fontSize: "13px" }}>
+            <Text style={{ ...s.small, color: brand.ink, fontWeight: 700, fontSize: "13px" }}>
               {company.namn}
             </Text>
             <Text style={s.small}>
