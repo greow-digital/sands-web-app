@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      NEXT_PUBLIC_SANITY_PROJECT_ID: 3do82whm
+      NEXT_PUBLIC_SANITY_PROJECT_ID: w7g9aeqj
       NEXT_PUBLIC_SANITY_DATASET: production
       NEXT_TELEMETRY_DISABLED: 1
     steps:
