@@ -456,3 +456,13 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 0 0 1000px #1b2a4a inset;
   transition: background-color 9999s ease-out;
 }
+
+/* Kartan på /projekt: ljusa kartplattor som vänds till mörka, så att kartan
+   hör hemma i den marinblå heron utan plattor som kräver API-nyckel.
+   Prickar och reglage ligger i andra lager och påverkas inte. */
+.karta-mork.leaflet-container {
+  background: var(--color-navy-deep);
+}
+.karta-mork .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(190deg) saturate(1.6) brightness(0.92) contrast(0.88);
+}

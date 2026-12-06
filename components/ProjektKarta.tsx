@@ -143,8 +143,10 @@ export default function ProjektKarta({ pins, densityCells }: ProjektKartaProps) 
     });
     mapRef.current = map;
 
+    // Ljusa plattor (de mörka kräver API-nyckel hos CARTO). Kartan görs
+    // mörk med ett filter på plattorna, se .karta-mork i globals.css.
     L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+      "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
       {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
@@ -215,7 +217,7 @@ export default function ProjektKarta({ pins, densityCells }: ProjektKartaProps) 
   return (
     <div
       ref={containerRef}
-      className="w-full h-[380px] md:h-[520px] bg-navy-deep"
+      className="karta-mork w-full h-[380px] md:h-[520px]"
       aria-label="Karta över utförda projekt i Stockholmsområdet"
     />
   );
