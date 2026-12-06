@@ -19,6 +19,8 @@ Alla 25 sidtyper granskade i 375 och 1440 px mot startsidan och /offert. Rättat
 
 Nya textrader: etiketten "Taktest", och på de fyra sidorna utan tak "Få prisförslag", "Kostnadsfritt och inte bindande" och "Berätta kort om projektet". Avslutningen på /priser, /taktest och /blogg återanvänder startsidans rader. Struket: "Upp till 30 års garanti, Monier Tätt tak" i heron på de fyra sidorna utan tak, och den dubbla omdömesraden på takbesiktning.
 
+Efter Eriks besked 6 dec: raden "X läggs oftast i samband med ett takbyte" är struken på fasad, badrum, kök och totalentreprenad (står kvar på taksidorna), kartan på /projekt har mörka plattor, och kontaktsidan visar kartan en gång (i sidfoten). De mörka plattorna gick inte att se i molnet och ska ses i förhandsvisningen.
+
 ## Kontrollerat
 
 - Typkontroll, lint på ändrade filer och `regelkoll` utan avvikelser.
@@ -45,9 +47,6 @@ Nya textrader: etiketten "Taktest", och på de fyra sidorna utan tak "Få prisf�
 ## Öppna beslut
 
 - **Bilder.** De serveras ooptimerade på grund av Vercels kvot. En bildtjänst med flera storlekar är den största prestandavinsten som återstår. Kan göras efter släpp.
-- **Kartan på /projekt** har ljusa plattor i en mörk hero. Mörka plattor finns hos samma leverantör men gick inte att granska i molnet.
-- **Mallraden "X läggs oftast i samband med ett takbyte"** står även på badrum, kök och fasad, där den inte stämmer. Den fanns redan på `main` och är en intern länk till takläggningssidan. Bör skrivas om för de sidorna.
-- **Kontaktsidan** visar kartan två gånger (sidan och sidfoten).
 - **Loggor.** Rena logotyper från BraByggare och Offerta saknas, och Moniers märke är litet.
 - **`docs/apps-script.gs`** har långa streck i mejlsträngar och ändras bara tillsammans med skriptet hos Google.
 - **Designsystem-artefakten** visar gamla stilen. Sanningen står i `designsystem.md` och på `/byggstenar`.

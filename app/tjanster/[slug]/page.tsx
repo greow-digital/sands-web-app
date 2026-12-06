@@ -269,8 +269,10 @@ export default async function TjanstPage({
               intern signal dit. /tjanster/taklaggning ligger på
               position 18 för "takbyte" och 19 för "takomläggning"
               med 400 visningar i veckan och noll klick, alltså strax
-              utanför sida ett på sina två största sökord. */}
-          {t.slug !== "taklaggning" && (
+              utanför sida ett på sina två största sökord. Raden gäller inte
+              fasad, badrum, kök och totalentreprenad, som inte läggs i
+              samband med ett takbyte. */}
+          {t.slug !== "taklaggning" && !inteTak && (
             <p className="type-body text-body border-l-[3px] border-sand pl-5 mt-9">
               {t.title} läggs oftast i samband med ett{" "}
               <Link

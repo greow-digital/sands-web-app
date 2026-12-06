@@ -144,7 +144,7 @@ export default function ProjektKarta({ pins, densityCells }: ProjektKartaProps) 
     mapRef.current = map;
 
     L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
       {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
@@ -215,7 +215,7 @@ export default function ProjektKarta({ pins, densityCells }: ProjektKartaProps) 
   return (
     <div
       ref={containerRef}
-      className="w-full h-[380px] md:h-[520px]"
+      className="w-full h-[380px] md:h-[520px] bg-navy-deep"
       aria-label="Karta över utförda projekt i Stockholmsområdet"
     />
   );

@@ -237,23 +237,8 @@ export default function KontaktPage() {
             </dl>
           }
         />
-
-        {/* Karta */}
-        <section className="py-[72px] lg:py-24 bg-cream">
-          <div className="ram">
-            <div className="fram rounded-panel overflow-hidden h-72 lg:h-[460px] border border-cream-strong bg-white">
-              <iframe
-                title="Karta till Sands Entreprenad, Spjutvägen 5A, Järfälla"
-                src="https://maps.google.com/maps?q=Spjutv%C3%A4gen%205A%2C%20175%2061%20J%C3%A4rf%C3%A4lla&z=14&output=embed"
-                width="100%"
-                height="100%"
-                loading="lazy"
-                style={{ border: 0 }}
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          </div>
-        </section>
+        {/* Kartan ligger i sidfoten (Hitta till oss), så den visas inte en
+            gång till här. */}
       </main>
       <Footer />
     </>
