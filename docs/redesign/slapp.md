@@ -21,6 +21,10 @@ Nya textrader: etiketten "Taktest", och på de fyra sidorna utan tak "Få prisf�
 
 Efter Eriks besked 6 dec: raden "X läggs oftast i samband med ett takbyte" är struken på fasad, badrum, kök och totalentreprenad (står kvar på taksidorna), kartan på /projekt har mörka plattor, och kontaktsidan visar kartan en gång (i sidfoten). De mörka plattorna gick inte att se i molnet och ska ses i förhandsvisningen.
 
+Samma dag: tacksidan och bekräftelsemejlet fick det nya uttrycket. På `/tack` är bara utseendet ändrat: konverteringsskriptet och metadata är identiska tecken för tecken med `main`, och texten är densamma. Mejlets text (Samuels, 30 okt) är oförändrad, bortsett från att stegen numreras 01, 02, 03. Mejlet använder en vit logga som PNG (`public/images/logo-sandsentreprenad-vit.png`), som måste ligga i produktion innan mejlet skickas med den, vilket den gör när allt släpps samtidigt.
+
+`regelkoll` kräver "[tack-godkänt]" i ett commit-meddelande för ändringen i `/tack`. Det läggs till först när Erik uttryckligen godkänt den.
+
 ## Kontrollerat
 
 - Typkontroll, lint på ändrade filer och `regelkoll` utan avvikelser.
@@ -39,7 +43,7 @@ Efter Eriks besked 6 dec: raden "X läggs oftast i samband med ett takbyte" är 
 
 ## Efter släpp
 
-1. Skicka en riktig testlead från startsidan och från /lp och se att den når arket, mejlen och att `/tack` räknar konverteringen en gång.
+1. Skicka en riktig testlead från startsidan och från /lp och se att den når arket, att bekräftelsemejlet kommer i nya utseendet med loggan synlig, och att `/tack` räknar konverteringen en gång.
 2. Kontrollera i GA4 att `generate_lead`, `form_start` och `hero_cta_click` kommer in med rätt källa.
 3. Skicka in sitemap i Search Console och inspektera startsidan och /priser.
 4. Följ andelen som går från startsidans hero till /offert och skickar, i fyra veckor (beslut 4: under 3,4 % läggs flödet tillbaka i heron).
