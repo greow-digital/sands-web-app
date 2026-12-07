@@ -74,7 +74,7 @@ export default function TaktestPage() {
       <main className="bg-white">
         {/* Taktestet är samma flöde som priskalkylatorn på /priser sedan
             19 okt 2026, med en annan ingång. Båda slutar i pris, skick och
-            en gratis offert. Omgjord dec 2026 (fas B): rubriken till
+            valet mellan kostnadsfri takkontroll och prisförslag. Omgjord dec 2026 (fas B): rubriken till
             vänster och flödet som glasruta till höger på marinblått. */}
         <section className="pa-morkt relative overflow-hidden bg-navy-deep text-white">
           <div className="absolute inset-0 lg:left-auto lg:w-[70%]">
@@ -105,8 +105,8 @@ export default function TaktestPage() {
                 </h1>
                 <p className="type-body lg:type-lead text-white/85 max-w-[540px] mt-3 lg:mt-6">
                   Gör taktestet på en minut. Du får en bedömning av takets skick
-                  och ett riktpris, och kan sedan begära en gratis offert utan
-                  förpliktelser.
+                  och ett riktpris, och kan sedan boka en kostnadsfri takkontroll
+                  utan förpliktelser.
                 </p>
                 <div className="hidden lg:flex mt-8 flex-wrap items-center gap-x-6 gap-y-2.5 type-body-sm text-white/85">
                   <p className="flex items-center gap-2.5">

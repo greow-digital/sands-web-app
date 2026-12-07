@@ -12,7 +12,7 @@ Kort sammanfattning av det viktigaste:
   - **Persistent UI** (header, sticky mobil-footer, form-submit): "Få prisförslag"
   - **In-page primary** (hero, slutet av sektioner, mellan content): "Boka kostnadsfri takkontroll"
   - **Aldrig:** "Få gratis offert", "Kontakta oss", "Få offert", eller "Boka takkontroll" utan "kostnadsfri" (förutom som rubrik/eyebrow)
-  - **Undantag (beslut 19 okt 2026):** offertflödet på /priser och /taktest (`components/Offertflode.tsx`) har knappen "Få gratis offert", eftersom det ligger närmast intentionen. Gäller bara där.
+  - **Offertflödet på /priser och /taktest (`components/Offertflode.tsx`)** följer de två kanoniska strängarna sedan dec 2026: prisskärmen har "Boka kostnadsfri takkontroll" och sidovalet "Endast prisförslag", kontaktsteget har samma knapptext som valet ("Boka kostnadsfri takkontroll" eller "Få prisförslag"). Undantaget "Få gratis offert" från 19 okt 2026 är borta.
   - **Frågeflödet (`components/LpQuiz.tsx`)** på /lp och /offert har knappen "Få kostnadsfri offert" (beslut 1 nov 2026). Startsidans hero ställer första frågan (`components/OffertStart.tsx`) och leder med samma knapptext till /offert, där resten av flödet ligger (dec 2026). Har besökaren valt "Endast prisförslag" i steg 4 säger knappen "Få prisförslag".
 - **Priser:** alltid med "från" eller "efter kostnadsfri takkontroll". Siffran skrivs aldrig in för hand: hämta den ur `lib/material.ts` (`MATERIAL`, eller `KR_M2.betong` för färdig text som "1 200 kr/m²")
 - **Förbjudet:** "familjeföretag", "Järfälla", syntetiska recensioner

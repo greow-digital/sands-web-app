@@ -18,7 +18,9 @@ import Pilbricka from "@/components/ui/Pilbricka";
 import { ButtonLink } from "@/components/ui/Button";
 import { Bock, Stjarnor } from "@/components/Byggblock";
 import { AVG_RATING, TOTAL_REVIEWS } from "@/lib/testimonials";
-import { FLAGGSKEPP_KVM, FLAGGSKEPP_PRIS, MATERIAL, tusental, KR_M2 } from "@/lib/material";
+import { FLAGGSKEPP_KVM, FLAGGSKEPP_PRIS, MATERIAL, RIKTPRIS_NOT, tusental, KR_M2 } from "@/lib/material";
+import Tabell from "@/components/sektioner/Tabell";
+import RaknaPaYta from "@/components/RaknaPaYta";
 
 import { pageMeta } from "@/lib/seo";
 
@@ -91,6 +93,9 @@ const yta = (slug: string, m2: number) => kr(pris(slug) * m2);
    ställning slås ut på fler kvadratmeter. Ett 250 m²-svar hade därför
    angett ett för högt riktpris på sidans största belopp. Lägg till fler
    ytor först när den faktiska rabattkurvan för stora tak är känd. */
+/** Ytorna i tabellen "pris efter takyta". */
+const YTOR = [100, 120, 150, 180];
+
 const faq = [
   {
     q: "Vad kostar det att byta tak på 100 kvm?",
@@ -241,8 +246,8 @@ export default function PriserPage() {
                     takbyte" men sa aldrig ordet i synlig copy. */}
                 <p className="type-body lg:type-lead text-white/85 max-w-[560px] mt-3 lg:mt-6">
                   Räkna ut vad det kostar att byta tak eller lägga om taket, efter
-                  30 % ROT-avdrag. Vill du ha ett fast pris kan du sedan begära en
-                  gratis offert, utan förpliktelser.
+                  30 % ROT-avdrag. Betongtak från {KR_M2.betong}, och fast pris
+                  efter kostnadsfri takkontroll.
                 </p>
 
                 <div className="hidden lg:flex mt-8 flex-wrap items-center gap-x-6 gap-y-2.5 type-body-sm text-white/85">
@@ -315,7 +320,7 @@ export default function PriserPage() {
             </div>
             <div className="fram grid lg:grid-cols-2 gap-x-16 gap-y-4 mt-8 lg:mt-10">
               <p className="type-caption text-subtle">
-                * Riktpris sadeltak {FLAGGSKEPP_KVM} m² efter 30 % ROT-avdrag. ROT-avdraget
+                * Riktpris sadeltak {FLAGGSKEPP_KVM} m² inklusive moms, efter 30 % ROT-avdrag. ROT-avdraget
                 gäller arbetskostnaden, högst 50 000 kr per person och år, och vi
                 sköter ansökan. Bindande fast pris får du efter kostnadsfri
                 takkontroll.
@@ -333,6 +338,44 @@ export default function PriserPage() {
                 har vi samlat råden i vår köpguide.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* ── PRIS EFTER TAKYTA ───────────────────
+            De vanligaste sökningarna i priskampanjen gäller en viss yta
+            ("kostnad byta tak 150 kvm", 100 kvm, 120 kvm). Tabellen svarar
+            direkt och knappen på varje rad förinställer ytan i flödet.
+            Beloppen räknas ur lib/material.ts. Vi stannar vid 180 m² av
+            samma skäl som i FAQ:n nedan. */}
+        <section className="luft bg-cream">
+          <div className="ram">
+            <div className="fram max-w-2xl">
+              <Etikett>Pris efter takyta</Etikett>
+              <h2 className="type-h2 text-ink">Vad kostar det att byta tak på 100, 120 eller 150 kvm?</h2>
+              <p className="type-body-lg text-body mt-5">
+                Riktpriser för ett komplett takbyte på sadeltak, efter ROT-avdrag.
+                Välj din yta så räknar vi vidare på takform och detaljer.
+              </p>
+            </div>
+            <Tabell
+              className="fram mt-8 lg:mt-10"
+              beskrivning="Riktpris för takbyte efter takyta och material"
+              kolumner={[
+                { rubrik: "Takyta" },
+                { rubrik: "Betongtak", siffra: true },
+                { rubrik: "Tegeltak", siffra: true },
+                { rubrik: "Plåttak", siffra: true },
+                { rubrik: "Räkna på ditt tak", siffra: true },
+              ]}
+              rader={YTOR.map((m2) => [
+                `${m2} m²`,
+                `Från ${yta("betongtak", m2)} kr`,
+                `Från ${yta("tegeltak", m2)} kr`,
+                `Från ${yta("plattak", m2)} kr`,
+                <RaknaPaYta key={m2} kvm={m2} />,
+              ])}
+              fotnot={RIKTPRIS_NOT}
+            />
           </div>
         </section>
 
