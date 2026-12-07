@@ -329,7 +329,7 @@ export default function LeadForm({
           <Check size={24} strokeWidth={3} />
         </span>
         <h3 className={`type-h4 mb-2 ${mork ? "text-white" : "text-ink"}`}>
-          Tack! Vi återkommer inom 72h.
+          Tack! Vi återkommer inom 24h.
         </h3>
         <p className={`type-body-sm ${mork ? "text-white/80" : "text-muted"}`}>
           Du kan även nå oss direkt på{" "}

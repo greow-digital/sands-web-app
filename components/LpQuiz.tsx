@@ -11,7 +11,6 @@ import {
   Droplets,
   Hammer,
   Home,
-  RefreshCw,
   Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -40,7 +39,7 @@ import type { MaterialKey } from "@/lib/material";
   prisförslag" när besökaren valt endast prisförslag.
 */
 
-export type Arende = "byta" | "lagga-om" | "lackage" | "annat";
+export type Arende = "byta" | "lackage" | "annat";
 
 /** Betyg och ett ordagrant kundcitat, hämtat ur lib/testimonials på servern. */
 export type Fortroende = {
@@ -50,8 +49,8 @@ export type Fortroende = {
 };
 
 const ARENDEN: { value: Arende; label: string; sub: string; icon: typeof Home }[] = [
-  { value: "byta", label: "Byta tak", sub: "Nytt tak med nya pannor", icon: Home },
-  { value: "lagga-om", label: "Lägga om tak", sub: "Nytt underlag, befintliga pannor", icon: RefreshCw },
+  // Byta tak och lägga om tak är ett val (Samuel, 7 dec 2026).
+  { value: "byta", label: "Byta tak", sub: "Takbyte eller omläggning", icon: Home },
   { value: "lackage", label: "Läckage eller skada", sub: "Något behöver åtgärdas", icon: Droplets },
   { value: "annat", label: "Annat takarbete", sub: "Plåt, kupor, hängrännor", icon: Hammer },
 ];
@@ -182,7 +181,7 @@ export default function LpQuiz({
     typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("kw")
   );
 
-  const offertSpar = arende === "byta" || arende === "lagga-om";
+  const offertSpar = arende === "byta";
   // Innan ärendet är valt visas den längre vägen, annars hoppar raden från
   // två till fem steg efter första svaret.
   const antalSteg = offertSpar || !arende ? 5 : 2;
@@ -440,24 +439,24 @@ export default function LpQuiz({
             Vad behöver du hjälp med?
           </p>
           <p className={underrubrik}>Tre snabba frågor, sedan får du en kostnadsfri offert.</p>
-          <div className="grid sm:grid-cols-2 gap-2.5 lg:gap-3">
+          <div className="grid lg:grid-cols-3 gap-2.5 lg:gap-3">
             {ARENDEN.map((a) => val(a.value, arende === a.value, a.label, a.sub, () => valjArende(a.value)))}
           </div>
         </>
       )}
 
       {/* Landningssidan: första frågan ser ut som offertstarten i
-          startsidans hero. Byta tak och Lägga om tak tar störst plats,
+          startsidans hero. Byta tak tar störst plats,
           Byta tak är förvalt och knappen går vidare, här på samma sida. */}
       {steg === 1 && tat && (
         <>
           <p ref={rubrikRef} tabIndex={-1} className="type-label text-white/85 mb-3 outline-none">
             Vad behöver du hjälp med?
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-[1.35fr_1.35fr_1fr_1fr] gap-2 sm:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-[1.7fr_1fr_1fr] gap-2 sm:gap-3">
             {ARENDEN.map((a) => {
               const aktiv = markerat === a.value;
-              const stor = a.value === "byta" || a.value === "lagga-om";
+              const stor = a.value === "byta";
               return (
                 <button
                   key={a.value}
@@ -466,7 +465,7 @@ export default function LpQuiz({
                   onClick={() => setMarkerat(a.value)}
                   className={`relative flex flex-col text-left border transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
                     stor
-                      ? "justify-start rounded-card px-4 pt-4 pb-4 min-h-[96px] sm:min-h-0 sm:py-4"
+                      ? "col-span-2 sm:col-span-1 justify-start rounded-card px-4 pt-4 pb-4 sm:py-4"
                       : "justify-center rounded-option sm:rounded-card pl-3 pr-7 h-12 sm:h-auto sm:pl-4 sm:pr-9"
                   } ${
                     aktiv
@@ -504,7 +503,7 @@ export default function LpQuiz({
             <Button type="button" size="lg" pil onClick={fortsattMedMarkerat} className="w-full sm:w-auto">
               Få kostnadsfri offert
             </Button>
-            <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 72 h</p>
+            <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 24 h</p>
           </div>
         </>
       )}
@@ -793,7 +792,7 @@ export default function LpQuiz({
             }
           />
           <p className={tat ? "text-xs text-white/60 text-center mt-3" : mork ? "type-caption text-white/60 mt-4" : "text-xs text-muted text-center mt-3"}>
-            Kostnadsfritt · Utan förpliktelser · Svar inom 72 timmar
+            Kostnadsfritt · Utan förpliktelser · Svar inom 24 timmar
           </p>
 
           {/* Listan beskriver offerten efter takkontrollen, så den visas

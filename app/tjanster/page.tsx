@@ -195,7 +195,7 @@ export default function TjansterPage() {
                   ]}
                 />
                 <p className="type-body-sm text-white/75 mt-8">
-                  Svar inom 72 timmar. Du kan även ringa{" "}
+                  Svar inom 24 timmar. Du kan även ringa{" "}
                   <a href="tel:08283888" className="font-bold text-white underline underline-offset-4">
                     08-28 38 88
                   </a>

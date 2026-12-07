@@ -611,7 +611,7 @@ export default async function Home() {
               <h2 className="type-h2 text-white">Redo att få ditt prisförslag?</h2>
               <p className="type-lead text-white/90 mt-5">
                 Kostnadsfri takkontroll, fast pris efter besiktning.
-                Svar inom 72 timmar.
+                Svar inom 24 timmar.
               </p>
               <div className="mt-9">
                 <ButtonLink href="/offert" size="lg">

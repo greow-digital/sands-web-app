@@ -15,9 +15,8 @@ test.describe("Tjänstesida /tjanster/betongtak", () => {
     const vidare = start.getByRole("link", { name: "Få kostnadsfri offert" });
     await synsUtanScroll(page, vidare);
 
-    await start.getByRole("button", { name: /Lägga om tak/ }).click();
     await vidare.click();
-    await page.waitForURL("**/offert?arende=lagga-om&fran=tjanst&sida=%2Ftjanster%2Fbetongtak");
+    await page.waitForURL("**/offert?arende=byta&fran=tjanst&sida=%2Ftjanster%2Fbetongtak");
     await expect(page.locator("#formular").getByText("Vilket tak har du idag?")).toBeVisible();
   });
 

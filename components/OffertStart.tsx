@@ -7,7 +7,10 @@ import { ButtonLink } from "@/components/ui/Button";
 /*
   Offertstarten i startsidans hero (dec 2026).
 
-  Första frågan ur offertflödet som fyra glasrutor direkt på herobilden.
+  Första frågan ur offertflödet som tre glasrutor direkt på herobilden.
+  Byta tak och lägga om tak är ett och samma val (Samuel, 7 dec 2026):
+  kunden behåller sällan pannorna, och vad taket behöver avgörs vid
+  takkontrollen.
   "Byta tak" är förvalt eftersom det är det vanligaste ärendet. Knappen
   leder till /offert, där resten av flödet ligger på en egen sida utan
   annat som drar i uppmärksamheten. Valet följer med i adressen, så att
@@ -23,7 +26,7 @@ import { ButtonLink } from "@/components/ui/Button";
   så att leaden visar vilken tjänst eller ort den kom från.
 */
 
-type Arende = "byta" | "lagga-om" | "lackage" | "annat";
+type Arende = "byta" | "lackage" | "annat";
 
 /** Var starten ligger. Styr formId och källa när flödet skickas på /offert. */
 export type OffertStartFran = "startsida" | "tjanst" | "taklaggning" | "omrade";
@@ -37,8 +40,7 @@ const FORM_ID: Record<OffertStartFran, string> = {
 };
 
 const ARENDEN: { value: Arende; label: string; sub: string }[] = [
-  { value: "byta", label: "Byta tak", sub: "Nytt tak med nya pannor" },
-  { value: "lagga-om", label: "Lägga om tak", sub: "Nytt underlag, befintliga pannor" },
+  { value: "byta", label: "Byta tak", sub: "Takbyte eller omläggning" },
   { value: "lackage", label: "Läckage eller skada", sub: "Något behöver åtgärdas" },
   { value: "annat", label: "Annat takarbete", sub: "Plåt, kupor, hängrännor" },
 ];
@@ -79,18 +81,18 @@ export default function OffertStart({
       <p id="offertstart-fraga" className="type-label text-white/85 mb-3">
         Vad behöver du hjälp med?
       </p>
-      {/* Byta tak och Lägga om tak är det de flesta söker och tar störst
-          plats (Erik, 5 dec 2026). På mobil är de två höga rutor med
+      {/* Byta tak är det de flesta söker och tar störst plats (Erik,
+          5 dec 2026). På mobil är det en hög ruta över hela bredden med
           underrad, läckage och annat två låga rader under. På desktop
-          är de två första bredare och de enda med underrad. */}
+          är den första bredare och den enda med underrad. */}
       <div
         role="group"
         aria-labelledby="offertstart-fraga"
-        className="grid grid-cols-2 sm:grid-cols-[1.35fr_1.35fr_1fr_1fr] gap-2 sm:gap-3"
+        className="grid grid-cols-2 sm:grid-cols-[1.7fr_1fr_1fr] gap-2 sm:gap-3"
       >
         {ARENDEN.map((a) => {
           const aktiv = markerat === a.value;
-          const stor = a.value === "byta" || a.value === "lagga-om";
+          const stor = a.value === "byta";
           return (
             <button
               key={a.value}
@@ -99,7 +101,7 @@ export default function OffertStart({
               onClick={() => setMarkerat(a.value)}
               className={`relative flex flex-col text-left border transition-[border-color,background-color,color,box-shadow,transform] duration-200 ease-sands active:scale-[0.98] ${
                 stor
-                  ? "justify-start rounded-card px-4 pt-4 pb-4 min-h-[96px] sm:min-h-0 sm:py-4"
+                  ? "col-span-2 sm:col-span-1 justify-start rounded-card px-4 pt-4 pb-4 sm:py-4"
                   : "justify-center rounded-option sm:rounded-card pl-3 pr-7 h-12 sm:h-auto sm:pl-4 sm:pr-9"
               } ${
                 aktiv
@@ -145,7 +147,7 @@ export default function OffertStart({
         >
           Få kostnadsfri offert
         </ButtonLink>
-        <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 72 h</p>
+        <p className="type-body-sm text-white/75 text-center sm:text-left">Tar en minut · svar inom 24 h</p>
       </div>
     </div>
   );

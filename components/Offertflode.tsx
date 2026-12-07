@@ -537,7 +537,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                 <span aria-hidden="true">·</span>
                 <span>Upp till 30 års garanti</span>
                 <span aria-hidden="true">·</span>
-                <span>Svar inom 72 timmar</span>
+                <span>Svar inom 24 timmar</span>
               </p>
 
               <ul className="mt-5 pt-5 border-t border-white/15 space-y-2">
@@ -590,7 +590,7 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                 <ol className="grid gap-3 sm:grid-cols-3">
                   {[
                     "Fyll i namn och telefon eller e‑post. Det tar 30 sekunder.",
-                    "Vi hör av oss inom 72 timmar och bokar en kostnadsfri takkontroll.",
+                    "Vi hör av oss inom 24 timmar och bokar en kostnadsfri takkontroll.",
                     "Du får ett fast pris. Säg ja eller nej, det kostar ingenting.",
                   ].map((t, i) => (
                     <li key={t} className="flex gap-3 items-start">

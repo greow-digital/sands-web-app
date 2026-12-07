@@ -31,6 +31,18 @@ test.describe("Offertsidan /offert", () => {
     expect(leads[0].message).toContain("Från offertsidan: läckage eller skada");
   });
 
+  // Byta tak och lägga om tak är ett val sedan 7 dec 2026. Äldre länkar
+  // med arende=lagga-om ska fortfarande börja på steg två.
+  test("äldre länk med lägga om tak går till byta tak", async ({ page }) => {
+    await forbered(page);
+    await page.goto("/offert?arende=lagga-om&fran=startsida");
+    const flode = page.locator("#formular");
+    await expect(flode.getByText("Vilket tak har du idag?")).toBeVisible();
+    await flode.getByRole("button", { name: "Ändra" }).click();
+    await expect(flode.getByRole("button", { name: /Byta tak/ })).toBeVisible();
+    await expect(flode.getByRole("button", { name: /Lägga om tak/ })).toHaveCount(0);
+  });
+
   test("förvalt ärende i adressen börjar på steg två och går att ändra", async ({ page }) => {
     await forbered(page);
     await page.goto("/offert?arende=byta&fran=startsida");
