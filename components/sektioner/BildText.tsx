@@ -6,7 +6,9 @@ import Etikett from "@/components/ui/Etikett";
   Bild med text bredvid (dec 2026), som läckagesektionen på startsidan.
   Bilden står på en förskjuten sandfärgad platta och zoomar långsamt vid
   hover. På mobil kommer bilden först. `bildTillHoger` byter sida på
-  desktop med order-klasser, så DOM-ordningen är densamma.
+  desktop med order-klasser, så DOM-ordningen är densamma. `under` är en
+  valfri panel i full bredd under bilden och texten, i samma sektion
+  (landningssidornas lista över vad som ingår).
 */
 export default function BildText({
   bild,
@@ -15,6 +17,7 @@ export default function BildText({
   rubrik,
   children,
   handling,
+  under,
   bildTillHoger = false,
   yta = "vit",
   platta = true,
@@ -28,6 +31,8 @@ export default function BildText({
   children: ReactNode;
   /** Knappar och länkar under texten. */
   handling?: ReactNode;
+  /** Panel i full bredd under bilden och texten. */
+  under?: ReactNode;
   bildTillHoger?: boolean;
   yta?: "vit" | "kram";
   /** Den sandfärgade plattan bakom bilden. */
@@ -66,6 +71,7 @@ export default function BildText({
             )}
           </div>
         </div>
+        {under && <div className="fram mt-14 lg:mt-24">{under}</div>}
       </div>
     </section>
   );

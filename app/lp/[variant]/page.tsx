@@ -4,21 +4,24 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Bock, Omdomen, Stjarnor } from "@/components/Byggblock";
 import Garantipanel from "@/components/sektioner/Garantipanel";
-import LpQuiz, { type Arende } from "@/components/LpQuiz";
+import LpQuiz from "@/components/LpQuiz";
 import LpStickyCta from "@/components/LpStickyCta";
 import ForeEfter from "@/components/ForeEfter";
 import TrustBadgesRow from "@/components/TrustBadgesRow";
 import Etikett from "@/components/ui/Etikett";
 import Stegkort from "@/components/sektioner/Stegkort";
+import BildText from "@/components/sektioner/BildText";
+import SectionHeader from "@/components/ui/SectionHeader";
+import Bocklista from "@/components/tjanst/Bocklista";
+import RelateradeProjekt from "@/components/RelateradeProjekt";
 import FaqSektion from "@/components/sektioner/FaqSektion";
 import AvslutCta from "@/components/sektioner/AvslutCta";
-import {
-  AVG_RATING,
-  TOTAL_REVIEWS,
-  formularFortroende,
-  startsidaTestimonials,
-} from "@/lib/testimonials";
+import { AVG_RATING, TOTAL_REVIEWS, formularFortroende } from "@/lib/testimonials";
 import { company, nap, stats, telefon } from "@/lib/company";
+import { LP_VARIANTER } from "@/lib/lp-varianter";
+import { client } from "@/sanity/lib/client";
+import { ALL_PROJEKT_QUERY } from "@/sanity/lib/queries";
+import type { ProjektCard } from "@/sanity/lib/types";
 
 /*
   Annonslandningssida för kampanjen Takläggning Stockholm, för A/B-test mot
@@ -26,12 +29,15 @@ import { company, nap, stats, telefon } from "@/lib/company";
 
   Struktur, i den ordning besökarens frågor kommer:
   1. Är jag på rätt ställe? Rubriken speglar sökordet (varianten i URL:en).
-  2. Hur får jag ett pris? Tre frågor, sedan en gratis offert med fast pris.
+  2. Hur får jag ett pris? Tre frågor, sedan fast pris efter en kostnadsfri
+     takkontroll (Erik, 7 dec 2026: takkontrollen är erbjudandet, inte offerten).
      Inget riktpris på sidan (beslut 20 okt 2026): ett spann besvarar det
      offerten ska besvara och tar bort skälet att skicka in.
-  3. Kan jag lita på dem? Betyg i första skärmen, sedan före och efter,
+  3. Gör de det jag sökte efter? Variantens eget avsnitt och projekt
+     (dec 2026, innehållet står i lib/lp-varianter.ts).
+  4. Kan jag lita på dem? Betyg i första skärmen, sedan före och efter,
      omdömen och garantier.
-  4. Hur går det till? Tidslinje och FAQ om det som brukar oroa.
+  5. Hur går det till? Tidslinje och FAQ om det som brukar oroa.
   En enda konverteringspunkt, frågeflödet i heron. Enda länken ut är
   loggan (till startsidan) och integritetspolicyn. Allt längre ner leder
   tillbaka dit, och den fasta knappen på mobil minns var besökaren var.
@@ -41,17 +47,23 @@ import { company, nap, stats, telefon } from "@/lib/company";
   fortfarande ingen meny, och flödet ligger i första skärmen.
 */
 
-type Variant = { sokord: string; h1: string; forval?: Arende };
+const VARIANTER = LP_VARIANTER;
 
-const VARIANTER: Record<string, Variant> = {
-  taklaggare: { sokord: "takläggare", h1: "Takläggare i Stockholm" },
-  takfirma: { sokord: "takfirma", h1: "Takfirma i Stockholm" },
-  takbyte: { sokord: "takbyte", h1: "Takbyte i Stockholm", forval: "byta" },
-  "byta-tak": { sokord: "byta tak", h1: "Byta tak i Stockholm", forval: "byta" },
-  "nytt-tak": { sokord: "nytt tak", h1: "Nytt tak i Stockholm", forval: "byta" },
-  "lagga-om-tak": { sokord: "lägga om tak", h1: "Lägga om tak i Stockholm", forval: "byta" },
-  takomlaggning: { sokord: "takomläggning", h1: "Takomläggning i Stockholm", forval: "byta" },
-};
+/*
+  Projekten hämtas från Sanity när sidan byggs. Varianten anger vilka den
+  helst vill visa (lib/lp-varianter.ts), och de tre första som finns och
+  har en bild används. Går Sanity inte att nå faller sektionen bort, så att
+  landningssidan aldrig står och faller med en annan tjänst.
+*/
+async function hamtaProjekt(slugs: string[]): Promise<ProjektCard[]> {
+  try {
+    const alla = (await client.fetch(ALL_PROJEKT_QUERY)) as ProjektCard[];
+    const perSlug = new Map(alla.filter((p) => p.slug && p.huvudbild).map((p) => [p.slug as string, p]));
+    return [...new Set(slugs)].flatMap((slug) => perSlug.get(slug) ?? []).slice(0, 3);
+  } catch {
+    return [];
+  }
+}
 
 export const dynamicParams = false;
 
@@ -67,15 +79,14 @@ export async function generateMetadata({
   const v = VARIANTER[(await params).variant];
   if (!v) return {};
   return {
-    title: { absolute: `${v.h1} | Gratis offert | Sands` },
-    description:
-      "Byta tak eller lägga om tak i Stockholm. Gratis offert med fast pris efter kostnadsfri takkontroll och upp till 30 års garanti.",
+    title: { absolute: `${v.h1} | Kostnadsfri takkontroll | Sands` },
+    description: `${v.h1} med fast pris efter kostnadsfri takkontroll. ${stats.tak} utförda tak och upp till 30 års garanti.`,
     robots: { index: false, follow: false },
   };
 }
 
 const TIDSLINJE: { rubrik: string; text: string }[] = [
-  { rubrik: "Gratis offert", text: "Du svarar på tre frågor och lämnar namn och nummer. Vi hör av oss inom 24 timmar." },
+  { rubrik: "Tre frågor", text: "Du svarar på tre frågor och lämnar namn och nummer. Vi hör av oss inom 24 timmar." },
   { rubrik: "Kostnadsfri takkontroll", text: "Vi går upp på taket och bedömer skicket tillsammans med dig." },
   { rubrik: "Fast pris i skriftlig offert", text: "ROT-avdraget är inräknat. Säger du nej kostar det ingenting." },
   { rubrik: "Nytt tak på 1–2 veckor", text: "För en normalvilla, beroende på väder och takets skick." },
@@ -111,6 +122,9 @@ export default async function Landningssida({
 }) {
   const v = VARIANTER[(await params).variant];
   if (!v) notFound();
+
+  const projekt = await hamtaProjekt(v.projekt.slugs);
+  const { innehall } = v;
 
   return (
     <>
@@ -186,8 +200,7 @@ export default async function Landningssida({
               </h1>
 
               <p className="type-lead text-white/85 lg:max-w-[640px] mt-3 lg:mt-6">
-                Svara på tre frågor och få en gratis offert med fast pris,
-                helt utan förpliktelser.
+                {v.ingress}
               </p>
 
               <div id="formular" className="scroll-mt-3 mt-5 lg:mt-9 lg:max-w-[800px]">
@@ -225,6 +238,89 @@ export default async function Landningssida({
           </div>
         </section>
 
+        {/* ── VARIANTENS EGET AVSNITT ───────────────────
+            Det som skiljer varianterna åt: texten svarar på just det
+            sökordet, med en panel under som visar vad som ingår. */}
+        <BildText
+          bild={innehall.bild.src}
+          alt={innehall.bild.alt}
+          etikett={innehall.etikett}
+          rubrik={innehall.rubrik}
+          under={
+            (
+              <div className="rounded-panel bg-cream border border-cream-strong p-7 sm:p-9 lg:p-12">
+                <div className={innehall.diagram ? "grid lg:grid-cols-[1fr_0.9fr] gap-8 lg:gap-14 items-center" : ""}>
+                  <div>
+                    <h3 className="type-h3 text-ink mb-6 lg:mb-8">{innehall.lista.rubrik}</h3>
+                    <Bocklista kolumner={2} punkter={innehall.lista.punkter} />
+                  </div>
+                  {innehall.diagram && (
+                    <Image
+                      src="/images/takdiagram.jpg"
+                      alt="Takets uppbyggnad: råspont, underlagspapp, ströläkt, bärläkt och takpannor"
+                      width={900}
+                      height={514}
+                      sizes="(max-width: 1024px) 100vw, 520px"
+                      className="w-full h-auto rounded-card"
+                    />
+                  )}
+                </div>
+                {innehall.omlaggning && (
+                  <div className="mt-8 lg:mt-12 border-t border-cream-strong pt-8 lg:pt-10">
+                    <h3 className="type-h3 text-ink mb-4">{innehall.omlaggning.rubrik}</h3>
+                    <div className="grid gap-4 lg:grid-cols-2 lg:gap-x-14 type-body text-muted">
+                      {innehall.omlaggning.stycken.map((stycke) => (
+                        <p key={stycke}>{stycke}</p>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )
+          }
+        >
+          {innehall.stycken.map((stycke) => (
+            <p key={stycke}>{stycke}</p>
+          ))}
+          {innehall.prisrad && (
+            <p className="rounded-card border-l-4 border-sand bg-cream px-5 py-4 type-body font-semibold text-ink">
+              {innehall.prisrad}
+            </p>
+          )}
+        </BildText>
+
+        {/* ── KONTROLLERA OSS ───────────────────────────
+            Bara på takläggar- och takfirmasidan: den som söker så jämför
+            firmor, och får här det en kund bör fråga om, med våra svar. */}
+        {v.kontroll && (
+          <section className="luft bg-cream">
+            <div className="ram">
+              <SectionHeader
+                className="fram mb-8 lg:mb-12"
+                etikett={v.kontroll.etikett}
+                rubrik={v.kontroll.rubrik}
+                ingress={v.kontroll.ingress}
+              />
+              <ul className="fram grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+                {v.kontroll.punkter.map((k) => (
+                  <li key={k.rubrik} className="rounded-card sm:rounded-panel bg-white border border-cream-strong p-5 sm:p-7 lg:p-8">
+                    <p className="flex items-center gap-3 type-h5 text-ink">
+                      <Bock />
+                      {k.rubrik}
+                    </p>
+                    <p className="text-[15px] leading-relaxed sm:text-base text-body mt-2.5 sm:mt-3">{k.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* ── PROJEKT ───────────────────────────────────
+            Riktiga jobb av det slag varianten handlar om. Korten är inte
+            länkade: sidan har inga utgångar. */}
+        <RelateradeProjekt projekt={projekt} heading={v.projekt.rubrik} etikett="Utförda projekt" limit={3} utanLank mork />
+
         {/* ── FÖRE OCH EFTER ─────────────────────────── */}
         <section className="luft bg-cream">
           <div className="ram grid lg:grid-cols-[minmax(0,1fr)_640px] gap-8 lg:gap-20 items-center">
@@ -249,7 +345,7 @@ export default async function Landningssida({
         </section>
 
         {/* ── OMDÖMEN ─────────────────────────────────── */}
-        <Omdomen urval={startsidaTestimonials} />
+        <Omdomen urval={v.omdomen.urval} rubrik={v.omdomen.rubrik} />
 
         {/* ── GARANTI ─────────────────────────────────── */}
         <Garantipanel className="bg-white pb-[72px] lg:pb-32" />
@@ -267,13 +363,13 @@ export default async function Landningssida({
 
         {/* ── FAQ ───────────────────────────────────
             Svaren är hopfällda: sidan är noindex och ska vara kort på mobil. */}
-        <FaqSektion fragor={FAQ} rubrik="Vanliga frågor" etikett="Frågor och svar" knapp="" hopfalld />
+        <FaqSektion fragor={[...v.fragor, ...FAQ]} rubrik="Vanliga frågor" etikett="Frågor och svar" knapp="" hopfalld />
 
         {/* ── SLUT ─────────────────────────────────── */}
         <AvslutCta
           bild="/images/hero-skymning-desktop.webp"
           etikett="Tre frågor, 30 sekunder"
-          rubrik="Få din gratis offert"
+          rubrik="Boka kostnadsfri takkontroll"
           ingress="Fast pris efter kostnadsfri takkontroll, helt utan förpliktelser."
           knapp="Starta här"
           knappHref="#formular"
@@ -291,6 +387,16 @@ export default async function Landningssida({
             <a href={`mailto:${nap.email}`} className="hover:text-white hover:underline">{nap.email}</a>
           </p>
           <p className="mt-2">
+            {/* Test på en variant (Erik, 7 dec 2026): tre vägar vidare för
+                den som vill kontrollera företaget. Övriga varianter har
+                bara integritetspolicyn. */}
+            {v.sidfotslankar && (
+              <>
+                <Link href="/om-oss" className="hover:text-white hover:underline">Om oss</Link> ·{" "}
+                <Link href="/omdomen" className="hover:text-white hover:underline">Omdömen</Link> ·{" "}
+                <Link href="/projekt" className="hover:text-white hover:underline">Projekt</Link> ·{" "}
+              </>
+            )}
             <Link href="/integritetspolicy" className="hover:text-white hover:underline">Integritetspolicy</Link>
           </p>
         </div>

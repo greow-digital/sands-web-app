@@ -28,7 +28,7 @@ export default function LpStickyCta({ betyg, antal }: { betyg: string; antal: nu
 
   const text = lage?.paborjad
     ? `Fortsätt där du var, steg ${lage.steg} av ${lage.antal}`
-    : "Få gratis offert";
+    : "Få kostnadsfri offert";
 
   return (
     <div

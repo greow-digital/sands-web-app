@@ -138,4 +138,57 @@ test.describe("Landningssidan /lp", () => {
     await expect(formular.getByText(/Mobilnummer har 10 siffror/)).toBeVisible();
     expect(leads).toHaveLength(0);
   });
+
+  // Dec 2026: två sidor med eget innehåll (lib/lp-varianter.ts), och de
+  // övriga adresserna är samma sidor med rubriker efter sökordet.
+  const VARIANTER: [string, string, string, string][] = [
+    ["taklaggare", "Takläggare i Stockholm", "Takläggare som tar hela jobbet", "Det säger kunderna om våra takläggare"],
+    ["takfirma", "Takfirma i Stockholm", "En takfirma som tar hela jobbet", "Därför valde de oss som takfirma"],
+    ["takbyte", "Takbyte i Stockholm", "Det här ingår i ett komplett takbyte", "Det säger kunder som har bytt tak med oss"],
+    ["byta-tak", "Byta tak i Stockholm", "Det här ingår när du byter tak med oss", "Det säger kunder som har bytt tak med oss"],
+    ["nytt-tak", "Nytt tak i Stockholm", "Det här ingår i ditt nya tak", "Det säger kunder som har bytt tak med oss"],
+    ["lagga-om-tak", "Lägga om tak i Stockholm", "Det här ingår när vi lägger om ditt tak", "Det säger kunder som har lagt om taket med oss"],
+    ["takomlaggning", "Takomläggning i Stockholm", "Det här ingår i en takomläggning", "Det säger kunderna om våra takomläggningar"],
+  ];
+
+  for (const [slug, h1, avsnitt, omdomen] of VARIANTER) {
+    test(`/lp/${slug} har eget avsnitt och egna omdömen`, async ({ page }) => {
+      await forbered(page);
+      await page.goto(`/lp/${slug}`);
+      await expect(page.locator("h1")).toContainText(h1);
+      await expect(page.getByRole("heading", { level: 2, name: new RegExp(avsnitt) })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 2, name: omdomen })).toBeVisible();
+      // Frågeflödet ligger kvar i första skärmen trots den längre ingressen.
+      await synsUtanScroll(page, page.locator("#formular").getByRole("button").first());
+      // En H1, och sidan är fortfarande noindex.
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    });
+  }
+
+  test("sökordet takrenovering landar på takbytessidan", async ({ page }) => {
+    await forbered(page);
+    await page.goto("/lp/taklaggare?kw=takrenovering%20stockholm");
+    await expect(page.locator("h1")).toContainText("Takbyte i Stockholm");
+    await expect(page.getByText("Vad är skillnaden mellan takbyte, takomläggning och takrenovering?")).toBeVisible();
+  });
+
+  test("takläggarsidan visar vad en kund bör kontrollera, de andra gör det inte", async ({ page }) => {
+    await forbered(page);
+    await page.goto("/lp/taklaggare");
+    await expect(page.getByRole("heading", { level: 2, name: /Sex saker att kontrollera/ })).toBeVisible();
+    await page.goto("/lp/takbyte");
+    await expect(page.getByRole("heading", { level: 2, name: /Sex saker att kontrollera/ })).toHaveCount(0);
+  });
+
+  test("från-priset och sidfotslänkarna testas bara på /lp/takbyte", async ({ page }) => {
+    await forbered(page);
+    await page.goto("/lp/takbyte");
+    await expect(page.getByText(/Takbyte från [\d\s]+kr\/m² efter ROT-avdrag/)).toBeVisible();
+    await expect(page.locator("footer").getByRole("link", { name: "Omdömen" })).toBeVisible();
+
+    await page.goto("/lp/lagga-om-tak");
+    await expect(page.getByText(/kr\/m²/)).toHaveCount(0);
+    await expect(page.locator("footer").getByRole("link")).toHaveCount(3);
+  });
 });

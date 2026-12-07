@@ -14,7 +14,7 @@ import { NextResponse, type NextRequest } from "next/server";
   Styrningen gör därför mest nytta när annonsgrupperna har egna sökord per
   tema (takbyte, lägga om tak och så vidare).
 
-  Slugsen måste finnas i VARIANTER i app/lp/[variant]/page.tsx. Logiken
+  Slugsen måste finnas i LP_VARIANTER i lib/lp-varianter.ts. Logiken
   ligger här och inte i en delad modul, eftersom proxy ska kunna köras
   separat från resten av appen.
 */
@@ -24,7 +24,8 @@ const REGLER: [RegExp, string][] = [
   [/takoml[äa]ggning|oml[äa]ggning/, "takomlaggning"],
   [/l[äa]gga om/, "lagga-om-tak"],
   [/byta tak|byta taket|byte av tak/, "byta-tak"],
-  [/takbyte/, "takbyte"],
+  // Takrenovering ligger i annonsgruppen Takbyte (Erik, 7 dec 2026).
+  [/takbyte|takrenover|renovera tak/, "takbyte"],
   [/takfirm|takf[öo]retag/, "takfirma"],
   [/takl[äa]ggare|takl[äa]ggning/, "taklaggare"],
 ];
