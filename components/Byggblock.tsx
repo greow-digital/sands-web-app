@@ -5,6 +5,7 @@ import Etikett from "@/components/ui/Etikett";
 import Omdomeskort, { Plattformslogga } from "@/components/Omdomeskort";
 import {
   AVG_RATING,
+  GOOGLE_PER,
   PLATFORM_STATS,
   TOTAL_REVIEWS,
   type Testimonial,
@@ -106,6 +107,7 @@ export function Omdomen({
             </span>
           </span>
         ))}
+        <span className="w-full type-caption text-subtle">Betyget på Google gäller {GOOGLE_PER}.</span>
         {lank && (
           <div className="lg:hidden w-full mt-2">
             <ArrowLink href="/omdomen">Se alla omdömen</ArrowLink>

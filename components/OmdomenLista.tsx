@@ -28,6 +28,9 @@ export default function OmdomenLista({ omdomen }: { omdomen: Testimonial[] }) {
   const synliga = new Set(traffar.slice(0, antal).map((t) => t.k));
   const kvar = traffar.length - synliga.size;
 
+  // Bara plattformar som har omdömen i banken får ett filter.
+  const plattformar = PLATFORM_STATS.filter((p) => omdomen.some((o) => o.source === p.source));
+
   const valj = (f: Filter) => {
     setFilter(f);
     setAntal(FORSTA);
@@ -55,7 +58,7 @@ export default function OmdomenLista({ omdomen }: { omdomen: Testimonial[] }) {
         >
           Alla
         </button>
-        {PLATFORM_STATS.map((p) => (
+        {plattformar.map((p) => (
           <button
             key={p.source}
             type="button"
