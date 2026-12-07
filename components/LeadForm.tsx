@@ -188,6 +188,11 @@ export default function LeadForm({
 
   const [submitted, setSubmitted] = useState(false);
 
+  // "Boka kostnadsfri takkontroll" bryts på två rader i den kompakta
+  // knappen på 375 px. Långa knapptexter får därför lite mindre text och
+  // mindre luft till vänster.
+  const langKnapp = kompakt && (ctaText?.length ?? 0) > 22;
+
   // Field-by-field tracking: fire form_field_complete för varje fält
   // när det förlorar fokus med ett ifyllt värde. completedFields-ref
   // ser till att samma fält bara räknas en gång per session: om
@@ -665,7 +670,7 @@ export default function LeadForm({
           disabled={isSubmitting}
           className={
             mork
-              ? `group/knapp knapp-primar w-full ${kompakt ? "h-12 pr-1.5 justify-between" : "sm:w-auto h-14 pr-2.5 justify-center"} pl-8 rounded-full bg-action text-white font-bold text-[17px] inline-flex items-center gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
+              ? `group/knapp knapp-primar w-full ${kompakt ? "h-12 pr-1.5 justify-between" : "sm:w-auto h-14 pr-2.5 justify-center"} ${langKnapp ? "pl-6 text-[16px] whitespace-nowrap" : "pl-8 text-[17px]"} rounded-full bg-action text-white font-bold inline-flex items-center gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
               : `group/knapp knapp-primar w-full ${kompakt ? "h-12 pr-1.5 text-base" : "h-14 pr-2.5 text-[17px]"} pl-8 rounded-full bg-action text-white font-bold inline-flex items-center justify-between gap-4 shadow-action transition-[background-color,transform] duration-200 ease-sands hover:bg-action-hover active:scale-[0.99] disabled:opacity-70`
           }
         >

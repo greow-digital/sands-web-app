@@ -52,10 +52,10 @@ function granskaRad(fil, rad, radText) {
 
   if (/familjeföretag/i.test(text) && !fil.endsWith(".md")) regel(fel, fil, rad, text, "Ordet \"familjeföretag\" är förbjudet.");
 
-  // CTA-reglerna. "Få gratis offert" är tillåtet bara i offertflödet och på /lp.
-  const offertUndantag = /^(components\/(Offertflode|LpQuiz|LpStickyCta)\.tsx|app\/lp\/|app\/priser\/page\.tsx)/.test(fil);
+  // CTA-reglerna. "Få gratis offert" är tillåtet bara i frågeflödet och på /lp.
+  const offertUndantag = /^(components\/(LpQuiz|LpStickyCta)\.tsx|app\/lp\/)/.test(fil);
   if (/få gratis offert/i.test(text) && !offertUndantag && !fil.endsWith(".md"))
-    regel(fel, fil, rad, text, "\"Få gratis offert\" är bara tillåtet i offertflödet och på /lp.");
+    regel(fel, fil, rad, text, "\"Få gratis offert\" är bara tillåtet i frågeflödet och på /lp.");
   if (/\bfå offert\b/i.test(text) && !fil.endsWith(".md")) regel(fel, fil, rad, text, "\"Få offert\" är förbjudet. Använd \"Få prisförslag\" eller \"Boka kostnadsfri takkontroll\".");
   // Mejlmallarna har inga CTA-knappar, och "kontakta oss" står där i löptext
   // (bekräftelsemejlet, Samuels text 30 okt 2026).

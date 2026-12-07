@@ -37,15 +37,16 @@ import { AVG_RATING, TOTAL_REVIEWS } from "@/lib/testimonials";
   utan att förlänga vägen till priset. Priset gömmer sig inte bakom formuläret,
   det är formuläret som erbjuder det priset inte kan ge: ett fast pris.
 
-  Knappen säger "Få gratis offert", ett medvetet undantag från CTA-regeln i
-  SEO.md §4 för just det här flödet, eftersom det ligger närmast den
-  intention besökaren har när priset står på skärmen.
+  Sedan dec 2026 slutar flödet i två steg: prisskärmen med två knappar
+  ("Boka kostnadsfri takkontroll" och "Endast prisförslag") och därefter
+  kontaktsteget. Flödets egen knapptext från 19 okt 2026 är därmed borta,
+  flödet följer de vanliga CTA-reglerna i CLAUDE.md.
 */
 
 type Ingang = "priser" | "taktest";
 
 const STEG = [
-  { id: "material", fraga: "Vilket takmaterial gäller det?" },
+  { id: "material", fraga: "Vilket tak vill du räkna på?" },
   { id: "yta", fraga: "Hur stort är taket?" },
   { id: "takform", fraga: "Vilken takform har huset?" },
   { id: "detaljer", fraga: "Finns något av det här på taket?" },
@@ -81,6 +82,25 @@ const INTRO: Record<Ingang, string> = {
 const FORM_ID: Record<Ingang, string> = {
   priser: "calc_bridge",
   taktest: "taktest",
+};
+
+type Onskan = "takkontroll" | "pris";
+
+// Kontaktstegets texter per val på prisskärmen. Knapptexterna är sajtens
+// två kanoniska (CLAUDE.md): takkontroll i sidan, prisförslag på submit.
+const KONTAKT: Record<Onskan, { rubrik: string; text: string; knapp: string; onskar: string }> = {
+  takkontroll: {
+    rubrik: "Vart ska vi höra av oss?",
+    text: "Vi hör av oss inom 24 timmar och bokar en takkontroll som passar dig.",
+    knapp: "Boka kostnadsfri takkontroll",
+    onskar: "Önskar: kostnadsfri takkontroll.",
+  },
+  pris: {
+    rubrik: "Vart ska vi skicka prisförslaget?",
+    text: "Vi räknar på dina svar och hör av oss inom 24 timmar.",
+    knapp: "Få prisförslag",
+    onskar: "Önskar: endast prisförslag.",
+  },
 };
 
 type GtagFn = (event: string, name: string, params: object) => void;
@@ -147,6 +167,8 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
   const [svar, setSvar] = useState<Svar>({ kvm: 140, detaljer: [], tecken: [] });
   const [boyta, setBoyta] = useState<number | null>(null);
   const [visaIngar, setVisaIngar] = useState(false);
+  // Vad besökaren valt på prisskärmen. null = prisskärmen visas.
+  const [kontakt, setKontakt] = useState<Onskan | null>(null);
   const sektionRef = useRef<HTMLElement>(null);
   const rubrikRef = useRef<HTMLHeadingElement>(null);
   const sedda = useRef(new Set<number>());
@@ -210,6 +232,10 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
         ga(`offert_step_${nasta + 1}`, { step: nasta + 1 });
       }
     }
+    tillToppen();
+  }
+
+  function tillToppen() {
     requestAnimationFrame(() => {
       const topp = sektionRef.current?.getBoundingClientRect().top ?? 0;
       // Skrolla bara när kortets topp hamnat utanför bild. Annars hoppar
@@ -220,6 +246,28 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
       rubrikRef.current?.focus({ preventScroll: true });
     });
   }
+
+  // Prisskärmens två knappar leder till kontaktsteget. Egen händelse, så
+  // att steget från pris till kontakt går att följa i GA4.
+  function valjKontakt(val: Onskan) {
+    ga("offert_cta_click", { val });
+    setKontakt(val);
+    tillToppen();
+  }
+
+  // Tabellen "pris efter takyta" på /priser förinställer ytan och skickar
+  // besökaren hit (components/RaknaPaYta.tsx).
+  useEffect(() => {
+    function onYta(e: Event) {
+      const kvm = (e as CustomEvent<number>).detail;
+      if (typeof kvm !== "number") return;
+      setBoyta(null);
+      setSvar((s) => ({ ...s, kvm }));
+      sektionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.addEventListener("sands:takyta", onYta);
+    return () => window.removeEventListener("sands:takyta", onYta);
+  }, []);
 
   function starta() {
     if (startad.current) return;
@@ -343,6 +391,13 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                   valda={[svar.material]}
                   onVal={(v) => valj("material", v as MaterialKey)}
                 />
+                <button
+                  type="button"
+                  onClick={() => valj("material", "betong")}
+                  className="mt-4 type-body-sm font-semibold text-white/80 underline underline-offset-4 decoration-white/35 hover:text-white"
+                >
+                  Osäker? Räkna på betongpannor
+                </button>
               </>
             )}
 
@@ -454,22 +509,20 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
           </div>
         )}
 
-        {!pagaende && pris && (
+        {!pagaende && pris && !kontakt && (
           <div>
             {/*
-              Resultatet (K1 i auditen, dec 2026): priset och formuläret ska
-              rymmas i samma skärm på en 375×667 mobil, med knappen synlig
-              utan skroll. Därför kompakt pris överst, sedan direkt
-              formuläret med lägre fält. Löftena, tidsplanen och "så går det
-              till" ligger under knappen, där de svarar på tvekan i stället
-              för att skjuta ner formuläret.
+              Prisskärmen (dec 2026). Bara priset, var i spannet taket
+              hamnar och två knappar. Formuläret låg tidigare här, under
+              priset: av cirka 190 betalda besökare som såg sitt riktpris i
+              okt och nov började 2 fylla i det, medan fler tryckte på
+              knapparna längre ner. Kontakten är därför ett eget steg efter
+              ett knapptryck, och listorna som låg under är borta.
 
-              Mjukare sedan 20 okt 2026: spannet presenteras som en första
-              uppskattning och offerten som det exakta priset, så att det
-              fortfarande finns ett skäl att skicka in efter att ha sett
-              spannet.
+              K1 gäller fortfarande: priset och huvudknappen ryms i samma
+              skärm på 375×667.
             */}
-            <div className="px-5 pt-5 pb-4 sm:px-7 sm:pt-7 lg:px-9 lg:pt-9 border-b border-white/15">
+            <div className="px-5 pt-5 sm:px-7 sm:pt-7 lg:px-9 lg:pt-9">
               <div className="flex items-start justify-between gap-3">
                 <p className="type-eyebrow flex items-center gap-2.5 text-white/75">
                   <span className="h-2 w-2 rounded-full bg-sand" aria-hidden="true" />
@@ -487,47 +540,78 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
               <p className="text-[26px] sm:text-[34px] lg:text-[40px] font-extrabold tracking-[-0.035em] text-white tabular-nums leading-tight mt-2">
                 {prisText}
               </p>
-              <p className="type-caption text-white/65 mt-1.5">
-                En första uppskattning för {materialNamn.toLowerCase()} på {svar.kvm} m².
-                Var i spannet ditt tak hamnar avgörs av underlaget, och det
-                syns först på plats.
+              <p className="type-caption text-white/65 mt-1">
+                En första uppskattning för {materialNamn.toLowerCase()} på {svar.kvm} m².
               </p>
+
+              {/* Spannet som linje, med en markör där taket troligen hamnar. */}
+              <div className="mt-4" aria-hidden="true">
+                <div className="relative h-1.5 rounded-full bg-white/15">
+                  <span
+                    className="absolute inset-y-0 left-0 rounded-full bg-sand/55"
+                    style={{ width: `${lage.lage * 100}%` }}
+                  />
+                  <span
+                    className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-navy-deep bg-sand shadow-float"
+                    style={{ left: `${lage.lage * 100}%` }}
+                  />
+                </div>
+              </div>
+              <p className="type-caption text-white/75 mt-3">{lage.text}</p>
+
+              {/* Direkt under priset, hopfälld (Erik 7 dec 2026): det är
+                  första frågan när siffran står på skärmen. */}
+              <div className="mt-4 rounded-option border border-white/15 bg-white/[0.05]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!visaIngar) ga("offert_details_open");
+                    setVisaIngar(!visaIngar);
+                  }}
+                  aria-expanded={visaIngar}
+                  className="w-full flex items-center justify-between min-h-12 px-4 rounded-option hover:bg-white/[0.05] transition-colors"
+                >
+                  <span className="type-label text-white">Vad ingår i priset?</span>
+                  <ChevronDown
+                    size={18}
+                    aria-hidden="true"
+                    className={`text-white/60 transition-transform ${visaIngar ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {visaIngar && (
+                  <div className="px-4 pb-4">
+                    <ul className="grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
+                      {INGAR.map((t) => (
+                        <li key={t} className="flex items-start gap-2.5 type-body-sm text-white/85">
+                          <Bock ljus />
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="type-caption text-white/60 mt-4">
+                      Före ROT: {kr(pris.undreForeRot)} – {kr(pris.ovreForeRot)}.
+                      Riktpriset förutsätter frisk råspont och normal åtkomst för
+                      ställning. Båda kontrolleras vid takkontrollen innan du får
+                      ditt fasta pris. ROT-avdraget är 30 % av arbetskostnaden,
+                      högst 50 000 kr per person och år, och vi sköter ansökan.
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className="p-5 sm:p-7 lg:p-9">
-              <h3 className="type-h3 text-white">Få ditt exakta pris, gratis</h3>
+            <div className="p-5 sm:p-7 lg:p-9 !pt-5">
+              <h3 className="type-h4 text-white">Få fast pris på just ditt tak</h3>
               <p className="type-body-sm text-white/75 mt-1 mb-4">
-                Offerten är ett fast pris för just ditt tak, med ROT-avdraget
-                inräknat. Det är det priset som gäller.
+                Underlaget avgör priset, och det syns först på plats. Säger du
+                nej kostar det ingenting.
               </p>
-
-              <LeadForm
-                variant="section"
-                formId={FORM_ID[ingang]}
-                fields="minimal"
-                contact="phone-or-email"
-                stapla
-                flat
-                mork
-                kompakt
-                hideHeader
-                ctaText="Få gratis offert"
-                extraPayload={{
-                  roofType: materialNamn,
-                  area: `${svar.kvm} m²`,
-                  message: sammanfattning(svar, prisText, visaSkick ? niva : undefined),
-                }}
-                onSubmitSuccess={() => {
-                  ga("offert_submit", {
-                    material: svar.material,
-                    area: svar.kvm,
-                    tidsplan: svar.tidsplan ?? "ej angiven",
-                    skick: visaSkick ? niva.key : "ej_bedomt",
-                  });
-                  if (ingang === "priser")
-                    ga("calc_bridge_submit", { material: svar.material, area: svar.kvm });
-                }}
-              />
+              <Button size="lg" full pil onClick={() => valjKontakt("takkontroll")} className="justify-between pl-8 pr-2">
+                Boka kostnadsfri takkontroll
+              </Button>
+              <Button variant="glas" size="lg" full onClick={() => valjKontakt("pris")} className="mt-2.5">
+                Endast prisförslag
+              </Button>
 
               <p className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 type-caption text-white/70">
                 <span className="inline-flex items-center gap-1.5">
@@ -540,136 +624,24 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                 <span>Svar inom 24 timmar</span>
               </p>
 
-              <ul className="mt-5 pt-5 border-t border-white/15 space-y-2">
-                {[
-                  "Kostnadsfri takkontroll på plats",
-                  "Skriftlig offert med fast pris",
-                  "Säger du nej kostar det ingenting",
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-2.5 type-body-sm text-white/85">
-                    <Bock ljus />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Frivilligt. Ger Sands tidsplanen utan ett eget steg. Under
-                  knappen sedan dec 2026 (K1). */}
-              <p className="type-label text-white mt-6 mb-2.5">
-                När vill du byta tak? <span className="text-white/55 font-normal">(valfritt)</span>
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {TIDSPLAN.map((t) => {
-                  const aktiv = svar.tidsplan === t.value;
-                  return (
-                    <button
-                      key={t.value}
-                      type="button"
-                      aria-pressed={aktiv}
-                      onClick={() => {
-                        if (!aktiv) ga("offert_timeline", { tidsplan: t.value });
-                        setSvar((s) => ({ ...s, tidsplan: aktiv ? undefined : t.value }));
-                      }}
-                      className={`whitespace-nowrap rounded-full border h-10 px-4 text-[13px] font-semibold transition-colors duration-200 ${
-                        aktiv
-                          ? "border-white bg-white text-navy"
-                          : "border-white/20 bg-white/[0.06] text-white hover:border-white/45"
-                      }`}
-                    >
-                      {t.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Under formuläret: det som svarar på tvekan */}
-            <div className="px-5 pb-6 sm:px-7 lg:px-9 space-y-6">
-              <div>
-                <p className="type-label text-white mb-3">Så går det till</p>
-                <ol className="grid gap-3 sm:grid-cols-3">
-                  {[
-                    "Fyll i namn och telefon eller e‑post. Det tar 30 sekunder.",
-                    "Vi hör av oss inom 24 timmar och bokar en kostnadsfri takkontroll.",
-                    "Du får ett fast pris. Säg ja eller nej, det kostar ingenting.",
-                  ].map((t, i) => (
-                    <li key={t} className="flex gap-3 items-start">
-                      <span className="shrink-0 text-[22px] leading-none font-extrabold tracking-[-0.04em] text-sand tabular-nums" aria-hidden="true">
-                        0{i + 1}
-                      </span>
-                      <span className="type-body-sm text-white/80">{t}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className={visaSkick ? "grid gap-3 sm:grid-cols-2" : ""}>
-                <div className="rounded-card border border-white/15 bg-white/[0.05] p-5">
-                  <p className="type-eyebrow text-white/60 mb-2">Ditt pris</p>
-                  <p className="type-body-sm text-white/85">{lage.text}</p>
-                  <p className="type-caption text-white/60 mt-2">
-                    Före ROT: {kr(pris.undreForeRot)} – {kr(pris.ovreForeRot)}
-                  </p>
+              {visaSkick && (
+                <div className="mt-5 rounded-card border border-white/15 bg-white/[0.05] p-5">
+                  <p className="type-eyebrow text-white/60 mb-2">Takets skick</p>
+                  <p className="type-label text-white">{niva.rubrik}</p>
+                  {forklaringar.length > 0 && (
+                    <ul className="mt-2 space-y-1.5">
+                      {forklaringar.map((f) => (
+                        <li key={f} className="flex gap-2 type-body-sm text-white/80">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
-                {visaSkick && (
-                  <div className="rounded-card border border-white/15 bg-white/[0.05] p-5">
-                    <p className="type-eyebrow text-white/60 mb-2">Takets skick</p>
-                    <span
-                      className="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full mb-2 bg-white"
-                      style={{ color: niva.color }}
-                    >
-                      {niva.label}
-                    </span>
-                    <p className="type-label text-white">{niva.rubrik}</p>
-                    {forklaringar.length > 0 && (
-                      <ul className="mt-2 space-y-1.5">
-                        {forklaringar.map((f) => (
-                          <li key={f} className="flex gap-2 type-body-sm text-white/80">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand" />
-                            {f}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                )}
-              </div>
+              )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                if (!visaIngar) ga("offert_details_open");
-                setVisaIngar(!visaIngar);
-              }}
-              aria-expanded={visaIngar}
-              className="w-full flex items-center justify-between min-h-14 px-5 sm:px-7 lg:px-9 border-t border-white/15 hover:bg-white/[0.05] transition-colors"
-            >
-              <span className="type-label text-white">Vad ingår i priset?</span>
-              <ChevronDown
-                size={18}
-                aria-hidden="true"
-                className={`text-white/60 transition-transform ${visaIngar ? "rotate-180" : ""}`}
-              />
-            </button>
-            {visaIngar && (
-              <div className="px-5 pb-6 sm:px-7 lg:px-9">
-                <ul className="grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
-                  {INGAR.map((t) => (
-                    <li key={t} className="flex items-start gap-2.5 type-body-sm text-white/85">
-                      <Bock ljus />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <p className="type-caption text-white/60 mt-4">
-                  Riktpriset förutsätter frisk råspont och normal åtkomst för
-                  ställning. Båda kontrolleras vid takkontrollen innan du får
-                  ditt fasta pris. ROT-avdraget är 30 % av arbetskostnaden,
-                  högst 50 000 kr per person och år, och vi sköter ansökan.
-                </p>
-              </div>
-            )}
 
             <div className="px-5 sm:px-7 lg:px-9 py-4 border-t border-white/15">
               <button
@@ -678,12 +650,99 @@ export default function Offertflode({ ingang }: { ingang: Ingang }) {
                   ga("offert_restart");
                   setSvar({ kvm: 140, detaljer: [], tecken: [] });
                   setBoyta(null);
+                  setKontakt(null);
                   gaTill(0);
                 }}
                 className="inline-flex items-center gap-1.5 type-caption text-white/65 hover:text-white"
               >
                 <RotateCcw size={12} aria-hidden="true" /> Börja om
               </button>
+            </div>
+          </div>
+        )}
+
+        {!pagaende && pris && kontakt && (
+          <div className="p-5 sm:p-7 lg:p-9">
+            {/* Kontaktsteget: bara fälten och knappen. Priset följer med som
+                en rad överst, så att besökaren ser vad förfrågan gäller. */}
+            <div className="flex items-center justify-between gap-3 mb-4">
+              <p className="min-w-0 truncate rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/85 tabular-nums">
+                {svar.kvm} m² · {prisText}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  ga("offert_back", { step: "kontakt" });
+                  setKontakt(null);
+                  tillToppen();
+                }}
+                className="shrink-0 inline-flex items-center gap-1.5 type-caption text-white/70 hover:text-white"
+              >
+                <ArrowLeft size={14} aria-hidden="true" /> Tillbaka
+              </button>
+            </div>
+
+            <h3 ref={rubrikRef} tabIndex={-1} className="type-h3 text-white outline-none">
+              {KONTAKT[kontakt].rubrik}
+            </h3>
+            <p className="type-body-sm text-white/75 mt-1 mb-4">{KONTAKT[kontakt].text}</p>
+
+            <LeadForm
+              key={kontakt}
+              variant="section"
+              formId={FORM_ID[ingang]}
+              fields="minimal"
+              contact="phone-or-email"
+              stapla
+              flat
+              mork
+              kompakt
+              hideHeader
+              ctaText={KONTAKT[kontakt].knapp}
+              extraPayload={{
+                roofType: materialNamn,
+                area: `${svar.kvm} m²`,
+                message: `${sammanfattning(svar, prisText, visaSkick ? niva : undefined)} ${KONTAKT[kontakt].onskar}`,
+              }}
+              onSubmitSuccess={() => {
+                ga("offert_submit", {
+                  material: svar.material,
+                  area: svar.kvm,
+                  tidsplan: svar.tidsplan ?? "ej angiven",
+                  skick: visaSkick ? niva.key : "ej_bedomt",
+                  val: kontakt,
+                });
+                if (ingang === "priser")
+                  ga("calc_bridge_submit", { material: svar.material, area: svar.kvm });
+              }}
+            />
+
+            {/* Frivilligt. Ger Sands tidsplanen utan ett eget steg. */}
+            <p className="type-label text-white mt-6 mb-2.5">
+              När vill du byta tak? <span className="text-white/55 font-normal">(valfritt)</span>
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {TIDSPLAN.map((t) => {
+                const aktiv = svar.tidsplan === t.value;
+                return (
+                  <button
+                    key={t.value}
+                    type="button"
+                    aria-pressed={aktiv}
+                    onClick={() => {
+                      if (!aktiv) ga("offert_timeline", { tidsplan: t.value });
+                      setSvar((s) => ({ ...s, tidsplan: aktiv ? undefined : t.value }));
+                    }}
+                    className={`whitespace-nowrap rounded-full border h-10 px-4 text-[13px] font-semibold transition-colors duration-200 ${
+                      aktiv
+                        ? "border-white bg-white text-navy"
+                        : "border-white/20 bg-white/[0.06] text-white hover:border-white/45"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
