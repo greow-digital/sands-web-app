@@ -14,10 +14,11 @@ import LeadForm from "@/components/LeadForm";
 import AvslutCta from "@/components/sektioner/AvslutCta";
 import Garantipanel from "@/components/sektioner/Garantipanel";
 import OffertStart from "@/components/OffertStart";
-import Omdomeskort, { Plattformslogga } from "@/components/Omdomeskort";
+import Omdomeskort, { GoogleBricka, Plattformslogga } from "@/components/Omdomeskort";
 import { Bock, Fragor, Stjarnor } from "@/components/Byggblock";
 import {
   AVG_RATING,
+  GOOGLE_PER,
   PLATFORM_STATS,
   TOTAL_REVIEWS,
   startsidaTestimonials,
@@ -31,6 +32,7 @@ import {
 } from "@/lib/material";
 
 const kr = (n: number) => n.toLocaleString("sv-SE");
+const googleStats = PLATFORM_STATS.find((p) => p.source === "google");
 
 // ──────────────────────────────────────────────────────────
 // Data
@@ -300,6 +302,16 @@ export default async function Home() {
                     <span className="font-bold text-white">{AVG_RATING} av 5</span> från {TOTAL_REVIEWS} omdömen
                   </span>
                 </p>
+                {/* Förslag dec 2026: betyget på Google som egen post, utan
+                    stjärnor intill loggan (Googles riktlinjer). */}
+                {googleStats && (
+                  <p className="flex items-center gap-2">
+                    <GoogleBricka />
+                    <span>
+                      <span className="font-bold text-white">{googleStats.snitt} av 5</span> på Google
+                    </span>
+                  </p>
+                )}
                 <p className="flex items-center gap-2">
                   <Bock ljus />
                   <span>
@@ -354,6 +366,7 @@ export default async function Home() {
                     </li>
                   ))}
                 </ul>
+                <p className="type-caption text-subtle mt-3">Betyget på Google gäller {GOOGLE_PER}.</p>
 
                 <div className="mt-6">
                   <ArrowLink href="/omdomen">Se alla omdömen</ArrowLink>

@@ -10,12 +10,24 @@ import { SOURCE_META, type ReviewSource, type Testimonial } from "@/lib/testimon
 
 // Plattformens egen logga i stället för en färgad punkt. BraByggare och
 // Offerta har runda märken och får namnet utskrivet bredvid; Servicefinders
-// logga är ett ordmärke och står för sig själv.
-const LOGGOR: Record<ReviewSource, { src: string; w: number; h: number; ordmarke?: boolean }> = {
+// logga är ett ordmärke och står för sig själv. Googles G får enligt
+// Googles riktlinjer bara stå i full färg på vit eller svart botten, så det
+// ligger alltid på en vit bricka, lika stor som de andra märkena.
+const LOGGOR: Record<ReviewSource, { src: string; w: number; h: number; ordmarke?: boolean; bricka?: boolean }> = {
   brabyggare: { src: "/images/brabyggare-seal.png", w: 102, h: 102 },
   offerta: { src: "/images/kundfavorit-2025.png", w: 400, h: 420 },
   servicefinder: { src: "/images/servicefinder-ordmarke.png", w: 727, h: 110, ordmarke: true },
+  google: { src: "/images/google-g.svg", w: 256, h: 262, bricka: true },
 };
+
+/** Googles G på vit bricka, för rader där betyget på Google står för sig. */
+export function GoogleBricka({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center rounded-full bg-white ${className}`}>
+      <Image src="/images/google-g.svg" alt="" width={256} height={262} unoptimized className="h-[58%] w-auto" />
+    </span>
+  );
+}
 
 export function Plattformslogga({
   source,
@@ -42,7 +54,15 @@ export function Plattformslogga({
   }
   return (
     <span className="inline-flex items-center gap-2.5">
-      <Image src={l.src} alt="" width={l.w} height={l.h} className={liten ? "h-7 w-auto" : "h-9 w-auto"} />
+      {l.bricka ? (
+        <span
+          className={`inline-flex items-center justify-center rounded-full bg-white border border-line ${liten ? "h-7 w-7" : "h-9 w-9"}`}
+        >
+          <Image src={l.src} alt="" width={l.w} height={l.h} unoptimized className={liten ? "h-4 w-auto" : "h-5 w-auto"} />
+        </span>
+      ) : (
+        <Image src={l.src} alt="" width={l.w} height={l.h} className={liten ? "h-7 w-auto" : "h-9 w-auto"} />
+      )}
       <span className={liten ? `type-caption font-semibold ${ljus ? "text-white/75" : "text-muted"}` : ""}>{namn}</span>
     </span>
   );

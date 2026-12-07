@@ -2,7 +2,7 @@ import type { Arende } from "@/components/LpQuiz";
 import type { Fraga } from "@/components/Byggblock";
 import { company, stats } from "@/lib/company";
 import { KR_M2 } from "@/lib/material";
-import { AVG_RATING, TOTAL_REVIEWS, testimonials, type Testimonial } from "@/lib/testimonials";
+import { AVG_RATING, PLATTFORMAR_TEXT, TOTAL_REVIEWS, testimonials, type Testimonial } from "@/lib/testimonials";
 
 /*
   Innehållet på annonslandningssidorna under /lp (dec 2026).
@@ -198,7 +198,7 @@ const KONTROLL_PUNKTER = [
   },
   {
     rubrik: "Omdömen",
-    text: `${AVG_RATING} av 5 i snitt från ${TOTAL_REVIEWS} omdömen på BraByggare, Offerta och Servicefinder. Du hittar alla tre längre ner på sidan.`,
+    text: `${AVG_RATING} av 5 i snitt från ${TOTAL_REVIEWS} omdömen på ${PLATTFORMAR_TEXT}. Du hittar alla fyra längre ner på sidan.`,
   },
 ];
 

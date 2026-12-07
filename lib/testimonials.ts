@@ -3,19 +3,20 @@
  * (startsidan) och på /omdomen, så att samma kund alltid visas likadant.
  *
  * Detta är VERIFIERADE omdömen från externa marknadsplatser (BraByggare,
- * Offerta, Servicefinder), citerade ordagrant (långa omdömen är förkortade
+ * Offerta, Servicefinder) och från företagsprofilen på Google, citerade ordagrant (långa omdömen är förkortade
  * till en representativ del). Lägg till nya omdömen här, inte i enskilda
  * komponenter. Sätt rätt `source`, `betyg` och `datumISO` per omdöme.
  *
  * Tak-omdömen ligger först eftersom de är mest relevanta för en takläggare.
  */
 
-export type ReviewSource = "servicefinder" | "brabyggare" | "offerta";
+export type ReviewSource = "servicefinder" | "brabyggare" | "offerta" | "google";
 
 export const SOURCE_LABEL: Record<ReviewSource, string> = {
   servicefinder: "Servicefinder",
   brabyggare: "BraByggare",
   offerta: "Offerta",
+  google: "Google",
 };
 
 /** Delad metadata per marknadsplats: etikett, accentfärg och ev. logga. */
@@ -38,6 +39,11 @@ export const SOURCE_META: Record<
     color: "#1E2A52",
     logo: "/images/servicefinder-logo.png",
   },
+  google: {
+    label: "Google",
+    color: "#4285F4",
+    logo: "/images/google-g.svg",
+  },
 };
 
 /**
@@ -52,10 +58,29 @@ export const PLATFORM_STATS: {
   { source: "brabyggare", antal: 55, snitt: "4,8" },
   { source: "offerta", antal: 22, snitt: "4,6" },
   { source: "servicefinder", antal: 17, snitt: "4,8" },
+  // Google: siffrorna är Eriks uppgift 7 dec 2026. Uppdatera GOOGLE_PER
+  // samtidigt som antal och snitt, Google kräver att betyget anges med datum.
+  { source: "google", antal: 15, snitt: "5,0" },
 ];
 
-export const TOTAL_REVIEWS = PLATFORM_STATS.reduce((s, p) => s + p.antal, 0); // 94
+/**
+ * Googles riktlinjer för företag som visar sina omdömen (Partner Marketing
+ * Hub, "Customer reviews"): betyget beskrivs som "på Google" (aldrig
+ * "Google-betyg"), antal och snitt anges med datum, inga stjärnor intill
+ * Googles namn eller logga, och loggan är lika stor som de andra
+ * plattformarnas. Se `Plattformslogga` i components/Omdomeskort.tsx.
+ */
+export const GOOGLE_PER = "december 2026";
+
+export const TOTAL_REVIEWS = PLATFORM_STATS.reduce((s, p) => s + p.antal, 0); // 109
+// Viktat snitt över plattformarna: 521,8 / 109 = 4,79.
 export const AVG_RATING = "4,8";
+
+/** "BraByggare, Offerta, Servicefinder och Google", i samma ordning som ovan. */
+export const PLATTFORMAR_TEXT = (() => {
+  const namn = PLATFORM_STATS.map((p) => SOURCE_LABEL[p.source]);
+  return `${namn.slice(0, -1).join(", ")} och ${namn[namn.length - 1]}`;
+})();
 
 export interface Testimonial {
   name: string;

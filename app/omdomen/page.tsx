@@ -13,13 +13,15 @@ import {
   PLATFORM_STATS,
   TOTAL_REVIEWS,
   AVG_RATING,
+  PLATTFORMAR_TEXT,
+  GOOGLE_PER,
 } from "@/lib/testimonials";
 
 export const metadata: Metadata = pageMeta({
   path: "/omdomen",
   title: `Kundomdömen | ${TOTAL_REVIEWS} omdömen, ${AVG_RATING} av 5 | Sands`,
   description:
-    "Läs riktiga kundomdömen om Sands Entreprenad från BraByggare, Offerta och Servicefinder. 4,8 av 5 i snitt på takbyte och takomläggning.",
+    `Läs riktiga kundomdömen om Sands Entreprenad från ${PLATTFORMAR_TEXT}. 4,8 av 5 i snitt på takbyte och takomläggning.`,
 });
 
 const omdömen = testimonials;
@@ -65,7 +67,7 @@ export default function OmdömenPage() {
           eyebrow="Kundomdömen"
           title="Vad våra"
           titleAccent="kunder säger"
-          description="Riktiga omdömen från BraByggare, Offerta och Servicefinder. Vi är stolta över att få göra skillnad för våra kunder."
+          description={`Riktiga omdömen från ${PLATTFORMAR_TEXT}. Vi är stolta över att få göra skillnad för våra kunder.`}
           breadcrumbs={[{ label: "Hem", href: "/" }, { label: "Omdömen" }]}
           aside={
             /* Sammanfattning: totalt snitt och betyg per plattform. */
@@ -78,8 +80,8 @@ export default function OmdömenPage() {
                 <span className="type-h3 text-white/70">/ 5</span>
               </p>
               <p className="type-body-sm text-white/85 mt-3">
-                Snittbetyg från <strong className="font-bold text-white">{TOTAL_REVIEWS} omdömen</strong> på
-                BraByggare, Offerta och Servicefinder
+                Snittbetyg från <strong className="font-bold text-white">{TOTAL_REVIEWS} omdömen</strong> på{" "}
+                {PLATTFORMAR_TEXT}
               </p>
 
               <ul className="mt-6 space-y-2.5">
@@ -94,13 +96,17 @@ export default function OmdömenPage() {
                         <strong className="font-bold text-white tabular-nums">{p.antal}</strong> omdömen
                       </span>
                       <span className="inline-flex items-center gap-1 font-bold text-white tabular-nums">
-                        <Star size={13} className="fill-star text-star" aria-hidden="true" />
+                        {/* Inga stjärnor intill Googles logga (Googles riktlinjer). */}
+                        {p.source !== "google" && (
+                          <Star size={13} className="fill-star text-star" aria-hidden="true" />
+                        )}
                         {p.snitt}
                       </span>
                     </span>
                   </li>
                 ))}
               </ul>
+              <p className="type-caption text-white/60 mt-3">Betyget på Google gäller {GOOGLE_PER}.</p>
             </div>
           }
         />
