@@ -31,5 +31,5 @@ test("startsidan laddar, och valet i heron leder till offertflödet som skickar 
   await flode.getByRole("button", { name: /Endast prisförslag/ }).click();
   await skicka(page, flode, "Få prisförslag");
   expect(leads[0]).toMatchObject({ formId: "home_hero", source: "/offert" });
-  expect(leads[0].message).toContain("Från startsidan: lägga om tak, önskar: endast prisförslag");
+  expect(leads[0].message).toContain("Från startsidan: byta tak, önskar: endast prisförslag");
 });
