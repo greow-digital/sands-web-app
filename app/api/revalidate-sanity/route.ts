@@ -59,6 +59,7 @@ export async function POST(req: NextRequest) {
   revalidatePath("/projekt/[slug]", "page");
   revalidatePath("/omraden/[slug]", "page");
   revalidatePath("/basta-taklaggare-stockholm");
+  revalidatePath("/lp/[variant]", "page");
   revalidatePath("/sitemap.xml");
 
   return NextResponse.json({
