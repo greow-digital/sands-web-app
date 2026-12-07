@@ -18,11 +18,11 @@ for (const sida of ["/omraden/taby", "/omraden/norrtalje"]) {
       await page.goto(sida);
       await expect(page.locator("h1")).toContainText("Takläggare i");
       const hero = page.locator("[data-hero-anchor]");
-      await hero.getByRole("button", { name: /Lägga om tak/ }).click();
+      await hero.getByRole("button", { name: /Läckage eller skada/ }).click();
       await hero.getByRole("link", { name: "Få kostnadsfri offert" }).click();
       await page.waitForURL("**/offert?**");
       const adress = new URL(page.url());
-      expect(adress.searchParams.get("arende")).toBe("lagga-om");
+      expect(adress.searchParams.get("arende")).toBe("lackage");
       expect(adress.searchParams.get("fran")).toBe("omrade");
       expect(adress.searchParams.get("sida")).toBe(sida);
     });

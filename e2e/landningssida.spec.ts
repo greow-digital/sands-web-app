@@ -51,7 +51,8 @@ test.describe("Landningssidan /lp", () => {
   test("endast prisförslag ändrar formulärsteget och följer med leadet", async ({ page }) => {
     const leads = await forbered(page);
     await page.goto("/lp/taklaggare");
-    await knapp(page, /Lägga om tak/).first().click();
+    // Tre val (7 dec 2026): byta tak och lägga om tak är ett och samma.
+    await expect(knapp(page, /Lägga om tak/)).toHaveCount(0);
     await knapp(page, "Få kostnadsfri offert").click();
     await knapp(page, "Betongpannor").click();
     await knapp(page, "150–200 m²").click();

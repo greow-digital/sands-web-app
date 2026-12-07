@@ -21,7 +21,7 @@ import { company, stats } from "@/lib/company";
   data-hero-anchor: mobilbaren i botten tar över när blocket skrollat ur
   bild, som på startsidan.
 */
-type Arende = "byta" | "lagga-om" | "lackage" | "annat";
+type Arende = "byta" | "lackage" | "annat";
 
 export default function TjanstHero({
   etikett,

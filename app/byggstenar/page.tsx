@@ -72,7 +72,7 @@ function Namn({ namn, om }: { namn: string; om: ReactNode }) {
 const STEG = [
   {
     rubrik: "Vi hör av oss",
-    text: "Vi ringer eller mailar dig inom 72 timmar för att boka tid för takkontroll.",
+    text: "Vi ringer eller mailar dig inom 24 timmar för att boka tid för takkontroll.",
   },
   {
     rubrik: "Kostnadsfri takkontroll",
@@ -147,10 +147,10 @@ export default async function Byggstenar() {
           {/* ── OFFERTSTART FÖR OMRÅDE ─────────────── */}
           <section className="pa-morkt bg-navy-deep text-white py-16 lg:py-20">
             <div className="ram">
-              <OffertStart fran="omrade" sida="/omraden/bromma" forval="lagga-om" />
+              <OffertStart fran="omrade" sida="/omraden/bromma" forval="lackage" />
             </div>
           </section>
-          <Namn namn='OffertStart fran="omrade" forval="lagga-om"' om="Förvalt ärende per sida. Ger formId omrade_hero." />
+          <Namn namn='OffertStart fran="omrade" forval="lackage"' om="Förvalt ärende per sida. Ger formId omrade_hero." />
 
           {/* ── OMDÖMEN ───────────────────────────── */}
           <OmdomenInline heading="Vad våra kunder säger" pool={takTestimonials} ort="Bromma" match={["tak"]} />

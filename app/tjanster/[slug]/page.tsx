@@ -36,7 +36,7 @@ const ICKE_TAK_SLUGS = new Set([
 
 // Vilket ärende som är förvalt i heroens offertstart. Taktyperna och det
 // som inte står här får "Byta tak".
-const FORVAL: Record<string, "byta" | "lagga-om" | "lackage" | "annat"> = {
+const FORVAL: Record<string, "byta" | "lackage" | "annat"> = {
   takreparation: "lackage",
   hangrannorstupror: "annat",
   taksakerhet: "annat",

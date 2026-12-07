@@ -76,7 +76,7 @@ function KontaktForm() {
           <Check size={24} strokeWidth={3} />
         </span>
         <h3 className="type-h4 text-white mb-2">Tack! Vi återkommer snart.</h3>
-        <p className="type-body-sm text-white/80">Normalt svarar vi inom 72 timmar.</p>
+        <p className="type-body-sm text-white/80">Normalt svarar vi inom 24 timmar.</p>
       </div>
     );
   }
@@ -194,7 +194,7 @@ export default function KontaktPage() {
           eyebrow="Kontakt"
           title="Kontakta"
           titleAccent="oss"
-          description="Vi svarar normalt sett inom 72 timmar. Hellre ringa? Slå oss en signal direkt."
+          description="Vi svarar normalt sett inom 24 timmar. Hellre ringa? Slå oss en signal direkt."
           breadcrumbs={[{ label: "Hem", href: "/" }, { label: "Kontakt" }]}
           backgroundImage="/images/hero-offert.jpg"
           aside={<KontaktForm />}
@@ -232,7 +232,7 @@ export default function KontaktPage() {
               </div>
               <div className="grid sm:grid-cols-[130px_1fr] gap-x-6 gap-y-1 py-5 border-y border-white/15">
                 <dt className="type-eyebrow text-white/70 sm:pt-1">Svarstid</dt>
-                <dd className="type-body text-white/85">Normalt sett inom 72 timmar</dd>
+                <dd className="type-body text-white/85">Normalt sett inom 24 timmar</dd>
               </div>
             </dl>
           }

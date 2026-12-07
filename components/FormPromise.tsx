@@ -14,7 +14,7 @@ interface FormPromiseProps {
   className?: string;
 }
 
-const LOFTEN = ["Kostnadsfri takkontroll på plats", "Helt utan förpliktelser", "Svar inom 72 h"];
+const LOFTEN = ["Kostnadsfri takkontroll på plats", "Helt utan förpliktelser", "Svar inom 24 h"];
 
 /*
   Löftet under ett formulär (dec 2026). Bockar i stället för ikoner, och
@@ -34,7 +34,7 @@ export default function FormPromise({
           ljus ? "text-white/90" : "text-body"
         } ${className}`}
       >
-        {["Svar inom 72 h", "Kostnadsfritt", "Utan förpliktelser"].map((t) => (
+        {["Svar inom 24 h", "Kostnadsfritt", "Utan förpliktelser"].map((t) => (
           <li key={t} className="inline-flex items-center gap-2">
             <Bock ljus={ljus} />
             {t}

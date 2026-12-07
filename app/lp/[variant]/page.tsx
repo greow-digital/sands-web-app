@@ -49,8 +49,8 @@ const VARIANTER: Record<string, Variant> = {
   takbyte: { sokord: "takbyte", h1: "Takbyte i Stockholm", forval: "byta" },
   "byta-tak": { sokord: "byta tak", h1: "Byta tak i Stockholm", forval: "byta" },
   "nytt-tak": { sokord: "nytt tak", h1: "Nytt tak i Stockholm", forval: "byta" },
-  "lagga-om-tak": { sokord: "lägga om tak", h1: "Lägga om tak i Stockholm", forval: "lagga-om" },
-  takomlaggning: { sokord: "takomläggning", h1: "Takomläggning i Stockholm", forval: "lagga-om" },
+  "lagga-om-tak": { sokord: "lägga om tak", h1: "Lägga om tak i Stockholm", forval: "byta" },
+  takomlaggning: { sokord: "takomläggning", h1: "Takomläggning i Stockholm", forval: "byta" },
 };
 
 export const dynamicParams = false;
@@ -75,7 +75,7 @@ export async function generateMetadata({
 }
 
 const TIDSLINJE: { rubrik: string; text: string }[] = [
-  { rubrik: "Gratis offert", text: "Du svarar på tre frågor och lämnar namn och nummer. Vi hör av oss inom 72 timmar." },
+  { rubrik: "Gratis offert", text: "Du svarar på tre frågor och lämnar namn och nummer. Vi hör av oss inom 24 timmar." },
   { rubrik: "Kostnadsfri takkontroll", text: "Vi går upp på taket och bedömer skicket tillsammans med dig." },
   { rubrik: "Fast pris i skriftlig offert", text: "ROT-avdraget är inräknat. Säger du nej kostar det ingenting." },
   { rubrik: "Nytt tak på 1–2 veckor", text: "För en normalvilla, beroende på väder och takets skick." },
@@ -88,7 +88,7 @@ const FAQ = [
   },
   {
     q: "Vad händer när jag har skickat in?",
-    a: "Vi hör av oss inom 72 timmar och bokar en tid för en kostnadsfri takkontroll. Vi går upp på taket och ser skicket på underlaget, sedan får du en skriftlig offert med fast pris där ROT-avdraget är inräknat.",
+    a: "Vi hör av oss inom 24 timmar och bokar en tid för en kostnadsfri takkontroll. Vi går upp på taket och ser skicket på underlaget, sedan får du en skriftlig offert med fast pris där ROT-avdraget är inräknat.",
   },
   {
     q: "Kan jag använda ROT-avdrag?",

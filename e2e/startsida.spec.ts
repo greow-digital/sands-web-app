@@ -19,9 +19,11 @@ test("startsidan laddar, och valet i heron leder till offertflödet som skickar 
 
   const hero = page.locator("[data-hero-anchor]");
   await expect(hero.getByRole("button", { name: /Byta tak/ })).toHaveAttribute("aria-pressed", "true");
-  await hero.getByRole("button", { name: /Lägga om tak/ }).click();
+  // Tre val (7 dec 2026): byta tak och lägga om tak är ett och samma.
+  await expect(hero.getByRole("group").getByRole("button")).toHaveCount(3);
+  await expect(hero.getByRole("button", { name: /Lägga om tak/ })).toHaveCount(0);
   await hero.getByRole("link", { name: "Få kostnadsfri offert" }).click();
-  await page.waitForURL("**/offert?arende=lagga-om&fran=startsida");
+  await page.waitForURL("**/offert?arende=byta&fran=startsida");
 
   const flode = page.locator("#formular");
   await flode.getByRole("button", { name: "Betongpannor" }).click();
