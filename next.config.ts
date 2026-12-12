@@ -1,5 +1,16 @@
 import type { NextConfig } from "next";
 
+// Orterna under /omraden, samma slugs som i lib/omraden.ts. Flödestestet
+// e2e/visningsadresser.spec.ts fallerar om listorna går isär.
+const ORTER = [
+  "botkyrka", "bromma", "danderyd", "ekero", "enskede", "haninge", "hasselby",
+  "huddinge", "jarfalla", "lidingo", "nacka", "norrtalje", "nykvarn",
+  "nynashamn", "osteraker", "salem", "sigtuna", "sodertalje", "sollentuna",
+  "solna", "spanga", "stockholm", "sundbyberg", "taby", "tyreso",
+  "upplands-bro", "upplands-vasby", "vallentuna", "vallingby", "varmdo",
+  "vaxholm",
+].join("|");
+
 const nextConfig: NextConfig = {
   trailingSlash: false,
   images: {
@@ -130,6 +141,54 @@ const nextConfig: NextConfig = {
       {
         source: "/kontakta-oss",
         destination: "/kontakt",
+        permanent: true,
+      },
+      // Annonsernas visningsadresser (dec 2026). Google Ads visar en
+      // påhittad sökväg under rubriken, till exempel
+      // "sandsab.se/Takläggare/Stockholm". Klicket går till rätt sida, men
+      // den som skriver av adressen hamnade på 404. Tillfälliga
+      // omdirigeringar, eftersom visningsadresserna byts med annonserna.
+      {
+        source: "/:ord(taklaggare|takl%C3%A4ggare|taklaggning|takl%C3%A4ggning)/:rest*",
+        destination: "/lp/taklaggare",
+        permanent: false,
+      },
+      {
+        source: "/takbyte/:rest*",
+        destination: "/lp/takbyte",
+        permanent: false,
+      },
+      {
+        source: "/:ord(lagga-om-tak|l%C3%A4gga-om-tak)/:rest*",
+        destination: "/lp/lagga-om-tak",
+        permanent: false,
+      },
+      {
+        source: "/priser/takbyte",
+        destination: "/priser",
+        permanent: false,
+      },
+      // Områdesannonserna visar orten direkt efter domänen.
+      {
+        source: `/:ort(${ORTER})`,
+        destination: "/omraden/:ort",
+        permanent: false,
+      },
+      // /lp utan variant, och varianten som aldrig funnits.
+      {
+        source: "/lp",
+        destination: "/lp/taklaggare",
+        permanent: false,
+      },
+      {
+        source: "/lp/taklaggning",
+        destination: "/lp/taklaggare",
+        permanent: false,
+      },
+      // Startsidan på den gamla offertsajten, kvar i äldre sajtlänkar.
+      {
+        source: "/home",
+        destination: "/",
         permanent: true,
       },
       // Old sitemap URL
