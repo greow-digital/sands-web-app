@@ -24,6 +24,22 @@ const ADRESSER: [string, string][] = [
   ["/lp", "/lp/taklaggare"],
   ["/lp/taklaggning", "/lp/taklaggare"],
   ["/home", "/"],
+  // Adresser som gett 404 enligt GA4 och Search Console (12 dec 2026).
+  ["/about", "/om-oss"],
+  ["/about-us", "/om-oss"],
+  ["/om", "/om-oss"],
+  ["/contact", "/kontakt"],
+  ["/contact-us", "/kontakt"],
+  ["/p%C3%A5g%C3%A5ende-projekt", "/projekt"],
+  ["/p%C3%A5g%C3%A5ende-projekt-2019/slutf%C3%B6rda-projekt-2018", "/projekt"],
+  ["/blogg/under-takpannan-underlagstak", "/blogg/under-takpannorna-underlagspapp-strolakt"],
+  ["/blogg/byta-eternittak-costnad", "/blogg/byta-eternittak-kostnad"],
+  ["/projekt/skovelvagen-alvsjo-2", "/projekt/skovelvagen-alvsjo"],
+  // Gamla WordPress-adresser som Google fortfarande visar.
+  ["/v%C3%A5ra-tj%C3%A4nster", "/tjanster"],
+  ["/v%C3%A5ra-tj%C3%A4nster/takoml%C3%A4ggningar/tegeltak", "/tjanster/tegeltak"],
+  ["/slutf%C3%B6rda-projekt/slutf%C3%B6rda-projekt-6", "/projekt"],
+  ["/omraden/norrt%C3%A4lje", "/omraden/norrtalje"],
   ...omraden.map((o): [string, string] => [`/${o.slug}`, `/omraden/${o.slug}`]),
 ];
 
