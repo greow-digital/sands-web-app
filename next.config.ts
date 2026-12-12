@@ -191,6 +191,41 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      // Adresser som gett 404 enligt GA4 och Search Console (genomgång
+      // 12 dec 2026): gissade engelska och korta adresser, gamla
+      // WordPress-sidor och felstavade blogg- och projektadresser som
+      // Google har visat i sökresultatet.
+      {
+        source: "/:gammal(about|about-us|om)",
+        destination: "/om-oss",
+        permanent: true,
+      },
+      {
+        source: "/:gammal(contact|contact-us|kontakta)",
+        destination: "/kontakt",
+        permanent: true,
+      },
+      // pågående-projekt, pågående-projekt-2019 och så vidare
+      {
+        source: "/:gammal(p%C3%A5g%C3%A5ende-projekt[^/]*)/:rest*",
+        destination: "/projekt",
+        permanent: true,
+      },
+      {
+        source: "/blogg/under-takpannan-underlagstak",
+        destination: "/blogg/under-takpannorna-underlagspapp-strolakt",
+        permanent: true,
+      },
+      {
+        source: "/blogg/byta-eternittak-costnad",
+        destination: "/blogg/byta-eternittak-kostnad",
+        permanent: true,
+      },
+      {
+        source: "/projekt/skovelvagen-alvsjo-2",
+        destination: "/projekt/skovelvagen-alvsjo",
+        permanent: true,
+      },
       // Old sitemap URL
       {
         source: "/sitemap",
