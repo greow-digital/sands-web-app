@@ -191,4 +191,26 @@ test.describe("Landningssidan /lp", () => {
     await expect(page.getByText(/kr\/m²/)).toHaveCount(0);
     await expect(page.locator("footer").getByRole("link")).toHaveCount(3);
   });
+
+  // 15 dec 2026: den som söker en takläggare jämför firmor. Betyget och
+  // antalet tak står därför före frågan på mobil, och knappen ryms ändå
+  // i första skärmen. Omdömena kommer före sidans eget avsnitt.
+  test("takläggarsidan leder med bevisen, takbytessidan med ingressen", async ({ page }) => {
+    await forbered(page);
+    await page.goto("/lp/taklaggare");
+    const hero = page.locator("main > section").first();
+    const bevis = hero.getByText(/utförda tak sedan/).first();
+    await synsUtanScroll(page, bevis);
+    await synsUtanScroll(page, knapp(page, "Få kostnadsfri offert"));
+    const bevisY = (await bevis.boundingBox())!.y;
+    const fragaY = (await page.getByText("Vad behöver du hjälp med?").boundingBox())!.y;
+    expect(bevisY).toBeLessThan(fragaY);
+    const rubriker = await page.locator("main h2").allTextContents();
+    expect(rubriker.findIndex((r) => /Det säger kunderna/.test(r))).toBeLessThan(
+      rubriker.findIndex((r) => /Takläggare som tar hela jobbet/.test(r)),
+    );
+
+    await page.goto("/lp/takbyte");
+    await expect(page.locator("main > section").first().locator("p.type-lead")).toBeVisible();
+  });
 });

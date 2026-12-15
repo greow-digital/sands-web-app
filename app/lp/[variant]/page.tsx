@@ -115,6 +115,34 @@ const FAQ = [
   },
 ];
 
+/*
+  Betyg, antal tak och garanti. Under flödet som på startsidan, och på
+  takläggarsidorna dessutom ovanför flödet på mobil (15 dec 2026): den som
+  söker en takläggare jämför firmor och ska se vilka vi är före frågan.
+*/
+function Bevisrad({ className = "", alla = false }: { className?: string; alla?: boolean }) {
+  return (
+    <div className={`flex-wrap items-center gap-x-6 gap-y-2.5 type-body-sm text-white/85 ${className}`}>
+      <p className="flex items-center gap-2.5">
+        <Stjarnor storlek={15} />
+        <span>
+          <span className="font-bold text-white">{AVG_RATING} av 5</span> från {TOTAL_REVIEWS} omdömen
+        </span>
+      </p>
+      <p className="flex items-center gap-2">
+        <Bock ljus />
+        <span>
+          <span className="font-bold text-white">{stats.tak}</span> utförda tak sedan {company.grundades}
+        </span>
+      </p>
+      <p className={`${alla ? "flex" : "hidden sm:flex"} items-center gap-2`}>
+        <Bock ljus />
+        Upp till 30 års garanti, Monier Tätt tak
+      </p>
+    </div>
+  );
+}
+
 export default async function Landningssida({
   params,
 }: {
@@ -125,6 +153,10 @@ export default async function Landningssida({
 
   const projekt = await hamtaProjekt(v.projekt.slugs);
   const { innehall } = v;
+  // Takläggar- och takfirmasidan (de med "Kontrollera oss") leder med
+  // bevisen: betyget före frågan på mobil, omdömen och projekt direkt
+  // under heron (Erik, 15 dec 2026: mer social proof, inga länkar ut).
+  const bevisForst = Boolean(v.kontroll);
 
   return (
     <>
@@ -199,33 +231,18 @@ export default async function Landningssida({
                 <br className="hidden lg:block" /> <span className="text-sand whitespace-nowrap">med fast pris</span>
               </h1>
 
-              <p className="type-lead text-white/85 lg:max-w-[640px] mt-3 lg:mt-6">
+              <p className={`type-lead text-white/85 lg:max-w-[640px] mt-3 lg:mt-6 ${bevisForst ? "hidden lg:block" : ""}`}>
                 {v.ingress}
               </p>
+              {bevisForst && <Bevisrad alla className="flex lg:hidden mt-4" />}
 
               <div id="formular" className="scroll-mt-3 mt-5 lg:mt-9 lg:max-w-[800px]">
                 <LpQuiz sokord={v.sokord} forval={v.forval} fortroende={formularFortroende} tema="mork" />
               </div>
 
-              {/* Betyget och nyckeltalen på en rad under flödet, som på startsidan. */}
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 type-body-sm text-white/85">
-                <p className="flex items-center gap-2.5">
-                  <Stjarnor storlek={15} />
-                  <span>
-                    <span className="font-bold text-white">{AVG_RATING} av 5</span> från {TOTAL_REVIEWS} omdömen
-                  </span>
-                </p>
-                <p className="flex items-center gap-2">
-                  <Bock ljus />
-                  <span>
-                    <span className="font-bold text-white">{stats.tak}</span> utförda tak sedan {company.grundades}
-                  </span>
-                </p>
-                <p className="hidden sm:flex items-center gap-2">
-                  <Bock ljus />
-                  Upp till 30 års garanti, Monier Tätt tak
-                </p>
-              </div>
+              {/* Betyget och nyckeltalen på en rad under flödet, som på startsidan.
+                  På takläggarsidorna ligger raden ovanför flödet på mobil. */}
+              <Bevisrad className={`mt-6 ${bevisForst ? "hidden lg:flex" : "flex"}`} />
             </div>
           </div>
         </section>
@@ -237,6 +254,41 @@ export default async function Landningssida({
             <TrustBadgesRow className="sm:!justify-center lg:gap-6" />
           </div>
         </section>
+
+        {/* ── OMDÖMEN, takläggarsidorna: direkt under märkena ─────────────────────────────────── */}
+        {bevisForst && <Omdomen urval={v.omdomen.urval} rubrik={v.omdomen.rubrik} />}
+
+        {/* ── PROJEKT ───────────────────────────────────
+            Riktiga jobb av det slag varianten handlar om. Korten är inte
+            länkade: sidan har inga utgångar. */}
+        {bevisForst && <RelateradeProjekt projekt={projekt} heading={v.projekt.rubrik} etikett="Utförda projekt" limit={3} utanLank mork />}
+
+        {/* ── KONTROLLERA OSS ───────────────────────────
+            Bara på takläggar- och takfirmasidan: den som söker så jämför
+            firmor, och får här det en kund bör fråga om, med våra svar. */}
+        {v.kontroll && (
+          <section className="luft bg-cream">
+            <div className="ram">
+              <SectionHeader
+                className="fram mb-8 lg:mb-12"
+                etikett={v.kontroll.etikett}
+                rubrik={v.kontroll.rubrik}
+                ingress={v.kontroll.ingress}
+              />
+              <ul className="fram grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+                {v.kontroll.punkter.map((k) => (
+                  <li key={k.rubrik} className="rounded-card sm:rounded-panel bg-white border border-cream-strong p-5 sm:p-7 lg:p-8">
+                    <p className="flex items-center gap-3 type-h5 text-ink">
+                      <Bock />
+                      {k.rubrik}
+                    </p>
+                    <p className="text-[15px] leading-relaxed sm:text-base text-body mt-2.5 sm:mt-3">{k.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {/* ── VARIANTENS EGET AVSNITT ───────────────────
             Det som skiljer varianterna åt: texten svarar på just det
@@ -289,37 +341,7 @@ export default async function Landningssida({
           )}
         </BildText>
 
-        {/* ── KONTROLLERA OSS ───────────────────────────
-            Bara på takläggar- och takfirmasidan: den som söker så jämför
-            firmor, och får här det en kund bör fråga om, med våra svar. */}
-        {v.kontroll && (
-          <section className="luft bg-cream">
-            <div className="ram">
-              <SectionHeader
-                className="fram mb-8 lg:mb-12"
-                etikett={v.kontroll.etikett}
-                rubrik={v.kontroll.rubrik}
-                ingress={v.kontroll.ingress}
-              />
-              <ul className="fram grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
-                {v.kontroll.punkter.map((k) => (
-                  <li key={k.rubrik} className="rounded-card sm:rounded-panel bg-white border border-cream-strong p-5 sm:p-7 lg:p-8">
-                    <p className="flex items-center gap-3 type-h5 text-ink">
-                      <Bock />
-                      {k.rubrik}
-                    </p>
-                    <p className="text-[15px] leading-relaxed sm:text-base text-body mt-2.5 sm:mt-3">{k.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-
-        {/* ── PROJEKT ───────────────────────────────────
-            Riktiga jobb av det slag varianten handlar om. Korten är inte
-            länkade: sidan har inga utgångar. */}
-        <RelateradeProjekt projekt={projekt} heading={v.projekt.rubrik} etikett="Utförda projekt" limit={3} utanLank mork />
+        {!bevisForst && <RelateradeProjekt projekt={projekt} heading={v.projekt.rubrik} etikett="Utförda projekt" limit={3} utanLank mork />}
 
         {/* ── FÖRE OCH EFTER ─────────────────────────── */}
         <section className="luft bg-cream">
@@ -345,7 +367,7 @@ export default async function Landningssida({
         </section>
 
         {/* ── OMDÖMEN ─────────────────────────────────── */}
-        <Omdomen urval={v.omdomen.urval} rubrik={v.omdomen.rubrik} />
+        {!bevisForst && <Omdomen urval={v.omdomen.urval} rubrik={v.omdomen.rubrik} />}
 
         {/* ── GARANTI ─────────────────────────────────── */}
         <Garantipanel className="bg-white pb-[72px] lg:pb-32" />
